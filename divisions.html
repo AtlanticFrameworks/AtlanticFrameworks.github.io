@@ -282,6 +282,36 @@
                     </div>
                 </div>
 
+                <!-- Logistiktruppe -->
+                <div class="tilt-card group bg-[#111] border border-white/5 hover:border-bw-gold/50 relative h-[400px] overflow-hidden reveal active cursor-pointer"
+                    onclick="openModal('logistik')">
+                    <div
+                        class="absolute inset-0 bg-[url('/assets/images/divisions/logistik.png')] bg-cover bg-center opacity-20 group-hover:opacity-40 transition-opacity duration-500 grayscale group-hover:grayscale-0">
+                    </div>
+                    <div class="absolute inset-0 bg-gradient-to-t from-black via-black/80 to-transparent"></div>
+                    <div class="tilt-content relative z-10 p-8 h-full flex flex-col">
+                        <div class="flex justify-between items-start">
+                            <i data-lucide="truck"
+                                class="w-10 h-10 text-white/50 group-hover:text-bw-gold transition-colors"></i>
+                            <span
+                                class="text-[10px] font-mono border border-white/20 px-2 py-1 text-gray-400">RNG-01</span>
+                        </div>
+                        <div class="mt-auto">
+                            <h3
+                                class="font-display text-3xl font-bold text-white mb-2 group-hover:translate-x-2 transition-transform">
+                                LOGISTIKTRUPPE</h3>
+                            <div class="h-1 w-12 bg-bw-gold mb-4 group-hover:w-full transition-all duration-500"></div>
+                            <p class="text-gray-400 text-sm mb-6 line-clamp-2" data-i18n="units.logistik.desc">
+                                Nachschub, Transport und Instandsetzung.</p>
+                            <span
+                                class="text-bw-gold text-xs font-bold uppercase tracking-wider flex items-center gap-2 group-hover:gap-4 transition-all">
+                                <span data-i18n="modal.details">Details ansehen</span> <i data-lucide="arrow-right"
+                                    class="w-4 h-4"></i>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
                 <!-- United Nations -->
                 <div class="tilt-card group bg-[#111] border border-white/5 hover:border-bw-gold/50 relative h-[400px] overflow-hidden reveal active cursor-pointer"
                     onclick="openModal('un')">
@@ -349,7 +379,7 @@
                         <div class="space-y-3">
                             <div class="flex justify-between text-xs border-b border-white/5 pb-2">
                                 <span class="text-gray-500" data-i18n="modal.access">Zugang</span>
-                                <span class="text-white font-mono" data-i18n="modal.gamepass">Gamepass /
+                                <span id="modal-access" class="text-white font-mono text-right pl-4" data-i18n="modal.gamepass">Gamepass /
                                     Bewerbung</span>
                             </div>
                             <div class="flex justify-between text-xs border-b border-white/5 pb-2">

@@ -170,7 +170,22 @@ const unitData = {
         access: 'gamepass',
         gamepassUrl: 'https://www.roblox.com/game-pass/1161655979/United-Nations',
         status: 'open'
+    },
+    // Rank-gated, not for sale: unlocked automatically on promotion to Unteroffizier.
+    'logistik': {
+        title: 'Logistiktruppe',
+        descI18n: 'units.logistik.desc',
+        access: 'rank_uo',
+        gamepassUrl: null,
+        status: 'open'
     }
+};
+
+// unitData.access -> i18n key for the "Zugang" row in the modal.
+const ACCESS_I18N = {
+    gamepass: 'modal.gamepass',
+    rank_abc: 'modal.rank_abc',
+    rank_uo: 'modal.rank_uo'
 };
 
 function openModal(unitKey) {
@@ -178,8 +193,9 @@ function openModal(unitKey) {
     const modalBackdrop = document.querySelector('.modal-backdrop');
     const modalTitle = document.getElementById('modal-title');
     const modalDesc = document.getElementById('modal-desc');
-    const modalAccess = document.querySelector('[data-i18n="modal.gamepass"]')?.nextElementSibling
-        || document.querySelectorAll('.font-mono')[1]; // Fallback selector
+    // The "Zugang" value; its data-i18n key is swapped per unit below so a later
+    // language switch re-renders the right access line instead of the default.
+    const modalAccess = document.getElementById('modal-access');
 
     // FIX: Select the container by specific ID or robust class selector to avoid nesting issues
     let modalActionContainer = document.getElementById('modal-action-container');
@@ -205,8 +221,11 @@ function openModal(unitKey) {
             modalDesc.innerText = translations[currentLang][data.descI18n];
 
             // UPDATE ACCESS TEXT
-            const accessKey = data.access === 'rank_abc' ? 'modal.rank_abc' : 'modal.gamepass';
-            if (modalAccess) modalAccess.innerText = translations[currentLang][accessKey];
+            const accessKey = ACCESS_I18N[data.access] || 'modal.gamepass';
+            if (modalAccess) {
+                modalAccess.setAttribute('data-i18n', accessKey);
+                modalAccess.innerText = translations[currentLang][accessKey];
+            }
 
         } else {
             modalDesc.innerText = "Loading...";
@@ -221,8 +240,29 @@ function openModal(unitKey) {
             if (translations && translations[currentLang]) reqText = translations[currentLang]['modal.req'];
 
 
-            // Completely reset the content of the action container to prevent duplication/nesting
-            modalActionContainer.innerHTML = `
+            // Rank-gated units (no gamepassUrl) get an unlock note instead of a buy button.
+            if (!data.gamepassUrl) {
+                let unlockText = "Wird automatisch freigeschaltet.";
+                let viewLabel = currentLang === 'de' ? 'Im Spiel ansehen' : 'View In-Game';
+                if (translations && translations[currentLang]) {
+                    unlockText = translations[currentLang]['modal.rank_unlock'] || unlockText;
+                    viewLabel = translations[currentLang]['modal.view'] || viewLabel;
+                }
+
+                modalActionContainer.innerHTML = `
+                <div class="bg-black/30 p-4 rounded border border-white/5 flex flex-col items-center justify-center text-center h-full">
+                    <i data-lucide="award" class="w-12 h-12 text-bw-gold mb-4"></i>
+                    <p class="text-xs text-gray-500 mb-4" data-i18n="modal.rank_unlock">${unlockText}</p>
+                    <div class="flex gap-2 w-full">
+                        <a href="https://www.roblox.com/games/17537413457/Bundeswehr-Roleplay" target="_blank" class="flex-1 bg-bw-gold hover:bg-white text-black px-4 py-3 text-sm font-bold uppercase transition-all flex items-center justify-center gap-2 tactical-notch">
+                            <i data-lucide="external-link" class="w-4 h-4"></i> ${viewLabel}
+                        </a>
+                    </div>
+                </div>
+            `;
+            } else {
+                // Completely reset the content of the action container to prevent duplication/nesting
+                modalActionContainer.innerHTML = `
                 <div class="bg-black/30 p-4 rounded border border-white/5 flex flex-col items-center justify-center text-center h-full">
                     <i data-lucide="shopping-cart" class="w-12 h-12 text-bw-gold mb-4"></i>
                     <p class="text-xs text-gray-500 mb-4" data-i18n="modal.req">${reqText}</p>
@@ -233,6 +273,7 @@ function openModal(unitKey) {
                     </div>
                 </div>
             `;
+            }
 
             // Re-bind Lucide icons
             lucide.createIcons();

@@ -19,6 +19,7 @@
             { slug: 'mg', name: 'Militärgericht (MG)', color: '#7c3aed', icon: 'gavel', description: 'Militärische Gerichtsbarkeit und Disziplinarverfahren.', sub_roles: [] },
             { slug: 'mad', name: 'MAD (Militärischer Abschirmdienst)', color: '#0d9488', icon: 'eye', description: 'Aufklärung, Spionageabwehr und interne Sicherheit.', sub_roles: [] },
             { slug: 'ausbilder', name: 'Ausbilder', color: '#f97316', icon: 'graduation-cap', description: 'Ausbildung und Schulung neuer Rekruten.', sub_roles: [] },
+            { slug: 'logistik', name: 'Logistiktruppe', color: '#f59e0b', icon: 'truck', description: 'Nachschub, Transport und Instandsetzung.', sub_roles: [] },
         ],
         members: {
             marine: [

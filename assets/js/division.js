@@ -29,7 +29,14 @@ const FALLBACK_DIVISIONS = [
     { slug: 'mg', name: 'Militärgericht (MG)', color: '#7c3aed', icon: 'gavel', description: 'Militärische Gerichtsbarkeit und Disziplinarverfahren.', sub_roles: [] },
     { slug: 'mad', name: 'MAD (Militärischer Abschirmdienst)', color: '#0d9488', icon: 'eye', description: 'Aufklärung, Spionageabwehr und interne Sicherheit.', sub_roles: [] },
     { slug: 'ausbilder', name: 'Ausbilder', color: '#f97316', icon: 'graduation-cap', description: 'Ausbildung und Schulung neuer Rekruten.', sub_roles: [] },
+    { slug: 'logistik', name: 'Logistiktruppe', color: '#f59e0b', icon: 'truck', description: 'Nachschub, Transport und Instandsetzung.', sub_roles: [] },
 ];
+
+// Beitrittsbedingung je Division, angezeigt in der Übersicht. Nur Einheiten mit
+// abweichendem Zugang (nicht per Gamepass käuflich) brauchen hier einen Eintrag.
+const DIVISION_ACCESS = {
+    logistik: 'Kein Gamepass – die Logistiktruppe lässt sich nicht kaufen. Sie wird automatisch freigeschaltet, sobald du den Rang Unteroffizier erreichst.',
+};
 
 // Mirrors worker/src/types/index.ts DIVISION_PERMISSIONS.
 const DIVISION_PERMISSIONS = [
@@ -311,6 +318,7 @@ function accessTierLabel() {
 function renderOverviewTab(host) {
     const subRoles = selectedDivision.sub_roles || [];
     const tier = currentUser ? accessTierLabel() : null;
+    const access = DIVISION_ACCESS[selectedDivision.slug];
     host.innerHTML = `
         <p class="text-gray-300 text-sm max-w-xl leading-relaxed mb-6">${esc(selectedDivision.description)}</p>
         <div class="flex flex-wrap gap-x-6 gap-y-1 mb-8">
@@ -318,6 +326,11 @@ function renderOverviewTab(host) {
             ${subRoles.length ? `<span class="dv-stat">UNTERROLLEN <b>${subRoles.length}</b></span>` : ''}
             <span class="dv-stat inline-flex items-center gap-1.5">FARBE <span class="inline-block w-2.5 h-2.5" style="background:var(--division-accent);"></span> <b>${esc(selectedDivision.color).toUpperCase()}</b></span>
         </div>
+        ${access ? `
+        <div class="dv-hud border border-white/10 bg-[#0d0d0d] p-6 max-w-md mb-8">
+            <p class="dv-label mb-3">Zugang</p>
+            <p class="text-gray-400 text-sm leading-relaxed">${esc(access)}</p>
+        </div>` : ''}
         ${!currentUser ? `
         <div class="dv-hud border border-white/10 bg-[#0d0d0d] p-6 max-w-md">
             <p class="dv-label mb-3">Anmeldung</p>

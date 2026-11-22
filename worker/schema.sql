@@ -156,7 +156,8 @@ INSERT OR IGNORE INTO divisions (slug, name, color, icon, description, sub_roles
   ('un',            'United Nations',   '#38bdf8', 'globe',        'Internationale Friedenssicherung.',               '[]'),
   ('mg',            'Militärgericht (MG)', '#7c3aed', 'gavel',     'Militärische Gerichtsbarkeit und Disziplinarverfahren.', '[]'),
   ('mad',           'MAD (Militärischer Abschirmdienst)', '#0d9488', 'eye', 'Aufklärung, Spionageabwehr und interne Sicherheit.', '[]'),
-  ('ausbilder',     'Ausbilder',        '#f97316', 'graduation-cap', 'Ausbildung und Schulung neuer Rekruten.',         '[]');
+  ('ausbilder',     'Ausbilder',        '#f97316', 'graduation-cap', 'Ausbildung und Schulung neuer Rekruten.',         '[]'),
+  ('logistik',      'Logistiktruppe',   '#f59e0b', 'truck',        'Nachschub, Transport und Instandsetzung.',        '[]');
 
 -- Divisionsleitung grants — presence of a row = user leads that division.
 -- Everyone below is identified purely by Roblox ID (see DivisionSessionPayload /
