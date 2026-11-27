@@ -3,3 +3,6 @@ node_modules/
 *.log
 .DS_Store
 .claude/
+
+# graphify code graph (built by the workspace tools/workspace/graph.ps1)
+graphify-out/

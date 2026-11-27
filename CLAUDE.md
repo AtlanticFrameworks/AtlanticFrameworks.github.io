@@ -17,3 +17,8 @@ to workers, HTML files, CSP headers, auth flows, or CSS builds.
 2. After editing any HTML files that add new external resources, update the CSP in `security-worker/worker.js` and redeploy.
 3. Never commit `.claude/` contents — it is gitignored.
 4. After CSS changes, rebuild with `npm run build:css` and commit `assets/css/main.css`.
+
+## BWRP workspace
+
+This repo lives at `repos/website/` in the BWRP workspace (since 2026-11-27). Workspace-wide rules, open work and
+the agent roster are at the workspace root: `CLAUDE.md`, `brain/rules.md`, `brain/status.md`. Website agent: `web-builder`.
