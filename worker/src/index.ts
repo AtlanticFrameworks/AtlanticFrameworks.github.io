@@ -402,7 +402,7 @@ export default {
           return await (r.handler as DivisionHandler)(request, env, actor, params);
         } catch (e) {
           console.error('Route error:', e);
-          return err('Interner Server-Fehler: ' + (e as Error).message, 500, origin);
+          return err('Interner Server-Fehler', 500, origin);
         }
       }
 
@@ -414,7 +414,7 @@ export default {
         return await (r.handler as Handler)(request, env, auth, params);
       } catch (e) {
         console.error('Route error:', e);
-        return err('Interner Server-Fehler: ' + (e as Error).message, 500, origin);
+        return err('Interner Server-Fehler', 500, origin);
       }
     }
 

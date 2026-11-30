@@ -39,7 +39,8 @@ export class AuthController {
       if (message.startsWith('Login aus einer anderen Region abgelehnt')) {
         return err(message, 403, env.ALLOWED_ORIGIN ?? 'https://bwrp.net');
       }
-      return err(message, 500, env.ALLOWED_ORIGIN ?? 'https://bwrp.net');
+      console.error('Login error:', e);
+      return err('Login fehlgeschlagen', 500, env.ALLOWED_ORIGIN ?? 'https://bwrp.net');
     }
   }
 
