@@ -28,7 +28,6 @@ export interface Env {
   GAME_MODERATIONS_WEBHOOK?: string;
   SCHICHT_WEBHOOK?: string;
   DISCORD_BOT_TOKEN?: string;
-  BOT_PRESENCE: DurableObjectNamespace<import('../bot/BotPresence.js').BotPresence>;
   LOG_RELAY_KEY?: string;      // Bearer key the game sends to /api/game/log
   LOG_CHANNELS?: Record<string, string>; // game log channel → Discord channel ID (wrangler.toml)
   ALLOWED_ORIGIN:      string;

@@ -17,18 +17,18 @@ database_id   = "11914c7a-0149-45f0-8655-803d330396ed"
 binding = "CALLBACKS"
 id = "0619d2b3d26d4427817ffed39bef4886"
 
-# Keeps the Discord bot online (src/bot/BotPresence.ts). Always running: ~11,000 of the free plan's
-# 13,000 GB-s a day, so do not add a second always-on object on the free plan.
-[[durable_objects.bindings]]
-name       = "BOT_PRESENCE"
-class_name = "BotPresence"
-
+# The bot's online connection moved to its own Worker (repo bwrp-discord-bot) on 2026-12-22.
 [[migrations]]
 tag                = "v1"
 new_sqlite_classes = ["BotPresence"]
 
+[[migrations]]
+tag             = "v2"
+deleted_classes = ["BotPresence"]
+
+# An empty list removes the old cron; leaving it out would keep it.
 [triggers]
-crons = ["*/5 * * * *"]
+crons = []
 
 # Worker Route: handles /api/* on bwrp.net → enables HttpOnly cookies on same domain
 # Set this up in: Cloudflare Dashboard → Workers & Pages → bwrpauth → Settings → Triggers → Add Route
