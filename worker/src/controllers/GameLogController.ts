@@ -31,17 +31,19 @@ const MAX_TEXT = 4000;
 const MAX_COMPONENTS = 40;
 const COMPONENTS_V2 = 1 << 15;
 // what people typed: "(12345)" in there is not a player
-const FREE_TEXT = new Set(['Grund', 'Zweck', 'Werte', 'Name']);
+const FREE_TEXT = new Set(['Grund', 'Zweck', 'Werte', 'Name', 'Text', 'Details', 'Rolle', 'Vorname', 'Nachname']);
 
-/** RP names and reasons are typed by players: they must not become links, headings or mentions. */
-const plain = (text: string) => text.replace(/[\\*_~`|<>[\]()#]/g, '\\$&').replace(/^(\s*)([-+])/gm, '$1\\$2');
+/** RP names and reasons are typed by players: they must not become links, headings or mentions.
+ *  Only what needs it is escaped: Discord shows the backslash of "\#" inside a link. */
+const plain = (text: string) => text.replace(/[\\*_~`|<>[\]]/g, '\\$&').replace(/^(\s*)([-+#])/gm, '$1\\$2');
 
 /** "Max #0042 (123)", "Max (user, 123)", "Max (UserId 123)" → the name linked to the Roblox profile, the ID to copy. */
 function withProfile(text: string): string {
   const m = text.match(/^(.+?) \((?:UserId |(.+), )?(\d{4,})\)(.*)$/);
   if (!m) return plain(text);
   const [, name, account, id, rest] = m;
-  return `[${plain(name)}](https://www.roblox.com/users/${id}/profile)${account ? ` · ${plain(account)}` : ''} · \`${id}\`${plain(rest)}`;
+  // brackets go: Discord does not reliably honour escapes in link text, and "](" there would start another link
+  return `[${plain(name.replace(/[[\]]/g, ''))}](https://www.roblox.com/users/${id}/profile)${account ? ` · ${plain(account)}` : ''} · \`${id}\`${plain(rest)}`;
 }
 
 /** One log = one container: title, fields, divider, small footer. */
@@ -56,7 +58,7 @@ function container(embed: LogEmbed): { type: number; accent_color?: number; comp
   }
   const components: any[] = [{ type: 10, content: lines.join('\n') }];
   const seconds = Math.floor(Date.parse(embed.timestamp ?? '') / 1000);
-  const footer = [plain(embed.footer?.text ?? ''), seconds ? `<t:${seconds}:f> (<t:${seconds}:R>)` : ''].filter(Boolean).join(' · ');
+  const footer = [plain(embed.footer?.text ?? ''), seconds ? `<t:${seconds}:f>` : ''].filter(Boolean).join(' · ');
   if (footer) components.push({ type: 14 }, { type: 10, content: `-# ${footer}` });
   return { type: 17, accent_color: embed.color, components };
 }

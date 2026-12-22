@@ -86,21 +86,21 @@ test('player names link to their profile in every format the game uses; empty fi
   assert.equal(body.components[0].accent_color, 255);
   assert.equal(body.components[0].components[0].content, [
     `### [Migration: Batu]${link(12345)} · \`12345\``,
-    `**Von:** [Max Muster \\#0042]${link(55555)} · \`55555\``,
+    `**Von:** [Max Muster #0042]${link(55555)} · \`55555\``,
     `**Opfer:** [Max Muster]${link(66666)} · maxi\\_1 · \`66666\``,
     `**Für:** [maxi]${link(77777)} · \`77777\``,
     `**Spieler:** [maxi]${link(88888)} · \`88888\` — offline`,
-    '**Betrag:** 50 € \\(gezahlt: 20 €\\)',
-    '**Grund:** spam \\(99999\\)',
+    '**Betrag:** 50 € (gezahlt: 20 €)',
+    '**Grund:** spam (99999)',
   ].join('\n'));
-  assert.equal(body.components[0].components[2].content, '-# live · Server ab12 · <t:1797940800:f> (<t:1797940800:R>)');
+  assert.equal(body.components[0].components[2].content, '-# live · Server ab12 · <t:1797940800:f>');
 });
 
 test('typed text cannot make its own link or mention', async () => {
   const body = await drawn([{ title: 'x', fields: [field('Grund', '[gratis](https://evil.example) <@1>'), field('Von', 'A](https://evil.example) (12345)')] }]);
   const text = body.components[0].components[0].content;
-  assert.ok(text.includes('\\[gratis\\]\\(https://evil.example\\) \\<@1\\>'));
-  assert.ok(text.includes('[A\\]\\(https://evil.example\\)](https://www.roblox.com/users/12345/profile)'));
+  assert.ok(text.includes('\\[gratis\\](https://evil.example) \\<@1\\>'));
+  assert.ok(text.includes('[A(https://evil.example)](https://www.roblox.com/users/12345/profile)'));
 });
 
 test('ten logs fit one message; logs over the limits fall back to embeds uncut', async () => {
