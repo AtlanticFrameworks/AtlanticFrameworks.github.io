@@ -24,6 +24,7 @@ import { FriedenszeitController } from './controllers/FriedenszeitController.js'
 import { PosterAuthController }   from './controllers/PosterAuthController.js';
 import { CommandController }      from './controllers/CommandController.js';
 import { ClearanceController }    from './controllers/ClearanceController.js';
+import { GameLogController }      from './controllers/GameLogController.js';
 import { renderDocs }           from './utils/docs.js';
 import { verifyTOTP, signSession, verifySession } from './utils/totp.js';
 
@@ -262,6 +263,9 @@ const ROUTES: Route[] = [
   route('GET',  '/api/cloud/restriction/:userId',         CloudController.getRestriction as Handler),
   route('POST', '/api/cloud/create-code',                 CloudController.createCode     as UserlessHandler, true),
   route('POST', '/api/callback',                          CloudController.callback       as UserlessHandler, true),
+
+  // ── Game Logs (Roblox server → Discord bot, own Bearer key) ───────────────
+  route('POST', '/api/game/log',                          GameLogController.post         as UserlessHandler, true),
 
   // ── Team Management (ADMIN+) ──────────────────────────────────────────────
   route('GET',    '/api/mgmt/users',                      ManagementController.listStaff      as Handler),

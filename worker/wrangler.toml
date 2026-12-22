@@ -43,3 +43,23 @@ ROBLOX_PLACE_ID    = "136750166564584"   # Main Game Place (for server list)
 #                         Required Scopes: universe-messaging-service:publish, universe.restrictions:write
 # ROBLOX_POSTER_AUTH   → Roblox OAuth client secret for thumbnail:read (client ID: 4476395122713340611)
 #                         Injected automatically from GitHub Actions secret ROBLOX_POSTER_AUTH on deploy
+
+# LOG_RELAY_KEY        → Bearer key for /api/game/log (same value as LogRelayKey in the game's SecretService)
+# DISCORD_BOT_TOKEN    → bot that posts the game logs (also the "Discord Bot" status check)
+
+# Game log channel → Discord channel ID ("" = not set up, its logs are refused).
+# Channels of the "BWRP | Logs" server. Several may share one ID. "Dev" receives every log of the dev experience.
+[vars.LOG_CHANNELS]
+Admin     = "1584245866024407111"  # admin-log
+Sanctions = "1584245872248496209"  # sanktionen-log
+Law       = "1584245887805161614"  # festnahmen-log
+Career    = "1584245876803772527"  # personal-log
+Economy   = "1584245891416592625"  # wirtschaft-log
+Security  = "1584245898077012008"  # sicherheit-log
+Character = "1584245884949110917"  # charakter-log
+Migration = "1584245905903722647"  # migration-log
+Combat    = "1584245882185060443"  # kampf-log
+MAD       = "1584245895409442887"  # mad-log
+Division  = "1584245869304217661"  # divisions-log
+Monitor   = "1584245903081078956"  # server-alarm
+Dev       = ""

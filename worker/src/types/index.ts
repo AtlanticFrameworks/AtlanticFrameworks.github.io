@@ -28,6 +28,8 @@ export interface Env {
   GAME_MODERATIONS_WEBHOOK?: string;
   SCHICHT_WEBHOOK?: string;
   DISCORD_BOT_TOKEN?: string;
+  LOG_RELAY_KEY?: string;      // Bearer key the game sends to /api/game/log
+  LOG_CHANNELS?: Record<string, string>; // game log channel → Discord channel ID (wrangler.toml)
   ALLOWED_ORIGIN:      string;
   ROBLOX_GROUP_ID:     string;
   ROBLOX_UNIVERSE_ID:  string;   // Roblox Universe ID
