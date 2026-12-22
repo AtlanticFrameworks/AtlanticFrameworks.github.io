@@ -25,6 +25,7 @@ import { PosterAuthController }   from './controllers/PosterAuthController.js';
 import { CommandController }      from './controllers/CommandController.js';
 import { ClearanceController }    from './controllers/ClearanceController.js';
 import { GameLogController }      from './controllers/GameLogController.js';
+import { BotPresence }            from './bot/BotPresence.js';
 import { renderDocs }           from './utils/docs.js';
 import { verifyTOTP, signSession, verifySession } from './utils/totp.js';
 
@@ -350,9 +351,17 @@ const ROUTES: Route[] = [
   route('DELETE', '/api/db/rate-limits',                  DatabaseController.clearRateLimits   as Handler),
 ];
 
+// The Discord bot's online connection (Durable Object, see wrangler.toml)
+export { BotPresence };
+
 // ─── Main Handler ─────────────────────────────────────────────────────────────
 
 export default {
+  // Cron: makes sure the bot's connection is running
+  async scheduled(_event: ScheduledController, env: Env): Promise<void> {
+    await env.BOT_PRESENCE.get(env.BOT_PRESENCE.idFromName('bot')).ensure();
+  },
+
   async fetch(request: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
     const origin = env.ALLOWED_ORIGIN ?? 'https://bwrp.net';
     const url    = new URL(request.url);
