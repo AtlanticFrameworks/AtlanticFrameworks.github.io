@@ -119,56 +119,56 @@ const unitData = {
         title: 'Kommando Spezialkräfte',
         descI18n: 'units.ksk.desc',
         access: 'gamepass',
-        gamepassUrl: 'https://www.roblox.com/game-pass/818319745/Kommando-Spezialkr-fte',
+        gamepassUrl: 'https://www.roblox.com/game-pass/2125549595/',
         status: 'open'
     },
     'feldjaeger': {
         title: 'Feldjägertruppe',
         descI18n: 'units.feldjaeger.desc',
         access: 'gamepass',
-        gamepassUrl: 'https://www.roblox.com/game-pass/818377647/Milit-rpolizei',
+        gamepassUrl: 'https://www.roblox.com/game-pass/2124079106/',
         status: 'closed'
     },
     'marine': {
         title: 'Deutsche Marine',
         descI18n: 'units.marine.desc',
         access: 'gamepass',
-        gamepassUrl: 'https://www.roblox.com/game-pass/1099828835/Marine',
+        gamepassUrl: 'https://www.roblox.com/game-pass/2123755413/',
         status: 'open'
     },
     'sani': {
         title: 'Sanitätsdienst',
         descI18n: 'units.sani.desc',
         access: 'gamepass',
-        gamepassUrl: 'https://www.roblox.com/game-pass/821300954/Sanit-ter',
+        gamepassUrl: 'https://www.roblox.com/game-pass/2123755417/',
         status: 'open'
     },
     'raider': {
         title: 'Raider (OpFor)',
         descI18n: 'units.raider.desc',
         access: 'gamepass',
-        gamepassUrl: 'https://www.roblox.com/game-pass/821501078/Raider',
+        gamepassUrl: 'https://www.roblox.com/game-pass/2126718824/',
         status: 'open'
     },
     'abc': {
         title: 'ABC Abwehrtruppe',
         descI18n: 'units.abc.desc',
         access: 'rank_abc',
-        gamepassUrl: 'https://www.roblox.com/game-pass/840860244/ABC-Truppe',
+        gamepassUrl: 'https://www.roblox.com/game-pass/2124121038/',
         status: 'open'
     },
     'wachbataillon': {
         title: 'Wachbataillon',
         descI18n: 'units.wachbataillon.desc',
         access: 'gamepass',
-        gamepassUrl: 'https://www.roblox.com/game-pass/818273729/Wachbataillon',
+        gamepassUrl: 'https://www.roblox.com/game-pass/2126462881/',
         status: 'open'
     },
     'un': {
         title: 'United Nations',
         descI18n: 'units.un.desc',
         access: 'gamepass',
-        gamepassUrl: 'https://www.roblox.com/game-pass/1161655979/United-Nations',
+        gamepassUrl: 'https://www.roblox.com/game-pass/2123803188/',
         status: 'open'
     },
     // Rank-gated, not for sale: unlocked automatically on promotion to Unteroffizier.
@@ -254,7 +254,7 @@ function openModal(unitKey) {
                     <i data-lucide="award" class="w-12 h-12 text-bw-gold mb-4"></i>
                     <p class="text-xs text-gray-500 mb-4" data-i18n="modal.rank_unlock">${unlockText}</p>
                     <div class="flex gap-2 w-full">
-                        <a href="https://www.roblox.com/games/17537413457/Bundeswehr-Roleplay" target="_blank" class="flex-1 bg-bw-gold hover:bg-white text-black px-4 py-3 text-sm font-bold uppercase transition-all flex items-center justify-center gap-2 tactical-notch">
+                        <a href="https://www.roblox.com/games/84851948966299/Bundeswehr-Roleplay" target="_blank" class="flex-1 bg-bw-gold hover:bg-white text-black px-4 py-3 text-sm font-bold uppercase transition-all flex items-center justify-center gap-2 tactical-notch">
                             <i data-lucide="external-link" class="w-4 h-4"></i> ${viewLabel}
                         </a>
                     </div>
