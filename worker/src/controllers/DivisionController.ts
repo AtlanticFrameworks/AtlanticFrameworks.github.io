@@ -1,6 +1,6 @@
 import type { Env, DivisionRow, DivisionMemberRow, DivisionStrikeRow, DivisionSignoffRow, DivisionSessionPayload, DivisionPermission } from '../types/index.js';
 import { DIVISION_PERMISSIONS } from '../types/index.js';
-import { json, err, auditLog, getIP, signJWT, setCookie, clearCookie } from '../middleware/auth.js';
+import { json, err, auditLog, getIP, signJWT, setCookie, clearCookie, requireDivisionAuth } from '../middleware/auth.js';
 import { resolveUsername } from './RobloxController.js';
 import { AuthService } from '../services/AuthService.js';
 
@@ -9,6 +9,14 @@ import { AuthService } from '../services/AuthService.js';
 // ladder (OWNER etc.), per explicit request. Compared case-insensitively since Roblox
 // usernames are case-insensitive at login.
 const SYSTEM_ADMIN_ROBLOX_USERNAME = 'thatzanex';
+
+// Undercover: only its own people may learn that it is in here.
+const HIDDEN_SLUG = 'mad';
+
+// Rights of a sub-role, only while the division still has that sub-role. Binds: division id, sub-role.
+const SUBROLE_PERMISSIONS_SQL = `SELECT p.permissions FROM division_subrole_permissions p
+  JOIN divisions d ON d.id = p.division_id
+  WHERE p.division_id = ? AND p.sub_role = ? AND p.sub_role IN (SELECT value FROM json_each(d.sub_roles))`;
 
 function isSystemAdminUser(actor: DivisionSessionPayload): boolean {
   return actor.username?.toLowerCase() === SYSTEM_ADMIN_ROBLOX_USERNAME;
@@ -27,8 +35,8 @@ function isSystemAdminUser(actor: DivisionSessionPayload): boolean {
  *   POST   /api/divisions/auth/login              → exchange an OAuth code for a division session (public)
  *   POST   /api/divisions/auth/logout              → clear the division session (public)
  *   GET    /api/divisions/auth/me                  → current division session identity
- *   GET    /api/divisions                          → list all divisions (public)
- *   GET    /api/divisions/:slug                    → division detail + roster (public)
+ *   GET    /api/divisions                          → list all divisions (public; MAD only for its own people)
+ *   GET    /api/divisions/:slug                    → division detail (public) + roster (system admin, lead, or member of that division)
  *   PATCH  /api/divisions/:slug                    → update color/description/sub_roles (system admin or lead) — icon is fixed
  *   POST   /api/divisions/:slug/members             → add roster member (system admin or lead)
  *   PATCH  /api/divisions/:slug/members/:id        → edit roster member (system admin or lead)
@@ -90,12 +98,18 @@ export class DivisionController {
       .first<{ sub_role: string }>();
     if (!member) return false;
     const row = await env.DATABASE
-      .prepare('SELECT permissions FROM division_subrole_permissions WHERE division_id = ? AND sub_role = ?')
+      .prepare(SUBROLE_PERMISSIONS_SQL)
       .bind(divisionId, member.sub_role)
       .first<{ permissions: string }>();
     if (!row) return false;
     const perms: string[] = JSON.parse(row.permissions ?? '[]');
     return perms.includes(permission);
+  }
+
+  /** canAccess() for the public routes: nobody signed in means no. */
+  private static async visitorHasAccess(request: Request, env: Env, divisionId: number): Promise<boolean> {
+    const actor = await requireDivisionAuth(request, env);
+    return !(actor instanceof Response) && DivisionController.canAccess(env, actor, divisionId);
   }
 
   // ══════════════════════════════ Auth ══════════════════════════════════════
@@ -149,10 +163,14 @@ export class DivisionController {
   // ══════════════════════════════ Divisions ═════════════════════════════════
 
   // ─── GET /api/divisions ───────────────────────────────────────────────────────
-  static async list(_req: Request, env: Env): Promise<Response> {
+  static async list(request: Request, env: Env): Promise<Response> {
     const o = DivisionController.origin(env);
     const rows = await env.DATABASE.prepare('SELECT * FROM divisions ORDER BY name ASC').all<DivisionRow>();
-    const divisions = rows.results.map(d => ({ ...d, sub_roles: JSON.parse(d.sub_roles ?? '[]') }));
+    const hidden = rows.results.find(d => d.slug === HIDDEN_SLUG);
+    const showHidden = !!hidden && await DivisionController.visitorHasAccess(request, env, hidden.id);
+    const divisions = rows.results
+      .filter(d => d !== hidden || showHidden)
+      .map(d => ({ ...d, sub_roles: JSON.parse(d.sub_roles ?? '[]') }));
     return json({ divisions }, 200, o);
   }
 
@@ -167,7 +185,11 @@ export class DivisionController {
     const division = await DivisionController.getDivisionBySlug(env, slug);
     if (!division) return err('Division nicht gefunden', 404, o);
 
-    const members = await env.DATABASE
+    // Answers 200 without the roster, not 401: a 401 makes api.js sign the visitor out
+    const access = await DivisionController.visitorHasAccess(request, env, division.id);
+    if (!access && division.slug === HIDDEN_SLUG) return err('Division nicht gefunden', 404, o);
+
+    const members = !access ? { results: [] } : await env.DATABASE
       .prepare('SELECT id, roblox_id, username, sub_role, joined_at, created_at FROM division_members WHERE division_id = ? ORDER BY sub_role ASC, username ASC')
       .bind(division.id)
       .all<DivisionMemberRow>();
@@ -175,6 +197,7 @@ export class DivisionController {
     return json({
       division: { ...division, sub_roles: JSON.parse(division.sub_roles ?? '[]') },
       members: members.results,
+      members_hidden: !access,
     }, 200, o);
   }
 
@@ -198,10 +221,16 @@ export class DivisionController {
     }
     const cleanSubRoles = subRoles.map((s: string) => s.trim());
 
-    await env.DATABASE
-      .prepare('UPDATE divisions SET color = ?, description = ?, sub_roles = ? WHERE id = ?')
-      .bind(color, description, JSON.stringify(cleanSubRoles), division.id)
-      .run();
+    const subRolesJson = JSON.stringify(cleanSubRoles);
+    await env.DATABASE.batch([
+      env.DATABASE
+        .prepare('UPDATE divisions SET color = ?, description = ?, sub_roles = ? WHERE id = ?')
+        .bind(color, description, subRolesJson, division.id),
+      // A deleted sub-role loses its rights, so they don't come back with a new one of the same name
+      env.DATABASE
+        .prepare('DELETE FROM division_subrole_permissions WHERE division_id = ? AND sub_role NOT IN (SELECT value FROM json_each(?))')
+        .bind(division.id, subRolesJson),
+    ]);
 
     await auditLog(env.DATABASE, null, 'DIVISION_UPDATE', 'divisions', String(division.id), { slug: division.slug, actorRobloxId: actor.robloxId }, getIP(request));
     return json({ success: true }, 200, o);
@@ -504,7 +533,7 @@ export class DivisionController {
     for (const row of memberRows.results) {
       if (!row.sub_role) continue;
       const perm = await env.DATABASE
-        .prepare('SELECT permissions FROM division_subrole_permissions WHERE division_id = ? AND sub_role = ?')
+        .prepare(SUBROLE_PERMISSIONS_SQL)
         .bind(row.id, row.sub_role)
         .first<{ permissions: string }>();
       if (perm) permissions[row.slug] = JSON.parse(perm.permissions ?? '[]');
