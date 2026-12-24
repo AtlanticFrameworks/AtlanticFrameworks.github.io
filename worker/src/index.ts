@@ -25,6 +25,7 @@ import { PosterAuthController }   from './controllers/PosterAuthController.js';
 import { CommandController }      from './controllers/CommandController.js';
 import { ClearanceController }    from './controllers/ClearanceController.js';
 import { GameLogController }      from './controllers/GameLogController.js';
+import { LiveController }         from './controllers/LiveController.js';
 import { renderDocs }           from './utils/docs.js';
 import { verifyTOTP, signSession, verifySession } from './utils/totp.js';
 
@@ -266,6 +267,9 @@ const ROUTES: Route[] = [
 
   // ── Game Logs (Roblox server → Discord bot, own Bearer key) ───────────────
   route('POST', '/api/game/log',                          GameLogController.post         as UserlessHandler, true),
+  // Live numbers: every game server reports itself, the public website reads the sum
+  route('POST', '/api/game/status',                       LiveController.report          as UserlessHandler, true),
+  route('GET',  '/api/live',                              LiveController.get             as UserlessHandler, true),
 
   // ── Team Management (ADMIN+) ──────────────────────────────────────────────
   route('GET',    '/api/mgmt/users',                      ManagementController.listStaff      as Handler),

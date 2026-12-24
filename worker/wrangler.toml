@@ -42,6 +42,7 @@ ENVIRONMENT        = "production"
 ALLOWED_ORIGIN     = "https://bwrp.net"
 ROBLOX_GROUP_ID    = "34246821"
 ROBLOX_UNIVERSE_ID = "6003245325"
+GAME_UNIVERSE_ID   = "10788262940"  # The released game (BWRP v2), public numbers for /api/live
 ROBLOX_PLACE_ID    = "136750166564584"   # Main Game Place (for server list)
 # PROTECTED_JOB_IDS  = "job-id-1,job-id-2"  # Comma-separated Roblox server Job IDs protected from Restart All
 

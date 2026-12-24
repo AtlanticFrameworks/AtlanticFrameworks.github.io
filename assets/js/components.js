@@ -23,7 +23,8 @@ async function loadComponent(elementId, filePath) {
             const currentPath = window.location.pathname.split('/').pop() || 'index';
             const navLinks = element.querySelectorAll('nav a');
             navLinks.forEach(link => {
-                if (link.getAttribute('href') === currentPath) {
+                if (link.getAttribute('href') === currentPath.replace('.html', '')) {
+                    link.setAttribute('aria-current', 'page');
                     link.classList.add('text-white');
                     link.classList.remove('text-gray-400');
                     const span = link.querySelector('span');
@@ -44,6 +45,14 @@ async function loadComponent(elementId, filePath) {
 }
 
 document.addEventListener('DOMContentLoaded', () => {
-    loadComponent('navbar-container', 'assets/components/header.html');
-    loadComponent('footer-container', 'assets/components/footer.html');
+    loadComponent('navbar-container', document.getElementById('navbar-container')?.dataset.src || 'assets/components/header.html').then(() => solid());
+    loadComponent('footer-container', document.getElementById('footer-container')?.dataset.src || 'assets/components/footer.html');
+
+    // new public header (site-header.html): solid background after scrolling, menu on small screens
+    const solid = () => document.querySelector('.top')?.classList.toggle('solid', scrollY > 40);
+    addEventListener('scroll', solid, { passive: true });
+    document.addEventListener('click', (e) => {
+        const button = e.target.closest('.menu-btn');
+        if (button) button.setAttribute('aria-expanded', document.querySelector('.top').classList.toggle('open'));
+    });
 });

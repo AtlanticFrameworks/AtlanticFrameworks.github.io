@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="de" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Einheiten | Bundeswehr Roleplay</title>
+
+    <meta name="description" content="Alle zwölf Einheiten von Bundeswehr Roleplay: was sie tun, wie du reinkommst und wie viele gerade im Dienst sind.">
+
+    <!-- Open Graph / Social Preview -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Bundeswehr Roleplay">
+    <meta property="og:locale" content="de_DE">
+    <meta property="og:url" content="https://bwrp.net/einheiten">
+    <meta property="og:title" content="Einheiten | Bundeswehr Roleplay">
+    <meta property="og:description" content="Alle zwölf Einheiten von Bundeswehr Roleplay: was sie tun, wie du reinkommst und wie viele gerade im Dienst sind.">
+    <meta property="og:image" content="https://bwrp.net/assets/images/og-image.png">
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Bundeswehr Roleplay — Wir. Dienen. Roblox.">
+
+    <!-- X / Twitter -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Einheiten | Bundeswehr Roleplay">
+    <meta name="twitter:description" content="Alle zwölf Einheiten von Bundeswehr Roleplay: was sie tun, wie du reinkommst und wie viele gerade im Dienst sind.">
+    <meta name="twitter:image" content="https://bwrp.net/assets/images/og-image.png">
+    <meta name="twitter:image:alt" content="Bundeswehr Roleplay — Wir. Dienen. Roblox.">
+
+    <meta name="theme-color" content="#090a0b">
+    <link rel="canonical" href="https://bwrp.net/einheiten">
+
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" href="/assets/images/logo.png">
+    <link rel="manifest" href="/manifest.json">
+    <script>document.documentElement.classList.add("js")</script>
+    <link rel="stylesheet" href="/assets/css/site.css">
+</head>
+
+<body>
+<a href="#inhalt" class="skip" data-i18n="home.skip">Zum Inhalt</a>
+<div id="navbar-container" data-src="/assets/components/site-header.html"></div>
+
+<main id="inhalt" class="sub">
+<header class="intro slim">
+  <div>
+    <h1 data-i18n="units.h">Einheiten</h1>
+    <p class="lead"><span data-i18n="units.p">Wähl eine Einheit und sieh, was du dort machst und wie du reinkommst.</span> <strong id="units-live"></strong></p>
+  </div>
+</header>
+<ul class="squad">
+  <li><a href="#bundeswehr"><img src="/assets/images/site/unit-bundeswehr.webp" width="400" height="400" alt=""><b>Bundeswehr</b><span></span></a></li>
+  <li><a href="#feldjaeger"><img src="/assets/images/site/unit-feldjaeger.webp" width="400" height="400" alt=""><b>Feldjäger</b><span></span></a></li>
+  <li><a href="#sani"><img src="/assets/images/site/unit-sani.webp" width="400" height="400" alt=""><b>Sanitätsdienst</b><span></span></a></li>
+  <li><a href="#ksk"><img src="/assets/images/site/unit-ksk.webp" width="400" height="400" alt=""><b>Kommando Spezialkräfte</b><span></span></a></li>
+  <li><a href="#wachbtl"><img src="/assets/images/site/unit-wachbtl.webp" width="400" height="400" alt="" loading="lazy"><b>Wachbataillon</b><span></span></a></li>
+  <li><a href="#marine"><img src="/assets/images/site/unit-marine.webp" width="400" height="400" alt="" loading="lazy"><b>Marine</b><span></span></a></li>
+  <li><a href="#klw"><img src="/assets/images/site/unit-klw.webp" width="400" height="400" alt="" loading="lazy"><b>Kommando Luftwaffe</b><span></span></a></li>
+  <li><a href="#abc"><img src="/assets/images/site/unit-abc.webp" width="400" height="400" alt="" loading="lazy"><b>ABC-Abwehrtruppe</b><span></span></a></li>
+  <li><a href="#logistik"><img src="/assets/images/site/unit-logistik.webp" width="400" height="400" alt="" loading="lazy"><b>Logistiktruppe</b><span></span></a></li>
+  <li><a href="#un"><img src="/assets/images/site/unit-un.webp" width="400" height="400" alt="" loading="lazy"><b>United Nations</b><span></span></a></li>
+  <li><a href="#raider"><img src="/assets/images/site/unit-raider.webp" width="400" height="400" alt="" loading="lazy"><b>Raider</b><span></span></a></li>
+  <li><a href="#zivilist"><img src="/assets/images/site/unit-zivilist.webp" width="400" height="400" alt="" loading="lazy"><b>Zivilist</b><span></span></a></li>
+</ul>
+<dialog class="unit-box" id="unit-box" aria-labelledby="box-name">
+  <div class="fig"><img id="box-img" alt=""></div>
+  <div class="box-text">
+    <button type="button" class="close" data-i18n="units.close">Schließen</button>
+    <h2 id="box-name"></h2>
+    <p class="duty-now" id="box-duty"></p>
+    <p class="lead" id="box-desc"></p>
+    <ul class="points" id="box-does"></ul>
+    <p class="note" id="box-call"></p>
+    <div class="actions" id="box-action"></div>
+    <a class="note" id="box-rules" href="/regelwerk" data-i18n="units.rules">Regeln dieser Einheit</a>
+  </div>
+</dialog>
+</main>
+
+<div id="footer-container" data-src="/assets/components/site-footer.html"></div>
+<script src="/assets/js/i18n.js?v=20261224"></script>
+<script src="/assets/js/components.js?v=20261224"></script>
+<script src="/assets/js/motion.js"></script>
+<script src="/assets/js/units.js"></script>
+<script src="/assets/js/einheiten.js"></script>
+</body>
+</html>

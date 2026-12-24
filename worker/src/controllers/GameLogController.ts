@@ -1,6 +1,6 @@
 import type { Env } from '../types/index.js';
 
-function reply(status: number, error?: string, extra: Record<string, string> = {}): Response {
+export function reply(status: number, error?: string, extra: Record<string, string> = {}): Response {
   return new Response(JSON.stringify(error ? { error } : { ok: true }), {
     status,
     headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store', ...extra },
@@ -8,7 +8,7 @@ function reply(status: number, error?: string, extra: Record<string, string> = {
 }
 
 /** Compare fixed-size digests so the timing says nothing about the key. */
-async function sameKey(given: string, expected: string): Promise<boolean> {
+export async function sameKey(given: string, expected: string): Promise<boolean> {
   const encoder = new TextEncoder();
   const [a, b] = (await Promise.all([given, expected].map((v) => crypto.subtle.digest('SHA-256', encoder.encode(v)))))
     .map((d) => new Uint8Array(d));

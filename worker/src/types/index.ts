@@ -33,6 +33,7 @@ export interface Env {
   ALLOWED_ORIGIN:      string;
   ROBLOX_GROUP_ID:     string;
   ROBLOX_UNIVERSE_ID:  string;   // Roblox Universe ID
+  GAME_UNIVERSE_ID:    string;   // The released game (BWRP v2), read by /api/live
   ROBLOX_PLACE_ID:     string;   // Main place ID for server list
   ROBLOX_CLOUD_KEY:    string;   // Roblox Open Cloud API Key
   ROBLOX_POSTER_AUTH:  string;   // Roblox OAuth client secret for thumbnail:read (client ID: 4476395122713340611)

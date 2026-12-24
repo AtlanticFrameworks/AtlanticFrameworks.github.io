@@ -225,3 +225,10 @@ CREATE TABLE IF NOT EXISTS division_subrole_permissions (
   permissions TEXT    NOT NULL DEFAULT '[]',
   PRIMARY KEY (division_id, sub_role)
 );
+
+CREATE TABLE IF NOT EXISTS game_servers (
+  job_id  TEXT    PRIMARY KEY,
+  units   TEXT    NOT NULL DEFAULT '{}',
+  event   TEXT,
+  seen_at INTEGER NOT NULL
+);
