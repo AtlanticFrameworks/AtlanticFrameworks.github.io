@@ -1,2090 +1,551 @@
-<!-- ==============================================
-     SIDEBAR
-=============================================== -->
-<button id="sidebar-toggle" onclick="toggleSidebar()"
-    class="fixed top-4 left-4 z-50 md:hidden bg-tac-dark/90 p-2 rounded border border-tac-border text-white backdrop-blur-md">
-    <i data-lucide="menu" class="w-6 h-6"></i>
-</button>
-
-<aside id="sidebar"
-    class="fixed md:relative z-40 w-64 h-full bg-tac-panel border-r border-tac-border flex flex-col transform -translate-x-full md:translate-x-0 transition-transform duration-300">
-
-    <!-- Sidebar Header -->
-    <div class="h-16 flex items-center px-6 border-b border-tac-border relative">
-        <div class="absolute left-0 top-0 bottom-0 w-1 bg-tac-amber"></div>
-        <i data-lucide="target" class="w-6 h-6 text-tac-amber mr-3"></i>
-        <h2 class="font-display text-xl font-bold tracking-widest text-white uppercase">KOMMANDO</h2>
-    </div>
-
-    <!-- Operator Profile -->
-    <div id="sidebar-profile" class="p-5 border-b border-tac-border bg-black/20">
-        <div class="flex items-center gap-4">
-            <div class="relative">
-                <img id="user-avatar" src="" alt="Avatar" class="w-10 h-10 rounded border border-tac-border grayscale">
-                <div class="absolute -bottom-1 -right-1 w-3 h-3 bg-tac-green border-2 border-tac-panel rounded-full">
-                </div>
-            </div>
-            <div class="overflow-hidden">
-                <p id="user-name" class="font-mono text-[11px] font-bold text-white truncate">Laden...</p>
-                <p id="user-rank" class="font-mono text-[9px] text-tac-amber uppercase tracking-wider mt-0.5 truncate">
-                    VERIFY</p>
-            </div>
-        </div>
-    </div>
-
-    <!-- Navigation -->
-    <nav class="flex-1 px-3 py-6 space-y-1 overflow-y-auto">
-        <p class="font-mono text-[10px] text-tac-muted tracking-widest mb-3 px-3">MODULE</p>
-
-        <button onclick="showTab('home')" data-tab="home"
-            class="nav-btn nav-active w-full flex items-center gap-3 px-3 py-2.5 text-sm font-mono transition-all text-tac-amber bg-tac-amber/10 border-l-2 border-tac-amber">
-            <i data-lucide="layout-dashboard" class="w-4 h-4"></i> ÜBERSICHT
-        </button>
-        <button onclick="showTab('shift')" data-tab="shift"
-            class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 text-sm font-mono transition-all text-zinc-500 hover:text-white border-l-2 border-transparent hover:border-zinc-700">
-            <i data-lucide="clock" class="w-4 h-4"></i> DIENST
-        </button>
-        <button onclick="showTab('roster')" data-tab="roster"
-            class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 text-sm font-mono transition-all text-zinc-500 hover:text-white border-l-2 border-transparent hover:border-zinc-700">
-            <i data-lucide="users" class="w-4 h-4"></i> PERSONAL
-        </button>
-        <button onclick="showTab('modcenter')" data-tab="modcenter"
-            class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 text-sm font-mono transition-all text-zinc-500 hover:text-white border-l-2 border-transparent hover:border-zinc-700 relative overflow-hidden group">
-            <div class="absolute inset-0 bg-tac-amber/5 opacity-0 group-hover:opacity-100 transition-opacity"></div>
-            <i data-lucide="zap" class="w-4 h-4"></i>
-            <span>MOD-ZENTRUM</span>
-        </button>
-        <button onclick="showTab('watchlist'); loadWatchlist();" data-tab="watchlist"
-            class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 text-sm font-mono transition-all text-zinc-500 hover:text-white border-l-2 border-transparent hover:border-zinc-700 relative overflow-hidden group">
-            <div class="absolute inset-0 bg-yellow-500/5 opacity-0 group-hover:opacity-100 transition-opacity"></div>
-            <i data-lucide="alert-octagon" class="w-4 h-4 group-hover:text-yellow-400 transition-colors"></i>
-            <span id="watchlist-nav-badge" class="group-hover:text-yellow-400 transition-colors">WATCHLIST</span>
-        </button>
-        <button onclick="showTab('cases'); loadCaseBrowser();" data-tab="cases"
-            class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 text-sm font-mono transition-all text-zinc-500 hover:text-white border-l-2 border-transparent hover:border-zinc-700 relative overflow-hidden group">
-            <div class="absolute inset-0 bg-tac-red/5 opacity-0 group-hover:opacity-100 transition-opacity"></div>
-            <i data-lucide="folder-open" class="w-4 h-4 group-hover:text-tac-red transition-colors"></i>
-            <span class="group-hover:text-tac-red transition-colors">FALLAKTEN</span>
-        </button>
-        <button onclick="showTab('radar'); loadServerIntel();" data-tab="radar"
-            class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 text-sm font-mono transition-all text-zinc-500 hover:text-white border-l-2 border-transparent hover:border-zinc-700 relative overflow-hidden group">
-            <div class="absolute inset-0 bg-tac-green/5 opacity-0 group-hover:opacity-100 transition-opacity"></div>
-            <i data-lucide="radar" class="w-4 h-4 group-hover:text-tac-green transition-colors"></i>
-            <span class="group-hover:text-tac-green transition-colors">SERVER INTEL</span>
-        </button>
-
-        <button onclick="showTab('shiftlog'); loadShiftLog();" data-tab="shiftlog" id="nav-shiftlog"
-            style="display:none"
-            class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 text-sm font-mono transition-all text-zinc-500 hover:text-white border-l-2 border-transparent hover:border-zinc-700 relative overflow-hidden group">
-            <div class="absolute inset-0 bg-purple-500/5 opacity-0 group-hover:opacity-100 transition-opacity"></div>
-            <i data-lucide="bar-chart-2" class="w-4 h-4 group-hover:text-purple-400 transition-colors"></i>
-            <span class="group-hover:text-purple-400 transition-colors">SCHICHTLOG</span>
-        </button>
-
-        <p class="font-mono text-[10px] text-tac-muted tracking-widest mt-6 mb-3 px-3">IN-GAME</p>
-
-        <button onclick="showTab('gamepanel')" data-tab="gamepanel"
-            class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 text-sm font-mono transition-all text-tac-green/70 hover:text-tac-green border-l-2 border-transparent hover:border-tac-green relative overflow-hidden group"
-            id="nav-gamepanel">
-            <div class="absolute inset-0 bg-tac-green/5 opacity-0 group-hover:opacity-100 transition-opacity"></div>
-            <i data-lucide="gamepad-2" class="w-4 h-4"></i>
-            <span>GAME PANEL</span>
-        </button>
-
-        <p class="font-mono text-[10px] text-tac-muted tracking-widest mt-6 mb-3 px-3" id="nav-section-owner"
-            style="display:none">SYSTEM</p>
-
-        <button onclick="showTab('management'); loadStaffManagement();" data-tab="management" id="nav-management"
-            style="display:none"
-            class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 text-sm font-mono transition-all text-purple-400/70 hover:text-purple-400 border-l-2 border-transparent hover:border-purple-400 relative overflow-hidden group">
-            <div class="absolute inset-0 bg-purple-500/5 opacity-0 group-hover:opacity-100 transition-opacity"></div>
-            <i data-lucide="user-cog" class="w-4 h-4"></i>
-            <span>TEAM-MANAGEMENT</span>
-        </button>
-
-        <button onclick="showTab('discord'); loadDiscordTab();" data-tab="discord" id="nav-discord"
-            style="display:none"
-            class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 text-sm font-mono transition-all text-indigo-400/70 hover:text-indigo-400 border-l-2 border-transparent hover:border-indigo-400 relative overflow-hidden group">
-            <div class="absolute inset-0 bg-indigo-500/5 opacity-0 group-hover:opacity-100 transition-opacity"></div>
-            <i data-lucide="message-square" class="w-4 h-4"></i>
-            <span>DISCORD</span>
-        </button>
-
-        <a href="/dbpanel" target="_blank" id="nav-dbpanel" style="display:none"
-            class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 text-sm font-mono transition-all text-red-400/70 hover:text-red-400 border-l-2 border-transparent hover:border-red-400 relative overflow-hidden group">
-            <div class="absolute inset-0 bg-red-500/5 opacity-0 group-hover:opacity-100 transition-opacity"></div>
-            <i data-lucide="database" class="w-4 h-4"></i>
-            <span>DB PANEL</span>
-            <i data-lucide="external-link" class="w-3 h-3 ml-auto opacity-50"></i>
-        </a>
-
-        <p class="font-mono text-[10px] text-tac-muted tracking-widest mt-6 mb-3 px-3">DOKUMENTATION</p>
-
-        <button onclick="showTab('rules')" data-tab="rules"
-            class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 text-sm font-mono transition-all text-zinc-500 hover:text-white border-l-2 border-transparent hover:border-zinc-700">
-            <i data-lucide="book-open" class="w-4 h-4"></i> RICHTLINIEN
-        </button>
-        <button onclick="showTab('commands')" data-tab="commands"
-            class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 text-sm font-mono transition-all text-zinc-500 hover:text-white border-l-2 border-transparent hover:border-zinc-700">
-            <i data-lucide="terminal" class="w-4 h-4"></i> BEFEHLE
-        </button>
-        <button onclick="showTab('sanctions')" data-tab="sanctions"
-            class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 text-sm font-mono transition-all text-tac-red/60 hover:text-tac-red border-l-2 border-transparent hover:border-tac-red/50 relative overflow-hidden group">
-            <div class="absolute inset-0 bg-tac-red/5 opacity-0 group-hover:opacity-100 transition-opacity"></div>
-            <i data-lucide="gavel" class="w-4 h-4"></i> SANKTIONS-CODES
-        </button>
+<!-- Dashboard of team.html, loaded after the login (enterDashboard). Styles: assets/css/staff.css -->
+<div class="desk">
+  <aside id="sidebar" class="menu">
+    <a class="wordmark" href="/"><img src="/assets/images/site/logo.webp" width="480" height="139" alt="Bundeswehr Roleplay"></a>
+    <nav aria-label="Bereiche">
+      <button type="button" class="nav-btn" aria-current="page" data-tab="home" onclick="showTab('home');"><svg class="ico" aria-hidden="true"><use href="/assets/images/site/icons.svg#layout-dashboard"/></svg><span>Übersicht</span></button>
+      <button type="button" class="nav-btn" data-tab="shift" onclick="showTab('shift');"><svg class="ico" aria-hidden="true"><use href="/assets/images/site/icons.svg#clock"/></svg><span>Dienst</span></button>
+      <button type="button" class="nav-btn" data-tab="roster" onclick="showTab('roster');"><svg class="ico" aria-hidden="true"><use href="/assets/images/site/icons.svg#users"/></svg><span>Team</span></button>
+      <p>Moderation</p>
+      <button type="button" class="nav-btn" data-tab="modcenter" onclick="showTab('modcenter');"><svg class="ico" aria-hidden="true"><use href="/assets/images/site/icons.svg#gavel"/></svg><span>Fall eintragen</span></button>
+      <button type="button" class="nav-btn" data-tab="gamepanel" onclick="showTab('gamepanel');" id="nav-gamepanel"><svg class="ico" aria-hidden="true"><use href="/assets/images/site/icons.svg#shield-ban"/></svg><span>Kicken &amp; Sperren</span></button>
+      <button type="button" class="nav-btn" data-tab="cases" onclick="showTab('cases'); loadCaseBrowser();"><svg class="ico" aria-hidden="true"><use href="/assets/images/site/icons.svg#folder-open"/></svg><span>Fallakten</span></button>
+      <button type="button" class="nav-btn" data-tab="watchlist" onclick="showTab('watchlist'); loadWatchlist();"><svg class="ico" aria-hidden="true"><use href="/assets/images/site/icons.svg#eye"/></svg><span>Watchlist</span><span id="watchlist-nav-badge" class="pill"></span></button>
+      <button type="button" class="nav-btn" data-tab="radar" onclick="showTab('radar'); loadServerIntel();"><svg class="ico" aria-hidden="true"><use href="/assets/images/site/icons.svg#server"/></svg><span>Spielserver</span></button>
+      <p id="nav-section-owner" style="display:none">Verwaltung</p>
+      <button type="button" class="nav-btn" data-tab="shiftlog" onclick="showTab('shiftlog'); loadShiftLog();" id="nav-shiftlog" style="display:none"><svg class="ico" aria-hidden="true"><use href="/assets/images/site/icons.svg#calendar-clock"/></svg><span>Dienstzeiten</span></button>
+      <button type="button" class="nav-btn" data-tab="management" onclick="showTab('management'); loadStaffManagement();" id="nav-management" style="display:none"><svg class="ico" aria-hidden="true"><use href="/assets/images/site/icons.svg#user-cog"/></svg><span>Rollen &amp; Zugang</span></button>
+      <button type="button" class="nav-btn" data-tab="discord" onclick="showTab('discord'); loadDiscordTab();" id="nav-discord" style="display:none"><svg class="ico" aria-hidden="true"><use href="/assets/images/site/icons.svg#megaphone"/></svg><span>Discord-Ankündigung</span></button>
+      <a href="/dbpanel" target="_blank" id="nav-dbpanel" class="nav-btn" style="display:none"><svg class="ico" aria-hidden="true"><use href="/assets/images/site/icons.svg#database"/></svg><span>Datenbank</span><svg class="ico" aria-hidden="true"><use href="/assets/images/site/icons.svg#external-link"/></svg></a>
+      <p>Hilfe</p>
+      <button type="button" class="nav-btn" data-tab="rules" onclick="showTab('rules');"><svg class="ico" aria-hidden="true"><use href="/assets/images/site/icons.svg#book-open"/></svg><span>Nachschlagen</span></button>
+      <button type="button" class="nav-btn" onclick="startTutorial()"><svg class="ico" aria-hidden="true"><use href="/assets/images/site/icons.svg#circle-help"/></svg><span>Einführung</span></button>
+      <a href="/" class="nav-btn"><svg class="ico" aria-hidden="true"><use href="/assets/images/site/icons.svg#globe"/></svg><span>Zur Website</span></a>
     </nav>
-
-    <!-- Bottom Actions -->
-    <div class="p-4 border-t border-tac-border">
-        <a href="index"
-            class="flex items-center gap-2 text-[10px] p-2 text-tac-muted font-mono hover:text-white transition-colors mb-2">
-            <i data-lucide="arrow-left" class="w-3 h-3"></i> ZURÜCK ZUR WEBSITE
-        </a>
-        <button onclick="startTutorial()"
-            class="w-full flex items-center justify-center gap-2 px-3 py-2 text-xs font-mono text-tac-amber hover:bg-tac-amber/10 border border-tac-amber/20 transition-all clip-both mb-2">
-            <i data-lucide="help-circle" class="w-4 h-4"></i> HILFE / TUTORIAL
-        </button>
-        <button onclick="logout()"
-            class="w-full flex items-center justify-center gap-2 px-3 py-2 text-xs font-mono text-tac-red hover:bg-tac-red/10 border border-tac-red/20 transition-all clip-both">
-            <i data-lucide="log-out" class="w-4 h-4"></i> SITZUNG BEENDEN
-        </button>
+    <div id="sidebar-profile" class="who">
+      <img id="user-avatar" alt="">
+      <div><b id="user-name">Laden...</b><span id="user-rank"></span></div>
+      <button type="button" class="icon-btn" onclick="logout()" aria-label="Abmelden" title="Abmelden"><svg class="ico" aria-hidden="true"><use href="/assets/images/site/icons.svg#log-out"/></svg></button>
     </div>
-</aside>
+  </aside>
 
-<!-- ==============================================
-     MAIN CONTENT AREA
-=============================================== -->
-<main class="flex-1 flex flex-col min-w-0 bg-tac-dark/95 backdrop-blur-sm relative">
+  <div class="bar">
+    <button type="button" class="menu-btn icon-btn" id="sidebar-toggle" onclick="toggleSidebar()" aria-label="Menü" aria-expanded="false" aria-controls="sidebar"><svg class="ico" aria-hidden="true"><use href="/assets/images/site/icons.svg#menu"/></svg></button>
+    <a class="wordmark" href="/"><img src="/assets/images/site/logo.webp" width="480" height="139" alt="Bundeswehr Roleplay"></a>
+    <button type="button" class="find" onclick="openPalette()" aria-label="Spieler oder Bereich suchen"><svg class="ico" aria-hidden="true"><use href="/assets/images/site/icons.svg#search"/></svg><span>Spieler oder Bereich suchen</span><kbd>Strg K</kbd></button>
+    <button type="button" class="plate quiet" id="shift-bar" onclick="showTab('shift')" aria-label="Zum Dienst"><i class="led"></i><svg class="ico" aria-hidden="true"><use href="/assets/images/site/icons.svg#clock"/></svg><span id="shift-chip" class="num label">Nicht im Dienst</span></button>
+    <button type="button" id="notes-fab" class="plate quiet" onclick="toggleNotes()" style="display:none" aria-label="Notizen"><svg class="ico" aria-hidden="true"><use href="/assets/images/site/icons.svg#sticky-note"/></svg><span class="label">Notizen</span><span id="notes-pin-badge" class="pill hidden"></span></button>
+  </div>
 
-    <!-- Top Status Bar -->
-    <header
-        class="h-16 border-b border-tac-border flex items-center justify-between px-6 bg-tac-panel/50 flex-shrink-0">
-        <div class="flex items-center gap-4">
-            <span class="flex h-2.5 w-2.5 relative">
-                <span
-                    class="animate-ping absolute inline-flex h-full w-full rounded-full bg-tac-green opacity-75"></span>
-                <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-tac-green"></span>
-            </span>
-            <span class="font-mono text-xs text-tac-green tracking-widest hidden sm:inline">VERBINDUNG STABIL</span>
+  <main class="work">
+
+    <!-- Übersicht -->
+    <div id="tab-home" class="tab-content block">
+      <div class="head">
+        <div class="title"><div><h2>Übersicht</h2><p><span id="sys-time"></span>. Was möchtest du tun?</p></div></div>
+        <button type="button" class="plate" id="home-shift-btn" onclick="showTab('shift'); if(!isShiftActive) toggleShift();"><svg class="ico" aria-hidden="true"><use href="/assets/images/site/icons.svg#play"/></svg>Dienst starten</button>
+      </div>
+      <div class="quick">
+        <button type="button" onclick="showTab('modcenter')"><span class="tile-ico"><svg class="ico" aria-hidden="true"><use href="/assets/images/site/icons.svg#gavel"/></svg></span><span><b>Fall eintragen</b><small>Strafe festlegen</small></span><svg class="ico" aria-hidden="true"><use href="/assets/images/site/icons.svg#chevron-right"/></svg></button>
+        <button type="button" onclick="showTab('gamepanel')" data-ingame-only><span class="tile-ico"><svg class="ico" aria-hidden="true"><use href="/assets/images/site/icons.svg#shield-ban"/></svg></span><span><b>Kicken &amp; Sperren</b><small>Sofort im Spiel</small></span><svg class="ico" aria-hidden="true"><use href="/assets/images/site/icons.svg#chevron-right"/></svg></button>
+        <button type="button" onclick="showTab('cases'); loadCaseBrowser();"><span class="tile-ico"><svg class="ico" aria-hidden="true"><use href="/assets/images/site/icons.svg#folder-open"/></svg></span><span><b>Fallakten</b><small>Frühere Strafen</small></span><svg class="ico" aria-hidden="true"><use href="/assets/images/site/icons.svg#chevron-right"/></svg></button>
+        <button type="button" onclick="showTab('watchlist'); loadWatchlist();"><span class="tile-ico"><svg class="ico" aria-hidden="true"><use href="/assets/images/site/icons.svg#eye"/></svg></span><span><b>Watchlist</b><small>Spieler im Blick</small></span><svg class="ico" aria-hidden="true"><use href="/assets/images/site/icons.svg#chevron-right"/></svg></button>
+      </div>
+      <div class="figures" id="my-stats-grid">
+        <div><svg class="ico" aria-hidden="true"><use href="/assets/images/site/icons.svg#history"/></svg><b id="stat-total-shifts">–</b><span>Deine Schichten</span></div>
+        <div><svg class="ico" aria-hidden="true"><use href="/assets/images/site/icons.svg#clock"/></svg><b id="stat-total-hours">–</b><span>Stunden im Dienst</span></div>
+        <div><svg class="ico" aria-hidden="true"><use href="/assets/images/site/icons.svg#file-text"/></svg><b id="stat-week-cases">–</b><span>Fälle in 7 Tagen</span></div>
+        <div><svg class="ico" aria-hidden="true"><use href="/assets/images/site/icons.svg#ban"/></svg><b id="stat-total-bans">–</b><span>Bans insgesamt</span></div>
+      </div>
+      <div class="grid two">
+        <section class="card fill">
+          <h3><svg class="ico" aria-hidden="true"><use href="/assets/images/site/icons.svg#activity"/></svg>Letzte Aktivität</h3>
+          <div id="activity-feed" class="log scroll"></div>
+        </section>
+        <div class="stack">
+          <section class="card">
+            <h3><svg class="ico" aria-hidden="true"><use href="/assets/images/site/icons.svg#gauge"/></svg>Systemstatus</h3>
+            <div class="pairs">
+              <div><span><svg class="ico" aria-hidden="true"><use href="/assets/images/site/icons.svg#database"/></svg>Datenbank</span><span id="status-db">Prüfe...</span></div>
+              <div><span><svg class="ico" aria-hidden="true"><use href="/assets/images/site/icons.svg#gamepad-2"/></svg>Roblox</span><span id="status-roblox">Prüfe...</span></div>
+              <div><span><svg class="ico" aria-hidden="true"><use href="/assets/images/site/icons.svg#message-square"/></svg>Discord</span><span id="status-discord-api">Prüfe...</span></div>
+              <div><span><svg class="ico" aria-hidden="true"><use href="/assets/images/site/icons.svg#bot"/></svg>Discord-Bot</span><span id="status-discord-bot">Prüfe...</span></div>
+            </div>
+          </section>
+          <section class="card grow">
+            <h3><svg class="ico" aria-hidden="true"><use href="/assets/images/site/icons.svg#newspaper"/></svg>Neues im Panel</h3>
+            <div id="announcements-feed" class="news"><p>Keine Neuigkeiten.</p></div>
+          </section>
         </div>
-        <div class="flex items-center gap-4">
-            <!-- Shift Status Chip -->
-            <div id="shift-chip"
-                class="hidden md:flex items-center gap-1.5 font-mono text-[10px] text-tac-muted tracking-wider px-2 py-1 border border-tac-border bg-tac-panel">
-                AUS DIENST
-            </div>
-            <div
-                class="font-mono text-xs text-tac-muted tracking-widest flex items-center gap-2 bg-black/40 px-3 py-1.5 border border-tac-border">
-                <span id="sys-time">00:00:00 UTC</span>
-                <i data-lucide="wifi" class="w-3.5 h-3.5 text-tac-green"></i>
-            </div>
-        </div>
-    </header>
-
-    <!-- CONTENT WRAPPER -->
-    <div class="flex-1 overflow-x-hidden overflow-y-auto p-6 md:p-8 scroll-smooth relative">
-
-        <!-- ==========================================
-             TAB: DASHBOARD / ÜBERSICHT
-        =========================================== -->
-        <div id="tab-home" class="tab-content block animate-fade-in">
-            <div class="mb-8">
-                <h2 class="font-display text-2xl md:text-3xl font-bold text-white uppercase tracking-wider">Taktische
-                    Übersicht</h2>
-                <p class="font-mono text-xs text-tac-muted mt-1">SYSTEM-STATUS UND GLOBALE MELDUNGEN</p>
-            </div>
-
-            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-                <!-- Vitals -->
-                <div class="lg:col-span-2 grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <!-- Status Card 1: Core System -->
-                    <div class="bg-tac-panel border border-tac-border p-5 relative overflow-hidden group">
-                        <div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity"><i
-                                data-lucide="database" class="w-16 h-16 text-tac-amber"></i></div>
-                        <p class="font-mono text-[10px] text-tac-muted tracking-widest mb-1">SYSTEM INTEGRITÄT</p>
-                        <p class="font-display text-3xl font-bold text-white">AKTIV</p>
-                        <div class="mt-4 pt-4 border-t border-tac-border space-y-1.5 font-mono text-xs">
-                            <div class="flex justify-between">
-                                <span class="text-zinc-500">STAFF PANEL / DB</span>
-                                <span id="status-db" class="text-tac-green font-bold">AKTIV</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Status Card 2: External Services -->
-                    <div class="bg-tac-panel border border-tac-border p-5 relative overflow-hidden group">
-                        <div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity"><i
-                                data-lucide="wifi" class="w-16 h-16 text-tac-amber"></i></div>
-                        <p class="font-mono text-[10px] text-tac-muted tracking-widest mb-1">EXTERNE KNOTEN</p>
-                        <p class="font-display text-3xl font-bold text-white">VERBUNDEN</p>
-                        <div class="mt-4 pt-4 border-t border-tac-border space-y-1.5 font-mono text-xs">
-                            <div class="flex justify-between">
-                                <span class="text-zinc-500">ROBLOX API</span>
-                                <span id="status-roblox" class="text-tac-green font-bold">SYNCED</span>
-                            </div>
-                            <div class="flex justify-between">
-                                <span class="text-zinc-500">DISCORD API</span>
-                                <span id="status-discord-api" class="text-tac-muted font-bold">PRÜFE...</span>
-                            </div>
-                            <div class="flex justify-between">
-                                <span class="text-zinc-500">DISCORD BOT</span>
-                                <span id="status-discord-bot" class="text-tac-muted font-bold">PRÜFE...</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Announcements -->
-                    <div class="sm:col-span-2 bg-tac-panel border border-tac-border p-5 flex flex-col">
-                        <p class="font-mono text-[10px] text-tac-muted tracking-widest mb-4">NEUESTE FUNKSAMMLUNGEN</p>
-                        <div id="announcements-feed" class="space-y-3 flex-1 flex flex-col justify-center">
-                            <!-- Injected generated content -->
-                            <div class="text-center text-tac-muted font-mono text-xs py-4">KEINE NEUEN FUNKSPRÜCHE</div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Right Column (Quick Actions + My Stats) -->
-                <div class="space-y-4">
-                    <!-- My Stats Widget -->
-                    <div class="bg-tac-panel border border-tac-border p-5">
-                        <h3
-                            class="font-display font-bold text-white uppercase tracking-wider mb-4 text-sm flex items-center gap-2">
-                            <i data-lucide="bar-chart-2" class="w-4 h-4 text-tac-amber"></i> Meine Statistiken
-                        </h3>
-                        <div id="my-stats-grid" class="grid grid-cols-2 gap-3">
-                            <div class="bg-tac-dark border border-tac-border p-3 text-center">
-                                <p class="font-display text-xl font-bold text-white" id="stat-total-shifts">–</p>
-                                <p class="font-mono text-[9px] text-tac-muted mt-1 uppercase">Schichten</p>
-                            </div>
-                            <div class="bg-tac-dark border border-tac-border p-3 text-center">
-                                <p class="font-display text-xl font-bold text-tac-amber" id="stat-total-hours">–</p>
-                                <p class="font-mono text-[9px] text-tac-muted mt-1 uppercase">Stunden Ges.</p>
-                            </div>
-                            <div class="bg-tac-dark border border-tac-border p-3 text-center">
-                                <p class="font-display text-xl font-bold text-tac-green" id="stat-week-cases">–</p>
-                                <p class="font-mono text-[9px] text-tac-muted mt-1 uppercase">Fälle (7d)</p>
-                            </div>
-                            <div class="bg-tac-dark border border-tac-border p-3 text-center">
-                                <p class="font-display text-xl font-bold text-tac-red" id="stat-total-bans">–</p>
-                                <p class="font-mono text-[9px] text-tac-muted mt-1 uppercase">Bans Ges.</p>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="bg-tac-amber/5 border border-tac-amber/30 p-5 clip-tl">
-                        <h3
-                            class="font-display font-bold text-tac-amber uppercase tracking-wider mb-2 flex items-center gap-2">
-                            <i data-lucide="shield-alert" class="w-4 h-4"></i> Schnelleinsatz
-                        </h3>
-                        <p class="font-mono text-xs text-zinc-400 mb-4 leading-relaxed">
-                            Starten Sie Ihre Schicht oder prüfen Sie Spielerakten im Schnellmodus.
-                        </p>
-                        <div class="flex flex-col gap-2">
-                            <button onclick="showTab('shift'); if(!isShiftActive) toggleShift();"
-                                class="bg-tac-amber text-black font-bold font-mono text-sm py-2 hover:bg-white transition-colors clip-br bracket-hover">
-                                DIENST STARTEN
-                            </button>
-                            <button onclick="showTab('modcenter')"
-                                class="bg-transparent border border-tac-border text-white font-bold font-mono text-sm py-2 hover:border-blue-500 hover:text-blue-400 transition-colors mt-1">
-                                SCHNELL-MODERATOR
-                            </button>
-                        </div>
-                    </div>
-
-                    <div class="bg-tac-panel border border-tac-border p-5 overflow-hidden h-64 flex flex-col">
-                        <h3
-                            class="font-display font-bold text-white uppercase tracking-wider mb-3 text-sm flex items-center gap-2">
-                            <i data-lucide="radio" class="w-4 h-4 text-tac-muted"></i> System-Log
-                        </h3>
-                        <div id="activity-feed" class="flex-1 overflow-y-auto space-y-2 pr-1 font-mono text-[10px]">
-                            <!-- Activity injected via db.js -->
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <!-- ==========================================
-             TAB: DIENST (SHIFT TERMINAL)
-        =========================================== -->
-        <div id="tab-shift" class="tab-content hidden animate-fade-in text-gray-300">
-            <div class="flex flex-col md:flex-row md:items-end justify-between border-b border-tac-border pb-4 mb-6">
-                <div>
-                    <h2 class="font-display text-2xl md:text-3xl font-bold text-white uppercase tracking-wider">
-                        Dienst-Terminal</h2>
-                    <p class="font-mono text-xs text-tac-muted mt-1">ZEITERFASSUNG UND EINSATZ-METRIKEN</p>
-                </div>
-            </div>
-
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-                <!-- TIMER -->
-                <div
-                    class="lg:col-span-5 bg-tac-panel border border-tac-border p-6 flex flex-col items-center justify-center relative shadow-[inset_0_0_40px_rgba(0,0,0,0.8)]">
-                    <div class="hud-corners absolute inset-4 pointer-events-none"></div>
-
-                    <p class="font-mono text-[10px] text-tac-muted tracking-widest mb-6">AKTIVE EINSATZZEIT</p>
-
-                    <div class="relative w-48 h-48 flex items-center justify-center mb-8">
-                        <svg class="absolute inset-0 w-full h-full text-tac-border" viewBox="0 0 100 100">
-                            <circle cx="50" cy="50" r="45" fill="none" stroke="currentColor" stroke-width="2" />
-                        </svg>
-                        <svg class="absolute inset-0 w-full h-full text-tac-green transform -rotate-90 origin-center"
-                            viewBox="0 0 100 100">
-                            <circle id="timer-progress" cx="50" cy="50" r="45" fill="none" stroke="currentColor"
-                                stroke-width="2" stroke-dasharray="283" stroke-dashoffset="283"
-                                class="transition-[stroke-dashoffset] duration-1000" />
-                        </svg>
-                        <span id="shift-timer-display"
-                            class="block text-4xl font-mono font-bold text-white tracking-tight relative z-10 w-full text-center">00:00:00</span>
-                    </div>
-
-                    <div class="flex gap-3 w-full max-w-[280px]">
-                        <button id="btn-shift-start" onclick="toggleShift()"
-                            class="flex-1 bg-tac-green/10 border border-tac-green text-tac-green font-mono font-bold py-3 hover:bg-tac-green hover:text-black transition-all clip-both text-sm flex justify-center items-center gap-2">
-                            <i data-lucide="play" class="w-4 h-4"></i> Starten
-                        </button>
-                        <button id="btn-shift-stop" onclick="stopShift()" disabled
-                            class="flex-1 bg-transparent border border-tac-border text-tac-muted font-mono font-bold py-3 hover:border-tac-red hover:text-tac-red transition-all clip-both text-sm disabled:opacity-50 disabled:cursor-not-allowed">
-                            Beenden
-                        </button>
-                    </div>
-
-                    <div
-                        class="mt-6 flex items-center justify-center gap-2 border border-tac-border px-3 py-1.5 bg-black">
-                        <div id="shift-status-indicator" class="w-2.5 h-2.5 rounded-full bg-zinc-600 flex-shrink-0">
-                        </div>
-                        <span id="shift-status-text" class="font-mono text-xs text-tac-muted">AUS DIENST</span>
-                    </div>
-                </div>
-
-                <!-- METRICS -->
-                <div class="lg:col-span-7 bg-tac-panel border border-tac-border flex flex-col">
-                    <div class="p-6 flex-1">
-                        <h3
-                            class="font-display font-bold text-white uppercase tracking-wider mb-6 flex items-center gap-2">
-                            <i data-lucide="bar-chart" class="w-4 h-4 text-tac-amber"></i> Einsatz-Protokoll
-                        </h3>
-
-                        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
-                            <!-- Metrik: Fälle -->
-                            <div class="bg-tac-dark border border-tac-border p-3">
-                                <label class="font-mono text-[9px] text-tac-muted tracking-widest block mb-2">FÄLLE
-                                    BEARBEITET</label>
-                                <div class="flex border border-tac-border">
-                                    <button onclick="adjustMetric('shift-cases', -1)"
-                                        class="px-2 hover:bg-tac-border transition-colors text-tac-muted">-</button>
-                                    <input type="number" id="shift-cases" value="0" min="0"
-                                        class="w-full bg-transparent text-center font-mono text-white py-1 focus:outline-none"
-                                        readonly>
-                                    <button onclick="adjustMetric('shift-cases', 1)"
-                                        class="px-2 hover:bg-tac-border transition-colors text-tac-muted">+</button>
-                                </div>
-                            </div>
-                            <!-- Metrik: Bans -->
-                            <div class="bg-tac-dark border border-tac-border p-3">
-                                <label class="font-mono text-[9px] text-tac-muted tracking-widest block mb-2">BANS
-                                    ERTEILT</label>
-                                <div class="flex border border-tac-border">
-                                    <button onclick="adjustMetric('shift-bans', -1)"
-                                        class="px-2 hover:bg-tac-border transition-colors text-tac-muted">-</button>
-                                    <input type="number" id="shift-bans" value="0" min="0"
-                                        class="w-full bg-transparent text-center font-mono text-white py-1 focus:outline-none"
-                                        readonly>
-                                    <button onclick="adjustMetric('shift-bans', 1)"
-                                        class="px-2 hover:bg-tac-border transition-colors text-tac-muted">+</button>
-                                </div>
-                            </div>
-                            <!-- Metrik: Verwarnungen -->
-                            <div class="bg-tac-dark border border-tac-border p-3">
-                                <label
-                                    class="font-mono text-[9px] text-tac-muted tracking-widest block mb-2">VERWARNUNGEN</label>
-                                <div class="flex border border-tac-border">
-                                    <button onclick="adjustMetric('shift-warns', -1)"
-                                        class="px-2 hover:bg-tac-border transition-colors text-tac-muted">-</button>
-                                    <input type="number" id="shift-warns" value="0" min="0"
-                                        class="w-full bg-transparent text-center font-mono text-white py-1 focus:outline-none"
-                                        readonly>
-                                    <button onclick="adjustMetric('shift-warns', 1)"
-                                        class="px-2 hover:bg-tac-border transition-colors text-tac-muted">+</button>
-                                </div>
-                            </div>
-                            <!-- Metrik: Kicks -->
-                            <div class="bg-tac-dark border border-tac-border p-3">
-                                <label class="font-mono text-[9px] text-tac-muted tracking-widest block mb-2">KICKS
-                                    AUSGEFÜHRT</label>
-                                <div class="flex border border-tac-border">
-                                    <button onclick="adjustMetric('shift-kicks', -1)"
-                                        class="px-2 hover:bg-tac-border transition-colors text-tac-muted">-</button>
-                                    <input type="number" id="shift-kicks" value="0" min="0"
-                                        class="w-full bg-transparent text-center font-mono text-white py-1 focus:outline-none"
-                                        readonly>
-                                    <button onclick="adjustMetric('shift-kicks', 1)"
-                                        class="px-2 hover:bg-tac-border transition-colors text-tac-muted">+</button>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Notes -->
-                        <div class="bg-tac-dark border border-tac-border p-4 h-[120px] flex flex-col">
-                            <label class="font-mono text-[9px] text-tac-muted tracking-widest block mb-2">BESONDERE
-                                VORKOMMNISSE / NOTIZEN</label>
-                            <textarea id="shift-notes"
-                                class="w-full flex-1 bg-transparent border-none text-white font-mono text-xs resize-none focus:outline-none"
-                                placeholder="Eingabe..."></textarea>
-                        </div>
-                    </div>
-
-                </div>
-            </div>
-        </div>
-
-        <!-- ==========================================
-             TAB: PERSONAL (ROSTER)
-        =========================================== -->
-        <div id="tab-roster" class="tab-content hidden animate-fade-in">
-            <div
-                class="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4 border-b border-tac-border pb-4">
-                <div>
-                    <h2 class="font-display text-2xl md:text-3xl font-bold text-white uppercase tracking-wider">
-                        Personalakte</h2>
-                    <p class="font-mono text-xs text-tac-muted mt-1">PERSONALÜBERSICHT · ROLLEN AUS DATENBANK</p>
-                </div>
-                <div class="flex gap-3">
-                    <button onclick="loadStaffHierarchy()"
-                        class="bg-tac-panel border border-tac-border px-3 py-2 text-tac-muted hover:text-white transition-colors"
-                        title="Neu laden">
-                        <i data-lucide="refresh-cw" class="w-4 h-4"></i>
-                    </button>
-                    <div id="staff-search-container" class="relative hidden">
-                        <i data-lucide="search"
-                            class="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-tac-muted"></i>
-                        <input type="text" id="staff-search-input" onkeyup="filterStaff()"
-                            placeholder="IDENTIFIKATION..."
-                            class="w-full sm:w-64 bg-tac-dark border border-tac-border pl-10 pr-4 py-2 font-mono text-xs text-white focus:outline-none focus:border-tac-amber transition-colors placeholder:text-zinc-600">
-                    </div>
-                </div>
-            </div>
-
-            <!-- Loading -->
-            <div id="staff-loading" class="flex flex-col items-center justify-center py-20">
-                <i data-lucide="radar" class="w-12 h-12 text-tac-green animate-spin mb-4"></i>
-                <p class="font-mono text-sm text-tac-green cursor-blink">DATENBANK-SCAN LÄUFT</p>
-            </div>
-
-            <!-- Grid – populated dynamically by loadStaffHierarchy() grouped by custom DB roles -->
-            <div id="staff-hierarchy-grid" class="hidden space-y-2">
-                <!-- injected by loadStaffHierarchy() -->
-            </div>
-        </div>
-
-        <!-- ==========================================
-             TAB: MOD-ZENTRUM (combined)
-        =========================================== -->
-        <!-- ─────────────────────────────────────────────────────────────────
-             MOD-ZENTRUM: 3-column layout
-             LEFT  – Player lookup + case history
-             MID   – Action matrix (offense + count + result display)
-             RIGHT – Command generator + checklist
-        ──────────────────────────────────────────────────────────────── -->
-        <div id="tab-modcenter" class="tab-content hidden animate-fade-in text-gray-300">
-
-            <!-- Header -->
-            <div
-                class="flex flex-col sm:flex-row sm:items-end justify-between border-b border-tac-border pb-4 mb-6 gap-2">
-                <div>
-                    <h2
-                        class="font-display text-2xl md:text-3xl font-bold text-white uppercase tracking-wider flex items-center gap-3">
-                        <i data-lucide="zap" class="w-6 h-6 text-tac-amber"></i> Mod-Zentrum
-                    </h2>
-                    <p class="font-mono text-xs text-tac-muted mt-1">SPIELER-LOOKUP · AKTIONS-MATRIX · BEFEHLSGENERATOR
-                    </p>
-                </div>
-                <button onclick="resetModCenter()"
-                    class="font-mono text-[10px] text-tac-muted hover:text-white border border-tac-border px-3 py-1.5 transition-colors self-start sm:self-auto">
-                    RESET
-                </button>
-            </div>
-
-            <!-- 3-column grid on large screens; stacks on mobile -->
-            <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
-
-                <!-- ── COL 1: Spieler-Lookup ──────────────────────────────────── -->
-                <div class="flex flex-col gap-4">
-                    <div class="bg-tac-panel border border-tac-border p-5">
-                        <p class="font-mono text-[10px] text-tac-amber tracking-widest mb-3">01 / IDENTIFIKATION</p>
-                        <div class="flex gap-2">
-                            <input type="text" id="lookup-input" placeholder="Roblox ID oder Username..."
-                                class="flex-1 bg-tac-dark border border-tac-border px-3 py-2 text-white font-mono text-sm focus:outline-none focus:border-tac-amber transition-colors"
-                                onkeydown="if(event.key==='Enter') lookupPlayer()">
-                            <button onclick="lookupPlayer()"
-                                class="bg-tac-amber/10 border border-tac-amber/50 text-tac-amber px-3 hover:bg-tac-amber hover:text-black transition-colors"
-                                title="Suchen">
-                                <i data-lucide="search" class="w-4 h-4"></i>
-                            </button>
-                        </div>
-                        <div id="lookup-loading" class="hidden mt-4 py-3 text-center">
-                            <i data-lucide="loader-2" class="w-5 h-5 text-tac-amber animate-spin mx-auto"></i>
-                        </div>
-                        <!-- Player card -->
-                        <div id="lookup-result"
-                            class="hidden mt-4 bg-black/40 border border-tac-border p-3 animate-fade-in">
-                            <div class="flex items-center gap-3">
-                                <img id="lookup-avatar" src="" alt=""
-                                    class="w-10 h-10 border border-tac-border grayscale">
-                                <div class="flex-1 min-w-0">
-                                    <p id="lookup-username" class="font-mono text-sm font-bold text-white truncate"></p>
-                                    <p id="lookup-rank" class="font-mono text-[10px] text-tac-muted"></p>
-                                </div>
-                                <a id="lookup-profile-btn" href="#" target="_blank"
-                                    class="p-1.5 border border-tac-border hover:text-tac-amber hover:border-tac-amber transition-colors"
-                                    title="Roblox Profil">
-                                    <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
-                                </a>
-                            </div>
-                            <!-- Game Panel shortcut -->
-                            <a id="lookup-gamepanel-btn" href="#" target="_blank"
-                                class="mt-3 flex items-center justify-center gap-2 w-full py-1.5 border border-tac-green/30 text-tac-green/70 hover:text-tac-green hover:border-tac-green font-mono text-[10px] transition-colors">
-                                <i data-lucide="gamepad-2" class="w-3 h-3"></i> GAME PANEL ÖFFNEN
-                            </a>
-                        </div>
-                    </div>
-
-                    <!-- Fall-Historie -->
-                    <div id="case-history-section" class="hidden bg-tac-panel border border-tac-border p-4 flex-1">
-                        <div class="flex justify-between items-center mb-3">
-                            <p class="font-mono text-[10px] text-tac-amber tracking-widest">FALL-HISTORIE</p>
-                            <span id="case-history-count" class="font-mono text-[9px] text-tac-muted"></span>
-                        </div>
-                        <div id="case-history-list" class="space-y-1.5 max-h-56 overflow-y-auto pr-1"></div>
-                    </div>
-
-                    <!-- Protokoll-Checkliste -->
-                    <div class="bg-tac-panel border border-tac-border p-5">
-                        <div class="flex justify-between items-center mb-3">
-                            <p class="font-mono text-[10px] text-tac-amber tracking-widest">04 / PROTOKOLLIERUNG</p>
-                            <button onclick="resetChecklist()"
-                                class="text-[9px] text-tac-muted hover:text-white font-mono">RESET</button>
-                        </div>
-                        <div class="w-full h-0.5 bg-tac-dark mb-4">
-                            <div id="checklist-fill" class="h-full bg-tac-amber w-0 transition-all duration-500"></div>
-                        </div>
-                        <div class="space-y-2.5 font-mono text-xs">
-                            <label class="flex items-center gap-3 cursor-pointer group">
-                                <input type="checkbox"
-                                    class="mod-check appearance-none w-3.5 h-3.5 border border-tac-border checked:bg-tac-amber checked:border-tac-amber transition-colors"
-                                    onchange="toggleChecklist()">
-                                <span class="text-zinc-500 group-hover:text-white transition-colors">Spielerakte in
-                                    Trident geprüft</span>
-                            </label>
-                            <label class="flex items-center gap-3 cursor-pointer group">
-                                <input type="checkbox"
-                                    class="mod-check appearance-none w-3.5 h-3.5 border border-tac-border checked:bg-tac-amber checked:border-tac-amber transition-colors"
-                                    onchange="toggleChecklist()">
-                                <span class="text-zinc-500 group-hover:text-white transition-colors">Richtiger
-                                    Verstoß-Zähler gewählt</span>
-                            </label>
-                            <label class="flex items-center gap-3 cursor-pointer group">
-                                <input type="checkbox"
-                                    class="mod-check appearance-none w-3.5 h-3.5 border border-tac-border checked:bg-tac-amber checked:border-tac-amber transition-colors"
-                                    onchange="toggleChecklist()">
-                                <span class="text-zinc-500 group-hover:text-white transition-colors">Befehl ausgeführt &
-                                    bestraft</span>
-                            </label>
-                            <label class="flex items-center gap-3 cursor-pointer group">
-                                <input type="checkbox"
-                                    class="mod-check appearance-none w-3.5 h-3.5 border border-tac-border checked:bg-tac-amber checked:border-tac-amber transition-colors"
-                                    onchange="toggleChecklist()">
-                                <span class="text-zinc-500 group-hover:text-white transition-colors">Schichtbericht
-                                    aktualisiert (+1)</span>
-                            </label>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- ── COL 2: Aktions-Matrix ───────────────────────────────────── -->
-                <div class="flex flex-col gap-4">
-                    <div class="bg-tac-panel border border-tac-border p-5 flex flex-col gap-4">
-                        <p class="font-mono text-[10px] text-tac-amber tracking-widest">02 / AKTIONS-MATRIX</p>
-
-                        <!-- Vergehen -->
-                        <div>
-                            <label
-                                class="font-mono text-[9px] text-tac-muted block mb-1.5 tracking-widest">VERGEHEN</label>
-                            <div class="relative">
-                                <select id="calc-offense" onchange="runCalculation(); syncOffenseToGenerator();"
-                                    class="w-full bg-tac-dark border border-tac-border text-white font-mono text-sm p-2.5 focus:outline-none focus:border-tac-amber appearance-none cursor-pointer">
-                                    <option value="" disabled selected>[ VERGEHEN AUSWÄHLEN ]</option>
-                                    <optgroup label="KAMPF-VERSTÖSSE">
-                                        <option value="RDM">Random Deathmatch (RDM)</option>
-                                        <option value="VDM">Vehicle Deathmatch (VDM)</option>
-                                        <option value="Spawnkill">Spawn Killing</option>
-                                        <option value="CombatLog">Combat Logging</option>
-                                    </optgroup>
-                                    <optgroup label="ROLEPLAY-VERSTÖSSE">
-                                        <option value="FailRP">Failure to Roleplay (FailRP)</option>
-                                        <option value="Metagaming">Metagaming</option>
-                                        <option value="Powergaming">Powergaming</option>
-                                        <option value="NLR">New Life Rule (NLR)</option>
-                                    </optgroup>
-                                    <optgroup label="VERHALTEN">
-                                        <option value="Toxicity">Toxizität / Beleidigung</option>
-                                        <option value="Spam">Chat Spam</option>
-                                        <option value="Advertising">Fremdwerbung</option>
-                                        <option value="Exploiting">Exploiting / Cheating</option>
-                                        <option value="CUSTOM">-- Eigener Grund --</option>
-                                    </optgroup>
-                                </select>
-                                <i data-lucide="chevron-down"
-                                    class="absolute right-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-tac-muted pointer-events-none"></i>
-                            </div>
-                        </div>
-
-                        <!-- Verstoss-Zähler -->
-                        <div>
-                            <label
-                                class="font-mono text-[9px] text-tac-muted block mb-1.5 tracking-widest">VERSTOSSKONTO</label>
-                            <div class="grid grid-cols-3 gap-1.5">
-                                <label class="cursor-pointer">
-                                    <input type="radio" name="offense-count" value="1" class="peer hidden" checked
-                                        onchange="runCalculation(); syncOffenseToGenerator();">
-                                    <div
-                                        class="bg-tac-dark border border-tac-border text-center py-2 font-mono text-[10px] text-tac-muted peer-checked:bg-tac-amber/20 peer-checked:text-tac-amber peer-checked:border-tac-amber transition-all">
-                                        1. MAL</div>
-                                </label>
-                                <label class="cursor-pointer">
-                                    <input type="radio" name="offense-count" value="2" class="peer hidden"
-                                        onchange="runCalculation(); syncOffenseToGenerator();">
-                                    <div
-                                        class="bg-tac-dark border border-tac-border text-center py-2 font-mono text-[10px] text-tac-muted peer-checked:bg-tac-amber/20 peer-checked:text-tac-amber peer-checked:border-tac-amber transition-all">
-                                        2. MAL</div>
-                                </label>
-                                <label class="cursor-pointer">
-                                    <input type="radio" name="offense-count" value="3" class="peer hidden"
-                                        onchange="runCalculation(); syncOffenseToGenerator();">
-                                    <div
-                                        class="bg-tac-dark border border-tac-border text-center py-2 font-mono text-[10px] text-tac-muted peer-checked:bg-tac-red/20 peer-checked:text-tac-red peer-checked:border-tac-red transition-all">
-                                        3.+ MAL</div>
-                                </label>
-                            </div>
-                        </div>
-
-                        <!-- Quick offense buttons -->
-                        <div class="grid grid-cols-2 gap-1.5">
-                            <button onclick="setOffenseAndCalc('RDM')"
-                                class="border border-tac-border bg-black hover:border-tac-amber hover:text-tac-amber text-tac-muted font-mono text-[10px] py-1.5 transition-colors">RDM</button>
-                            <button onclick="setOffenseAndCalc('FailRP')"
-                                class="border border-tac-border bg-black hover:border-tac-amber hover:text-tac-amber text-tac-muted font-mono text-[10px] py-1.5 transition-colors">FAILRP</button>
-                            <button onclick="setOffenseAndCalc('Toxicity')"
-                                class="border border-tac-border bg-black hover:border-tac-amber hover:text-tac-amber text-tac-muted font-mono text-[10px] py-1.5 transition-colors">TOXIZITÄT</button>
-                            <button onclick="setOffenseAndCalc('NLR')"
-                                class="border border-tac-border bg-black hover:border-tac-amber hover:text-tac-amber text-tac-muted font-mono text-[10px] py-1.5 transition-colors">NLR</button>
-                        </div>
-                    </div>
-
-                    <!-- Empfehlung Display -->
-                    <div
-                        class="bg-[#0a0a0c] border border-tac-border p-6 flex-1 relative overflow-hidden flex flex-col justify-center items-center text-center min-h-[180px]">
-                        <div class="absolute inset-0 bg-grid-pattern opacity-20 pointer-events-none"></div>
-                        <p class="font-mono text-[9px] text-tac-muted tracking-widest mb-3 relative z-10">EMPFOHLENE
-                            MASSNAHME</p>
-                        <h3 id="calc-result"
-                            class="font-display text-3xl md:text-4xl font-bold text-white tracking-widest mb-1 relative z-10 transition-colors">
-                            STANDBY</h3>
-                        <p id="calc-subtext" class="font-mono text-xs text-tac-muted relative z-10">WARTE AUF PARAMETER
-                        </p>
-                    </div>
-                </div>
-
-                <!-- ── COL 3: Case-Builder ───────────────────────────────────────── -->
-                <div class="flex flex-col gap-4">
-                    <div class="bg-tac-panel border border-tac-border p-5 flex flex-col gap-4">
-                        <p class="font-mono text-[10px] text-tac-amber tracking-widest">03 / CASE-BUILDER</p>
-
-                        <!-- Target username -->
-                        <div>
-                            <label class="font-mono text-[9px] text-tac-muted block mb-1.5 tracking-widest">ZIEL (vom
-                                Lookup übernommen)</label>
-                            <input type="text" id="qm-username"
-                                class="w-full bg-tac-dark border border-tac-border px-3 py-2 text-white font-mono text-sm focus:outline-none focus:border-tac-amber transition-colors"
-                                placeholder="Username..." oninput="generateCommand()">
-                        </div>
-
-                        <!-- Aktion -->
-                        <div>
-                            <label class="font-mono text-[9px] text-tac-muted block mb-1.5 tracking-widest">AKTION</label>
-                            <div class="relative">
-                                <select id="qm-action" onchange="onActionChange()"
-                                    class="w-full bg-tac-dark border border-tac-border text-white font-mono text-sm p-2.5 focus:outline-none focus:border-tac-amber appearance-none cursor-pointer">
-                                    <option value="WARN">WARN – Verwarnung</option>
-                                    <option value="KICK">KICK – Rauswurf</option>
-                                    <option value="BAN">BAN – Zeitlicher Bann</option>
-                                    <option value="PERMBAN">PERMBAN – Permanenter Bann</option>
-                                </select>
-                                <i data-lucide="chevron-down"
-                                    class="absolute right-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-tac-muted pointer-events-none"></i>
-                            </div>
-                        </div>
-
-                        <!-- Ban duration (only visible for BAN) -->
-                        <div id="qm-duration-row" class="hidden">
-                            <label class="font-mono text-[9px] text-tac-muted block mb-1.5 tracking-widest uppercase">Dauer (m, h, d, w, y)</label>
-                            <input type="text" id="qm-duration" placeholder="z.B. 1h, 2d, 1w... leer für permanent"
-                                class="w-full bg-tac-dark border border-tac-border px-3 py-2 text-white font-mono text-sm focus:outline-none focus:border-tac-amber transition-colors"
-                                oninput="generateCommand()">
-                        </div>
-
-                        <!-- Custom reason (editable, auto-filled by matrix) -->
-                        <div>
-                            <label class="font-mono text-[9px] text-tac-muted block mb-1.5 tracking-widest">GRUND
-                                <span class="text-zinc-600 font-sans normal-case">(editierbar)</span></label>
-                            <input type="text" id="qm-reason"
-                                class="w-full bg-tac-dark border border-tac-border px-3 py-2 text-white font-mono text-sm focus:outline-none focus:border-tac-amber transition-colors"
-                                placeholder="Verstoßbeschreibung eingeben..." oninput="generateCommand()">
-                        </div>
-
-                        <!-- Generated Trident command -->
-                        <div id="qm-command-box" class="hidden animate-fade-in">
-                            <label
-                                class="font-mono text-[9px] text-orange-400 font-bold tracking-widest block mb-1">TRIDENT
-                                BEFEHL (INGAME)</label>
-                            <div class="flex items-stretch border border-orange-500/20 bg-black">
-                                <input type="text" id="qm-trident-output"
-                                    class="flex-1 bg-transparent px-3 py-2 font-mono text-[10px] text-white focus:outline-none"
-                                    readonly>
-                                <button onclick="copyCommand()"
-                                    class="bg-orange-500/10 px-3 hover:bg-orange-500 hover:text-black transition-colors text-orange-400 border-l border-orange-500/20">
-                                    <i data-lucide="copy" class="w-3.5 h-3.5"></i>
-                                </button>
-                            </div>
-                        </div>
-
-                        <!-- LOG CASE button (visible when command is ready) -->
-                        <div id="qm-action-row" class="hidden">
-                            <button onclick="logModCenterCase()"
-                                class="w-full bg-tac-green/10 border border-tac-green/30 text-tac-green hover:bg-tac-green hover:text-black font-mono text-[10px] py-2.5 transition-colors flex items-center justify-center gap-2">
-                                <i data-lucide="file-plus" class="w-3.5 h-3.5"></i> CASE IN DATENBANK EINTRAGEN
-                            </button>
-                        </div>
-
-                        <!-- Hint when nothing is filled -->
-                        <p id="qm-hint" class="font-mono text-[9px] text-tac-muted text-center py-1">
-                            Vergehen in der Aktions-Matrix wählen oder Grund direkt eingeben
-                        </p>
-                    </div>
-                </div>
-
-            </div>
-        </div>
-
-        <!-- ==========================================
-             TAB: SCHICHTLOG (ADMIN+)
-        =========================================== -->
-        <div id="tab-shiftlog" class="tab-content hidden animate-fade-in text-gray-300">
-            <div
-                class="flex flex-col sm:flex-row sm:items-end justify-between border-b border-purple-500/30 pb-4 mb-6 gap-4">
-                <div>
-                    <h2
-                        class="font-display text-2xl md:text-3xl font-bold text-purple-400 uppercase tracking-wider flex items-center gap-3">
-                        <i data-lucide="bar-chart-2" class="w-6 h-6"></i> Schichtlog
-                    </h2>
-                    <p class="font-mono text-xs text-purple-500/60 mt-1">SCHICHTÜBERSICHT DES GESAMTEN TEAMS ·
-                        MANAGEMENT+</p>
-                </div>
-                <div class="flex gap-2 items-center flex-wrap">
-                    <select id="sl-mode" onchange="loadShiftLog()"
-                        class="bg-tac-panel border border-tac-border text-white font-mono text-xs px-3 py-2 focus:outline-none focus:border-purple-500">
-                        <option value="summary">ZUSAMMENFASSUNG</option>
-                        <option value="log">EINZELNE SCHICHTEN</option>
-                    </select>
-                    <select id="sl-sort" onchange="loadShiftLog()"
-                        class="bg-tac-panel border border-tac-border text-white font-mono text-xs px-3 py-2 focus:outline-none focus:border-purple-500">
-                        <option value="total_seconds">NACH AKTIVZEIT</option>
-                        <option value="total_shifts">NACH SCHICHTANZAHL</option>
-                        <option value="total_cases">NACH FÄLLEN</option>
-                        <option value="total_bans">NACH BANS</option>
-                    </select>
-                    <button onclick="loadShiftLog()"
-                        class="bg-tac-panel border border-tac-border px-3 py-2 text-tac-muted hover:text-purple-400 hover:border-purple-500/50 transition-colors font-mono text-[10px] flex items-center gap-1">
-                        <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
-                    </button>
-                </div>
-            </div>
-
-            <!-- Summary mode -->
-            <div id="sl-summary" class="hidden">
-                <div id="sl-summary-grid" class="space-y-2"></div>
-            </div>
-
-            <!-- Log mode -->
-            <div id="sl-log" class="hidden">
-                <div class="bg-tac-card border border-tac-border overflow-hidden">
-                    <div class="overflow-x-auto">
-                        <table class="w-full font-mono text-[11px]">
-                            <thead>
-                                <tr class="border-b border-tac-border">
-                                    <th class="text-left px-4 py-3 text-tac-muted font-medium tracking-widest">
-                                        MITARBEITER</th>
-                                    <th class="text-left px-4 py-3 text-tac-muted font-medium tracking-widest">ROLLE
-                                    </th>
-                                    <th class="text-left px-4 py-3 text-tac-muted font-medium tracking-widest">START
-                                    </th>
-                                    <th class="text-left px-4 py-3 text-tac-muted font-medium tracking-widest">DAUER
-                                    </th>
-                                    <th class="text-center px-4 py-3 text-tac-muted font-medium tracking-widest">FÄLLE
-                                    </th>
-                                    <th class="text-center px-4 py-3 text-tac-muted font-medium tracking-widest">BANS
-                                    </th>
-                                    <th class="text-center px-4 py-3 text-tac-muted font-medium tracking-widest">WARNS
-                                    </th>
-                                    <th class="text-center px-4 py-3 text-tac-muted font-medium tracking-widest">KICKS
-                                    </th>
-                                    <th class="text-left px-4 py-3 text-tac-muted font-medium tracking-widest">STATUS
-                                    </th>
-                                </tr>
-                            </thead>
-                            <tbody id="sl-log-tbody">
-                                <tr>
-                                    <td colspan="9" class="text-center text-tac-muted py-10">Lade...</td>
-                                </tr>
-                            </tbody>
-                        </table>
-                    </div>
-                </div>
-                <div class="flex items-center justify-between mt-3">
-                    <button id="sl-prev" onclick="slPage(-1)"
-                        class="font-mono text-[10px] text-tac-muted border border-tac-border px-3 py-1.5 hover:text-white hover:border-zinc-500 transition-colors disabled:opacity-30 disabled:cursor-not-allowed">←
-                        ZURÜCK</button>
-                    <span id="sl-page-info" class="font-mono text-[10px] text-tac-muted"></span>
-                    <button id="sl-next" onclick="slPage(1)"
-                        class="font-mono text-[10px] text-tac-muted border border-tac-border px-3 py-1.5 hover:text-white hover:border-zinc-500 transition-colors disabled:opacity-30 disabled:cursor-not-allowed">WEITER
-                        →</button>
-                </div>
-            </div>
-
-            <!-- Loading / empty states -->
-            <div id="sl-loading" class="flex flex-col items-center justify-center py-16 hidden">
-                <i data-lucide="loader-2" class="w-8 h-8 text-purple-400 animate-spin mb-3"></i>
-                <p class="font-mono text-xs text-tac-muted">LADE SCHICHTDATEN...</p>
-            </div>
-            <div id="sl-empty" class="hidden text-center py-12">
-                <i data-lucide="clock" class="w-10 h-10 text-tac-muted mx-auto mb-3"></i>
-                <p class="font-mono text-sm text-tac-muted">KEINE SCHICHTEN GEFUNDEN</p>
-            </div>
-        </div>
-
-        <!-- ==========================================
-             TAB: FALLAKTEN (CASE BROWSER)
-        =========================================== -->
-        <div id="tab-cases" class="tab-content hidden animate-fade-in text-gray-300">
-            <div
-                class="flex flex-col md:flex-row md:items-end justify-between border-b border-tac-red/30 pb-4 mb-6 gap-4">
-                <div>
-                    <h2
-                        class="font-display text-2xl md:text-3xl font-bold text-tac-red uppercase tracking-wider flex items-center gap-3">
-                        <i data-lucide="folder-open" class="w-6 h-6"></i> Fallakten
-                    </h2>
-                    <p class="font-mono text-xs text-tac-red/60 mt-1">ALLE MODERATIVEN EINTRÄGE AUS DER DATENBANK</p>
-                </div>
-                <div id="cases-total-badge"
-                    class="hidden font-mono text-[10px] text-tac-muted border border-tac-border px-3 py-1.5 bg-tac-panel">
-                    <span id="cases-total-count" class="text-white font-bold">0</span> Gesamteinträge
-                </div>
-            </div>
-
-            <!-- Filter bar -->
-            <div class="flex flex-wrap gap-3 mb-5">
-                <div class="flex gap-1">
-                    <button onclick="setCaseFilter('type','')" id="cf-all"
-                        class="case-filter-btn active font-mono text-[10px] px-3 py-1.5 border border-tac-border bg-tac-panel hover:border-zinc-500 transition-colors">ALLE</button>
-                    <button onclick="setCaseFilter('type','WARN')" id="cf-warn"
-                        class="case-filter-btn font-mono text-[10px] px-3 py-1.5 border border-tac-border bg-black hover:border-yellow-500 hover:text-yellow-400 transition-colors">WARN</button>
-                    <button onclick="setCaseFilter('type','KICK')" id="cf-kick"
-                        class="case-filter-btn font-mono text-[10px] px-3 py-1.5 border border-tac-border bg-black hover:border-orange-400 hover:text-orange-400 transition-colors">KICK</button>
-                    <button onclick="setCaseFilter('type','BAN')" id="cf-ban"
-                        class="case-filter-btn font-mono text-[10px] px-3 py-1.5 border border-tac-border bg-black hover:border-tac-red hover:text-tac-red transition-colors">BAN</button>
-                    <button onclick="setCaseFilter('type','PERMBAN')" id="cf-perm"
-                        class="case-filter-btn font-mono text-[10px] px-3 py-1.5 border border-tac-border bg-black hover:border-red-800 hover:text-red-600 transition-colors">PERMBAN</button>
-                </div>
-                <div class="flex-1 min-w-40 relative">
-                    <i data-lucide="search"
-                        class="absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-tac-muted"></i>
-                    <input type="text" id="cases-search" placeholder="Username suchen..."
-                        class="w-full bg-tac-dark border border-tac-border pl-9 pr-3 py-1.5 font-mono text-xs text-white focus:outline-none focus:border-tac-red/50 transition-colors"
-                        oninput="debounceCaseSearch()" onkeydown="if(event.key==='Enter') loadCaseBrowser(true)">
-                </div>
-            </div>
-
-            <!-- Loading -->
-            <div id="cases-loading" class="flex flex-col items-center justify-center py-20 hidden">
-                <i data-lucide="loader-2" class="w-10 h-10 text-tac-muted animate-spin mb-3"></i>
-                <p class="font-mono text-xs text-tac-muted">LADE AKTEN...</p>
-            </div>
-
-            <!-- Case list -->
-            <div id="cases-list" class="space-y-2"></div>
-
-            <!-- Load more -->
-            <div id="cases-load-more" class="hidden mt-6 text-center">
-                <button onclick="loadCaseBrowser(false, true)"
-                    class="font-mono text-xs text-tac-muted border border-tac-border px-6 py-2 hover:text-white hover:border-zinc-500 transition-colors bg-tac-panel">
-                    WEITERE LADEN
-                </button>
-            </div>
-        </div>
-
-        <!-- ==========================================
-             TAB: SERVER INTEL (RADAR)
-        =========================================== -->
-        <div id="tab-radar" class="tab-content hidden animate-fade-in text-gray-300">
-            <div
-                class="flex flex-col md:flex-row md:items-end justify-between border-b border-tac-green/30 pb-4 mb-6 gap-4">
-                <div>
-                    <h2
-                        class="font-display text-2xl md:text-3xl font-bold text-tac-green uppercase tracking-wider flex items-center gap-3">
-                        <i data-lucide="radar" class="w-6 h-6"></i> Server Intel
-                    </h2>
-                    <p class="font-mono text-xs text-tac-green/60 mt-1">LIVE-ÜBERSICHT ALLER AKTIVEN SPIELSERVER</p>
-                </div>
-                <div class="flex items-center gap-3 flex-wrap">
-                    <div id="radar-summary"
-                        class="hidden font-mono text-[10px] text-tac-muted border border-tac-border px-3 py-1.5 bg-tac-panel">
-                        <span id="radar-total-players" class="text-tac-green font-bold">0</span> Spieler auf
-                        <span id="radar-server-count" class="text-white font-bold">0</span> Servern
-                    </div>
-                    <button onclick="loadServerIntel()" id="radar-refresh-btn"
-                        class="bg-tac-panel border border-tac-border px-3 py-1.5 text-tac-muted hover:text-tac-green hover:border-tac-green/50 transition-colors font-mono text-[10px] flex items-center gap-2">
-                        <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i> REFRESH
-                    </button>
-                    <!-- Restart All — only shown to ADMIN+ (set visibility in JS) -->
-                    <button id="radar-restart-all-btn" onclick="confirmRestartAll()" style="display:none"
-                        class="bg-tac-panel border border-tac-red/50 px-3 py-1.5 text-tac-red/70 hover:text-tac-red hover:border-tac-red transition-colors font-mono text-[10px] flex items-center gap-2">
-                        <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i> RESTART ALL
-                    </button>
-                </div>
-            </div>
-
-            <!-- Loading -->
-            <div id="radar-loading" class="flex flex-col items-center justify-center py-20">
-                <i data-lucide="radar" class="w-12 h-12 text-tac-green animate-spin mb-4"></i>
-                <p class="font-mono text-sm text-tac-green cursor-blink">SIGNAL WIRD GESUCHT</p>
-            </div>
-
-            <!-- Error -->
-            <div id="radar-error" class="hidden text-center py-12">
-                <i data-lucide="wifi-off" class="w-10 h-10 text-tac-muted mx-auto mb-3"></i>
-                <p class="font-mono text-sm text-tac-muted" id="radar-error-msg">SERVER NICHT ERREICHBAR</p>
-                <p class="font-mono text-[10px] text-zinc-600 mt-2">Stelle sicher dass ROBLOX_UNIVERSE_ID konfiguriert
-                    ist.</p>
-            </div>
-
-            <!-- Empty state -->
-            <div id="radar-empty" class="hidden text-center py-12">
-                <i data-lucide="server-off" class="w-10 h-10 text-tac-muted mx-auto mb-3"></i>
-                <p class="font-mono text-sm text-tac-muted">KEINE AKTIVEN SERVER</p>
-            </div>
-
-            <!-- Server Grid -->
-            <div id="radar-grid" class="hidden grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
-                <!-- cards injected by loadServerIntel() -->
-            </div>
-        </div>
-
-        <!-- ==========================================
-             TAB: WATCHLIST
-        =========================================== -->
-        <div id="tab-watchlist" class="tab-content hidden animate-fade-in text-gray-300">
-            <div
-                class="flex flex-col md:flex-row md:items-end justify-between border-b border-yellow-500/30 pb-4 mb-6 gap-4">
-                <div>
-                    <h2
-                        class="font-display text-2xl md:text-3xl font-bold text-yellow-500 uppercase tracking-wider flex items-center gap-3">
-                        <i data-lucide="alert-octagon" class="w-6 h-6"></i> Watchlist
-                    </h2>
-                    <p class="font-mono text-xs text-yellow-500/60 mt-1">PERSONEN UNTER BESONDERER BEOBACHTUNG</p>
-                </div>
-                <button onclick="openAddWatchlistModal()"
-                    class="bg-yellow-500/10 border border-yellow-500/50 text-yellow-400 px-4 py-2 hover:bg-yellow-500 hover:text-black transition-colors font-mono text-xs flex items-center gap-2">
-                    <i data-lucide="plus" class="w-4 h-4"></i> EINTRAG HINZUFÜGEN
-                </button>
-            </div>
-
-            <!-- Loading -->
-            <div id="watchlist-loading" class="flex flex-col items-center justify-center py-20 hidden">
-                <i data-lucide="loader-2" class="w-10 h-10 text-tac-muted animate-spin mb-3"></i>
-                <p class="font-mono text-xs text-tac-muted">LADE VERZEICHNIS...</p>
-            </div>
-
-            <!-- List -->
-            <div id="watchlist-list" class="grid grid-cols-1 lg:grid-cols-2 gap-4">
-                <!-- injected by loadWatchlist() -->
-            </div>
-
-            <!-- Empty -->
-            <div id="watchlist-empty" class="hidden text-center py-12">
-                <i data-lucide="check-circle" class="w-10 h-10 text-tac-muted mx-auto mb-3"></i>
-                <p class="font-mono text-sm text-tac-muted">KEINE AKTIVEN EINTRÄGE</p>
-            </div>
-        </div>
-
-        <!-- Add Modal -->
-        <div id="watchlist-modal" class="fixed inset-0 z-[9200] hidden items-center justify-center">
-            <div class="absolute inset-0 bg-black/80 backdrop-blur-sm" onclick="closeAddWatchlistModal()"></div>
-            <div class="relative bg-tac-panel border border-tac-border shadow-2xl w-full max-w-md mx-4 p-6">
-                <h3
-                    class="font-display font-bold text-white uppercase tracking-wider mb-6 border-b border-tac-border pb-3">
-                    Watchlist Eintrag</h3>
-                <div class="space-y-4">
-                    <div>
-                        <label class="block font-mono text-[10px] text-tac-muted uppercase mb-1">Roblox Username /
-                            ID</label>
-                        <input type="text" id="wl-input" placeholder="Wird automatisch vervollständigt..."
-                            class="w-full bg-tac-dark border border-tac-border px-3 py-2 text-white font-mono text-sm focus:border-yellow-500 outline-none transition-colors">
-                    </div>
-                    <div>
-                        <label class="block font-mono text-[10px] text-tac-muted uppercase mb-1">Grund /
-                            Beobachtung</label>
-                        <textarea id="wl-reason" rows="3" placeholder="Warum soll diese Person beobachtet werden?"
-                            class="w-full bg-tac-dark border border-tac-border px-3 py-2 text-white font-mono text-sm focus:border-yellow-500 outline-none transition-colors resize-none"></textarea>
-                    </div>
-                    <div class="flex gap-3 pt-2">
-                        <button onclick="closeAddWatchlistModal()"
-                            class="flex-1 font-mono text-xs py-2.5 border border-tac-border text-tac-muted hover:text-white transition-colors">ABBRECHEN</button>
-                        <button onclick="submitWatchlist()"
-                            class="flex-1 font-mono text-xs py-2.5 bg-yellow-500 text-black font-bold hover:bg-yellow-400 transition-colors uppercase">SPEICHERN</button>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <!-- ==========================================
-             TAB: RICHTLINIEN
-        =========================================== -->
-        <div id="tab-rules" class="tab-content hidden animate-fade-in text-gray-300">
-            <div
-                class="flex flex-col md:flex-row md:items-end justify-between border-b border-tac-border pb-4 mb-6 gap-4">
-                <div>
-                    <h2 class="font-display text-2xl md:text-3xl font-bold text-white uppercase tracking-wider">
-                        Richtlinien</h2>
-                    <p class="font-mono text-xs text-tac-muted mt-1">DOKUMENTATION & VORSCHRIFTEN</p>
-                </div>
-                <div class="bg-tac-panel border border-tac-border px-3 py-1 font-mono text-[10px] text-tac-amber">
-                    VERSION 2.0 // DE
-                </div>
-            </div>
-
-            <!-- Ingame Rules -->
-            <div class="mb-12">
-                <div class="bg-blue-500/10 border-l-4 border-blue-500 p-4 mb-6">
-                    <h3 class="font-bold text-blue-400 flex items-center gap-2 uppercase tracking-wide text-sm"><i
-                            data-lucide="shield" class="w-4 h-4"></i> Ingame Moderation</h3>
-                    <p class="text-xs text-blue-300/70 font-mono mt-1">Gültig für alle Teammitglieder mit
-                        Trident-Rechten.</p>
-                </div>
-
-                <div class="space-y-6">
-                    <section class="bg-tac-panel border border-tac-border p-5 relative overflow-hidden">
-                        <div class="absolute top-0 left-0 bottom-0 w-1 bg-tac-muted opacity-50"></div>
-                        <h4 class="font-display text-lg text-white mb-3">§1 – Allgemeine Grundsätze</h4>
-                        <ul class="list-disc pl-5 space-y-2 text-sm text-zinc-400">
-                            <li>Als Moderator repräsentierst du das Projekt.</li>
-                            <li>Verhalten muss stets <strong class="text-zinc-200">respektvoll, neutral und
-                                    regelkonform</strong> sein.</li>
-                            <li>Entscheidungen sind objektiv zu treffen und nachvollziehbar zu begründen.</li>
-                        </ul>
-                    </section>
-
-                    <section
-                        class="bg-tac-panel border border-tac-border p-5 relative overflow-hidden border-l-tac-red">
-                        <div class="absolute top-0 left-0 bottom-0 w-1 bg-tac-red opacity-50"></div>
-                        <h4 class="font-display text-lg text-white mb-3">§2 – Ingame-Banns & Ausführung</h4>
-                        <div class="bg-tac-red/5 border border-tac-red/20 p-3 mb-3 text-sm">
-                            <p class="font-bold text-tac-red mb-1">WICHTIG:</p>
-                            Jeder Ingame-Bann ist grundsätzlich als <strong>IP-Bann</strong> durchzuführen
-                            (Trident-Panel Schalter beachten).
-                        </div>
-                        <p class="text-sm text-zinc-400 font-mono">Dokumentationspflicht: <code
-                                class="bg-black text-tac-amber px-1">Grund | Gebannt von [Name]</code></p>
-                    </section>
-
-                    <section class="bg-tac-panel border border-tac-border p-5 relative overflow-hidden">
-                        <div class="absolute top-0 left-0 bottom-0 w-1 bg-tac-muted opacity-50"></div>
-                        <h4 class="font-display text-lg text-white mb-3">§3 – Verhalten im RP</h4>
-                        <ul class="list-disc pl-5 space-y-2 text-sm text-zinc-400">
-                            <li>Mod-Rechte (Noclip, Godmode) dürfen <strong class="text-zinc-200">niemals</strong>
-                                außerhalb eines aktiven Supportfalls genutzt werden.</li>
-                            <li>Einmischung in fremde RP-Situationen ist verboten.</li>
-                        </ul>
-                    </section>
-                </div>
-            </div>
-
-        </div>
-
-        <!-- ==========================================
-             TAB: BEFEHLE (COMMANDS)
-        =========================================== -->
-        <div id="tab-commands" class="tab-content hidden animate-fade-in text-gray-300">
-            <div class="flex flex-col md:flex-row md:items-end justify-between border-b border-tac-border pb-4 mb-6">
-                <div>
-                    <h2 class="font-display text-2xl md:text-3xl font-bold text-white uppercase tracking-wider">
-                        Befehlsreferenz</h2>
-                    <p class="font-mono text-xs text-tac-muted mt-1">INGAME-SYNTAX · TRIDENT MODERATIONSSYSTEM</p>
-                </div>
-            </div>
-
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
-                <!-- TRIDENT – Bestrafungen -->
-                <div class="bg-tac-panel border border-orange-500/30 overflow-hidden relative">
-                    <div class="absolute top-0 right-0 p-8 opacity-5"><i data-lucide="shield"
-                            class="w-24 h-24 text-orange-500"></i></div>
-                    <div
-                        class="bg-orange-500/10 p-4 border-b border-orange-500/30 flex justify-between items-center relative z-10">
-                        <h3 class="font-bold text-orange-400 flex items-center gap-2 uppercase tracking-widest text-sm">
-                            <i data-lucide="shield" class="w-4 h-4"></i> TRIDENT – BESTRAFUNGEN
-                        </h3>
-                        <a href="https://trident.bot/dashboard/1436737649636409356/panel" target="_blank"
-                            class="text-[10px] bg-black border border-orange-500/20 text-orange-400 px-2 py-1 hover:bg-orange-500 hover:text-black transition-colors font-mono">DASHBOARD</a>
-                    </div>
-                    <div class="p-6 space-y-3 relative z-10">
-                        <div class="group">
-                            <div class="flex items-center bg-black border border-tac-border">
-                                <code class="flex-1 font-mono text-xs text-orange-300 p-2 border-r border-tac-border select-all">/moderate [User] WARN [Grund]</code>
-                            </div>
-                            <p class="text-[10px] text-tac-muted font-mono mt-1 ml-1 uppercase">Verwarnung</p>
-                        </div>
-                        <div class="group">
-                            <div class="flex items-center bg-black border border-tac-border">
-                                <code class="flex-1 font-mono text-xs text-orange-300 p-2 border-r border-tac-border select-all">/moderate [User] KICK [Grund]</code>
-                            </div>
-                            <p class="text-[10px] text-tac-muted font-mono mt-1 ml-1 uppercase">Rauswurf</p>
-                        </div>
-                        <div class="group">
-                            <div class="flex items-center bg-black border border-tac-border">
-                                <code class="flex-1 font-mono text-xs text-orange-300 p-2 border-r border-tac-border select-all">/moderate [User] BAN [Tage]d [Grund]</code>
-                            </div>
-                            <p class="text-[10px] text-tac-muted font-mono mt-1 ml-1 uppercase">Zeitlicher Bann (zB. 3d)</p>
-                        </div>
-                        <div class="group">
-                            <div class="flex items-center bg-black border border-tac-border">
-                                <code class="flex-1 font-mono text-xs text-orange-300 p-2 border-r border-tac-border select-all">/moderate [User] PERMBAN [Grund]</code>
-                            </div>
-                            <p class="text-[10px] text-tac-muted font-mono mt-1 ml-1 uppercase">Permanenter Bann</p>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- TRIDENT – Verwaltung -->
-                <div class="bg-tac-panel border border-orange-500/30 overflow-hidden relative">
-                    <div class="absolute top-0 right-0 p-8 opacity-5"><i data-lucide="file-text"
-                            class="w-24 h-24 text-orange-500"></i></div>
-                    <div
-                        class="bg-orange-500/10 p-4 border-b border-orange-500/30 relative z-10">
-                        <h3 class="font-bold text-orange-400 flex items-center gap-2 uppercase tracking-widest text-sm">
-                            <i data-lucide="file-text" class="w-4 h-4"></i> TRIDENT – AKTEN & VERWALTUNG
-                        </h3>
-                    </div>
-                    <div class="p-6 space-y-3 relative z-10">
-                        <div class="group">
-                            <div class="flex items-center bg-black border border-tac-border">
-                                <code class="flex-1 font-mono text-xs text-orange-300 p-2 border-r border-tac-border select-all">/moderations [User]</code>
-                            </div>
-                            <p class="text-[10px] text-tac-muted font-mono mt-1 ml-1 uppercase">Spielerakte aufrufen</p>
-                        </div>
-                        <div class="group">
-                            <div class="flex items-center bg-black border border-tac-border">
-                                <code class="flex-1 font-mono text-xs text-orange-300 p-2 border-r border-tac-border select-all">/editmoderation [ID]</code>
-                            </div>
-                            <p class="text-[10px] text-tac-muted font-mono mt-1 ml-1 uppercase">Bestehende Mod bearbeiten</p>
-                        </div>
-                        <div class="group">
-                            <div class="flex items-center bg-black border border-tac-border">
-                                <code class="flex-1 font-mono text-xs text-orange-300 p-2 border-r border-tac-border select-all">/unban [User] [Grund]</code>
-                            </div>
-                            <p class="text-[10px] text-tac-muted font-mono mt-1 ml-1 uppercase">Spieler entbannen</p>
-                        </div>
-                        <div class="group">
-                            <div class="flex items-center bg-black border border-tac-border">
-                                <code class="flex-1 font-mono text-xs text-orange-300 p-2 border-r border-tac-border select-all">/checkban [User]</code>
-                            </div>
-                            <p class="text-[10px] text-tac-muted font-mono mt-1 ml-1 uppercase">Bannstatus prüfen</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <!-- ==========================================
-             TAB: SANKTIONS-CODES
-        =========================================== -->
-        <div id="tab-sanctions" class="tab-content hidden animate-fade-in text-gray-300">
-
-            <!-- Header -->
-            <div class="flex flex-col md:flex-row md:items-end justify-between border-b border-tac-red/30 pb-4 mb-6 gap-4">
-                <div>
-                    <h2 class="font-display text-2xl md:text-3xl font-bold text-white uppercase tracking-wider flex items-center gap-3">
-                        <i data-lucide="gavel" class="w-6 h-6 text-tac-red"></i> Sanktions-Framework
-                    </h2>
-                    <p class="font-mono text-xs text-tac-muted mt-1">MODERATIONS-PROTOKOLL // AKTEN-CODES & AUSSCHLUSS-SYSTEM</p>
-                </div>
-                <div class="flex items-center gap-2 bg-tac-red/10 border border-tac-red/30 px-3 py-1.5 clip-br">
-                    <i data-lucide="shield-alert" class="w-3.5 h-3.5 text-tac-red"></i>
-                    <span class="font-mono text-[10px] text-tac-red tracking-widest">CLASSIFIED STAFF</span>
-                </div>
-            </div>
-
-            <!-- Legend: Modifikatoren -->
-            <div class="mb-8 bg-tac-panel border border-tac-border relative overflow-hidden">
-                <div class="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-tac-amber to-transparent opacity-40"></div>
-                <div class="p-5 border-b border-tac-border flex items-center gap-3">
-                    <i data-lucide="info" class="w-4 h-4 text-tac-amber"></i>
-                    <h3 class="font-display text-base font-bold text-white uppercase tracking-widest">System-Legende — Modifikatoren</h3>
-                </div>
-                <div class="p-5 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
-                    <!-- CM -->
-                    <div class="bg-tac-dark border border-tac-border p-3">
-                        <p class="font-mono text-[9px] text-tac-amber tracking-widest mb-1">PRÄFIX</p>
-                        <p class="font-display text-lg font-bold text-white">CM</p>
-                        <p class="font-mono text-[10px] text-tac-muted mt-1">Community<br>IG + Discord</p>
-                    </div>
-                    <!-- IG -->
-                    <div class="bg-tac-dark border border-tac-border p-3">
-                        <p class="font-mono text-[9px] text-tac-amber tracking-widest mb-1">PRÄFIX</p>
-                        <p class="font-display text-lg font-bold text-white">IG</p>
-                        <p class="font-mono text-[10px] text-tac-muted mt-1">Ingame<br>Nur Roblox</p>
-                    </div>
-                    <!-- DC -->
-                    <div class="bg-tac-dark border border-tac-border p-3">
-                        <p class="font-mono text-[9px] text-tac-amber tracking-widest mb-1">PRÄFIX</p>
-                        <p class="font-display text-lg font-bold text-white">DC</p>
-                        <p class="font-mono text-[10px] text-tac-muted mt-1">Discord<br>Nur Server</p>
-                    </div>
-                    <!-- P -->
-                    <div class="bg-tac-dark border border-tac-border p-3">
-                        <p class="font-mono text-[9px] text-white/40 tracking-widest mb-1">MODIFIKATOR</p>
-                        <p class="font-display text-lg font-bold text-white">P</p>
-                        <p class="font-mono text-[10px] text-tac-muted mt-1">Permanent<br>Zeitl. unbegrenzt</p>
-                    </div>
-                    <!-- U -->
-                    <div class="bg-tac-dark border border-tac-red/30 p-3">
-                        <p class="font-mono text-[9px] text-tac-red tracking-widest mb-1">MODIFIKATOR</p>
-                        <p class="font-display text-lg font-bold text-tac-red">U</p>
-                        <p class="font-mono text-[10px] text-tac-muted mt-1">Unwiderruflich<br>Kein Einspruch</p>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Section Title -->
-            <div class="flex items-center gap-3 mb-4">
-                <i data-lucide="list" class="w-5 h-5 text-tac-amber"></i>
-                <h3 class="font-display text-lg font-bold text-white uppercase tracking-wider">Akten-Codes — Ausschluss-Typen</h3>
-                <div class="flex-1 h-px bg-tac-border ml-2"></div>
-                <span class="font-mono text-[10px] text-tac-muted">8 CODES</span>
-            </div>
-
-            <!-- Cards Grid -->
-            <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4">
-
-                <!-- CMA — Temporärer Community-Ausschluss -->
-                <div class="bg-tac-panel border border-tac-border relative overflow-hidden group hover:border-tac-border/80 transition-colors">
-                    <div class="absolute top-0 left-0 right-0 h-0.5 bg-zinc-600"></div>
-                    <div class="bg-black/40 px-5 py-4 border-b border-tac-border flex justify-between items-start">
-                        <div>
-                            <p class="font-display text-2xl font-bold text-white leading-none">CMA</p>
-                            <p class="font-mono text-[10px] text-tac-muted tracking-wider mt-1">Community-Ausschluss</p>
-                        </div>
-                        <i data-lucide="globe" class="w-5 h-5 text-tac-muted mt-0.5 flex-shrink-0"></i>
-                    </div>
-                    <div class="p-5 space-y-2.5">
-                        <div class="flex justify-between font-mono text-xs border-b border-tac-border pb-2">
-                            <span class="text-tac-muted">Plattformen</span>
-                            <span class="text-zinc-300">IG + Discord</span>
-                        </div>
-                        <div class="flex justify-between font-mono text-xs border-b border-tac-border pb-2">
-                            <span class="text-tac-muted">Dauer</span>
-                            <span class="text-zinc-300">Temporär</span>
-                        </div>
-                        <div class="flex justify-between font-mono text-xs">
-                            <span class="text-tac-muted">Einspruch</span>
-                            <span class="text-tac-green font-bold">JA</span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- PCMA — Permanenter Community-Ausschluss -->
-                <div class="bg-tac-panel border border-tac-amber/20 relative overflow-hidden group hover:border-tac-amber/40 transition-colors">
-                    <div class="absolute top-0 left-0 right-0 h-0.5 bg-tac-amber"></div>
-                    <div class="bg-black/40 px-5 py-4 border-b border-tac-border flex justify-between items-start">
-                        <div>
-                            <p class="font-display text-2xl font-bold text-tac-amber leading-none">PCMA</p>
-                            <p class="font-mono text-[10px] text-tac-muted tracking-wider mt-1">Perm. Community-Ausschluss</p>
-                        </div>
-                        <i data-lucide="globe" class="w-5 h-5 text-tac-amber mt-0.5 flex-shrink-0"></i>
-                    </div>
-                    <div class="p-5 space-y-2.5">
-                        <div class="flex justify-between font-mono text-xs border-b border-tac-border pb-2">
-                            <span class="text-tac-muted">Plattformen</span>
-                            <span class="text-zinc-300">IG + Discord</span>
-                        </div>
-                        <div class="flex justify-between font-mono text-xs border-b border-tac-border pb-2">
-                            <span class="text-tac-muted">Dauer</span>
-                            <span class="text-tac-amber font-bold">Permanent</span>
-                        </div>
-                        <div class="flex justify-between font-mono text-xs">
-                            <span class="text-tac-muted">Einspruch</span>
-                            <span class="text-tac-green font-bold">JA</span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- IGA — Temporärer Ingame-Ausschluss -->
-                <div class="bg-tac-panel border border-tac-border relative overflow-hidden group hover:border-tac-border/80 transition-colors">
-                    <div class="absolute top-0 left-0 right-0 h-0.5 bg-zinc-600"></div>
-                    <div class="bg-black/40 px-5 py-4 border-b border-tac-border flex justify-between items-start">
-                        <div>
-                            <p class="font-display text-2xl font-bold text-white leading-none">IGA</p>
-                            <p class="font-mono text-[10px] text-tac-muted tracking-wider mt-1">Ingame-Ausschluss</p>
-                        </div>
-                        <i data-lucide="gamepad-2" class="w-5 h-5 text-tac-muted mt-0.5 flex-shrink-0"></i>
-                    </div>
-                    <div class="p-5 space-y-2.5">
-                        <div class="flex justify-between font-mono text-xs border-b border-tac-border pb-2">
-                            <span class="text-tac-muted">Plattformen</span>
-                            <span class="text-zinc-300">Nur Roblox</span>
-                        </div>
-                        <div class="flex justify-between font-mono text-xs border-b border-tac-border pb-2">
-                            <span class="text-tac-muted">Dauer</span>
-                            <span class="text-zinc-300">Temporär</span>
-                        </div>
-                        <div class="flex justify-between font-mono text-xs">
-                            <span class="text-tac-muted">Einspruch</span>
-                            <span class="text-tac-green font-bold">JA</span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- PIGA — Permanenter Ingame-Ausschluss -->
-                <div class="bg-tac-panel border border-tac-amber/20 relative overflow-hidden group hover:border-tac-amber/40 transition-colors">
-                    <div class="absolute top-0 left-0 right-0 h-0.5 bg-tac-amber"></div>
-                    <div class="bg-black/40 px-5 py-4 border-b border-tac-border flex justify-between items-start">
-                        <div>
-                            <p class="font-display text-2xl font-bold text-tac-amber leading-none">PIGA</p>
-                            <p class="font-mono text-[10px] text-tac-muted tracking-wider mt-1">Perm. Ingame-Ausschluss</p>
-                        </div>
-                        <i data-lucide="gamepad-2" class="w-5 h-5 text-tac-amber mt-0.5 flex-shrink-0"></i>
-                    </div>
-                    <div class="p-5 space-y-2.5">
-                        <div class="flex justify-between font-mono text-xs border-b border-tac-border pb-2">
-                            <span class="text-tac-muted">Plattformen</span>
-                            <span class="text-zinc-300">Nur Roblox</span>
-                        </div>
-                        <div class="flex justify-between font-mono text-xs border-b border-tac-border pb-2">
-                            <span class="text-tac-muted">Dauer</span>
-                            <span class="text-tac-amber font-bold">Permanent</span>
-                        </div>
-                        <div class="flex justify-between font-mono text-xs">
-                            <span class="text-tac-muted">Einspruch</span>
-                            <span class="text-tac-green font-bold">JA</span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- DCA — Temporärer Discord-Ausschluss -->
-                <div class="bg-tac-panel border border-tac-border relative overflow-hidden group hover:border-tac-border/80 transition-colors">
-                    <div class="absolute top-0 left-0 right-0 h-0.5 bg-zinc-600"></div>
-                    <div class="bg-black/40 px-5 py-4 border-b border-tac-border flex justify-between items-start">
-                        <div>
-                            <p class="font-display text-2xl font-bold text-white leading-none">DCA</p>
-                            <p class="font-mono text-[10px] text-tac-muted tracking-wider mt-1">Discord-Ausschluss</p>
-                        </div>
-                        <i data-lucide="message-square" class="w-5 h-5 text-tac-muted mt-0.5 flex-shrink-0"></i>
-                    </div>
-                    <div class="p-5 space-y-2.5">
-                        <div class="flex justify-between font-mono text-xs border-b border-tac-border pb-2">
-                            <span class="text-tac-muted">Plattformen</span>
-                            <span class="text-zinc-300">Nur Discord</span>
-                        </div>
-                        <div class="flex justify-between font-mono text-xs border-b border-tac-border pb-2">
-                            <span class="text-tac-muted">Dauer</span>
-                            <span class="text-zinc-300">Temporär</span>
-                        </div>
-                        <div class="flex justify-between font-mono text-xs">
-                            <span class="text-tac-muted">Einspruch</span>
-                            <span class="text-tac-green font-bold">JA</span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- PDCA — Permanenter Discord-Ausschluss -->
-                <div class="bg-tac-panel border border-tac-amber/20 relative overflow-hidden group hover:border-tac-amber/40 transition-colors">
-                    <div class="absolute top-0 left-0 right-0 h-0.5 bg-tac-amber"></div>
-                    <div class="bg-black/40 px-5 py-4 border-b border-tac-border flex justify-between items-start">
-                        <div>
-                            <p class="font-display text-2xl font-bold text-tac-amber leading-none">PDCA</p>
-                            <p class="font-mono text-[10px] text-tac-muted tracking-wider mt-1">Perm. Discord-Ausschluss</p>
-                        </div>
-                        <i data-lucide="message-square" class="w-5 h-5 text-tac-amber mt-0.5 flex-shrink-0"></i>
-                    </div>
-                    <div class="p-5 space-y-2.5">
-                        <div class="flex justify-between font-mono text-xs border-b border-tac-border pb-2">
-                            <span class="text-tac-muted">Plattformen</span>
-                            <span class="text-zinc-300">Nur Discord</span>
-                        </div>
-                        <div class="flex justify-between font-mono text-xs border-b border-tac-border pb-2">
-                            <span class="text-tac-muted">Dauer</span>
-                            <span class="text-tac-amber font-bold">Permanent</span>
-                        </div>
-                        <div class="flex justify-between font-mono text-xs">
-                            <span class="text-tac-muted">Einspruch</span>
-                            <span class="text-tac-green font-bold">JA</span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- UCMA — Unwiderruflicher Community-Ausschluss -->
-                <div class="bg-tac-panel border border-tac-red/40 relative overflow-hidden group hover:border-tac-red/60 transition-colors">
-                    <div class="absolute top-0 left-0 right-0 h-0.5 bg-tac-red"></div>
-                    <div class="bg-tac-red/5 px-5 py-4 border-b border-tac-red/20 flex justify-between items-start">
-                        <div>
-                            <p class="font-display text-2xl font-bold text-tac-red leading-none">UCMA</p>
-                            <p class="font-mono text-[10px] text-tac-muted tracking-wider mt-1">Unw. Community-Ausschluss</p>
-                        </div>
-                        <i data-lucide="shield-off" class="w-5 h-5 text-tac-red mt-0.5 flex-shrink-0"></i>
-                    </div>
-                    <div class="p-5 space-y-2.5">
-                        <div class="flex justify-between font-mono text-xs border-b border-tac-red/10 pb-2">
-                            <span class="text-tac-muted">Plattformen</span>
-                            <span class="text-zinc-300">IG + Discord</span>
-                        </div>
-                        <div class="flex justify-between font-mono text-xs border-b border-tac-red/10 pb-2">
-                            <span class="text-tac-muted">Dauer</span>
-                            <span class="text-zinc-300">Temporär (Zwangspause)</span>
-                        </div>
-                        <div class="flex justify-between font-mono text-xs">
-                            <span class="text-tac-muted">Einspruch</span>
-                            <span class="text-tac-red font-bold">NEIN</span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- UPCMA — Unwiderruflicher Permanenter Community-Ausschluss -->
-                <div class="sm:col-span-2 xl:col-span-1 bg-tac-panel border border-tac-red/60 relative overflow-hidden group hover:border-tac-red transition-colors" style="box-shadow: 0 0 20px rgba(239,68,68,0.07);">
-                    <div class="absolute top-0 left-0 right-0 h-0.5 bg-gradient-to-r from-tac-red via-red-400 to-tac-red"></div>
-                    <div class="bg-tac-red/10 px-5 py-4 border-b border-tac-red/30 flex justify-between items-start">
-                        <div>
-                            <p class="font-display text-2xl font-bold text-tac-red leading-none" style="text-shadow: 0 0 12px rgba(239,68,68,0.25);">UPCMA</p>
-                            <p class="font-mono text-[10px] text-tac-muted tracking-wider mt-1">Unw. Perm. Community-Ausschluss</p>
-                        </div>
-                        <i data-lucide="skull" class="w-5 h-5 text-tac-red mt-0.5 flex-shrink-0"></i>
-                    </div>
-                    <div class="p-5 space-y-2.5">
-                        <div class="flex justify-between font-mono text-xs border-b border-tac-red/10 pb-2">
-                            <span class="text-tac-muted">Plattformen</span>
-                            <span class="text-zinc-300">IG + Discord</span>
-                        </div>
-                        <div class="flex justify-between font-mono text-xs border-b border-tac-red/10 pb-2">
-                            <span class="text-tac-muted">Dauer</span>
-                            <span class="text-tac-red font-bold">Permanent (Blacklist)</span>
-                        </div>
-                        <div class="flex justify-between font-mono text-xs">
-                            <span class="text-tac-muted">Einspruch</span>
-                            <span class="text-tac-red font-bold">NEIN — Absolutes Hausverbot</span>
-                        </div>
-                    </div>
-                    <!-- Watermark -->
-                    <div class="absolute bottom-3 right-3 opacity-5 pointer-events-none">
-                        <i data-lucide="skull" class="w-16 h-16 text-tac-red"></i>
-                    </div>
-                </div>
-
-            </div>
-
-            <!-- Footer note -->
-            <div class="mt-6 bg-tac-amber/5 border border-tac-amber/20 p-4 flex items-start gap-3">
-                <i data-lucide="alert-triangle" class="w-4 h-4 text-tac-amber flex-shrink-0 mt-0.5"></i>
-                <p class="font-mono text-[10px] text-zinc-400 leading-relaxed">
-                    Jeder Bann ist gemäß <strong class="text-zinc-200">§2 der Richtlinien</strong> als IP-Bann durchzuführen. Dokumentationspflicht: <code class="bg-black text-tac-amber px-1">Grund | [CODE] | Gebannt von [Name]</code>
-                </p>
-            </div>
-        </div>
-
-        <!-- ==========================================
-             TAB: TEAM MANAGEMENT (ADMIN+)
-        =========================================== -->
-        <div id="tab-management" class="tab-content hidden animate-fade-in text-gray-300">
-            <div
-                class="flex flex-col sm:flex-row sm:items-end justify-between border-b border-purple-500/30 pb-4 mb-6 gap-4">
-                <div>
-                    <h2
-                        class="font-display text-2xl md:text-3xl font-bold text-purple-400 uppercase tracking-wider flex items-center gap-3">
-                        <i data-lucide="users" class="w-6 h-6"></i> Team-Management
-                    </h2>
-                    <p class="font-mono text-xs text-purple-500/60 mt-1">PERSONALVERWALTUNG UND GERÄTE-SICHERHEIT</p>
-                </div>
-                <button onclick="loadStaffManagement()"
-                    class="bg-tac-panel border border-tac-border px-3 py-2 text-tac-muted hover:text-purple-400 hover:border-purple-500/50 transition-colors font-mono text-[10px] flex items-center gap-1">
-                    <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i> NEU LADEN
-                </button>
-            </div>
-
-            <div class="bg-tac-card border border-tac-border overflow-hidden">
-                <div class="overflow-x-auto">
-                    <table class="w-full font-mono text-[11px]">
-                        <thead>
-                            <tr class="border-b border-tac-border bg-black/40">
-                                <th class="text-left px-4 py-3 text-tac-muted font-medium tracking-widest pointer-events-none">MITARBEITER</th>
-                                <th class="text-left px-4 py-3 text-tac-muted font-medium tracking-widest pointer-events-none">ROLLEN</th>
-                                <th class="text-left px-4 py-3 text-tac-muted font-medium tracking-widest pointer-events-none">ZULETZT GESEHEN</th>
-                                <th class="text-center px-4 py-3 text-tac-muted font-medium tracking-widest pointer-events-none">HWID STATUS</th>
-                                <th class="text-right px-4 py-3 text-tac-muted font-medium tracking-widest pointer-events-none">AKTIONEN</th>
-                            </tr>
-                        </thead>
-                        <tbody id="mgmt-table-body">
-                            <tr>
-                                <td colspan="5" class="text-center text-tac-muted py-10">Lade...</td>
-                            </tr>
-                        </tbody>
-                    </table>
-                </div>
-            </div>
-        </div>
-
-        <!-- ==========================================
-             TAB: DISCORD (ADMIN+)
-        =========================================== -->
-        <div id="tab-discord" class="tab-content hidden animate-fade-in text-gray-300">
-            <div class="flex flex-col sm:flex-row sm:items-end justify-between border-b border-indigo-500/30 pb-4 mb-6 gap-4">
-                <div>
-                    <h2 class="font-display text-2xl md:text-3xl font-bold text-indigo-400 uppercase tracking-wider flex items-center gap-3">
-                        <i data-lucide="message-square" class="w-6 h-6"></i> Discord
-                    </h2>
-                    <p class="font-mono text-xs text-indigo-400/60 mt-1">WEBHOOK-NACHRICHTEN · ANKÜNDIGUNGEN · BOT-STATUS</p>
-                </div>
-                <button onclick="testDiscordWebhook()"
-                    class="bg-tac-panel border border-indigo-500/30 px-3 py-2 text-indigo-400/70 hover:text-indigo-400 hover:border-indigo-500/60 transition-colors font-mono text-[10px] flex items-center gap-2">
-                    <i data-lucide="zap" class="w-3.5 h-3.5"></i> WEBHOOK TESTEN
-                </button>
-            </div>
-
-            <!-- Status bar -->
-            <div id="discord-status-bar" class="hidden mb-6 p-3 border font-mono text-xs flex items-center gap-3"></div>
-
-            <!-- Maintenance & Status Control -->
-            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-6">
-                <div class="lg:col-span-2 bg-tac-card border border-tac-border p-5 relative overflow-hidden">
-                    <div class="flex items-center justify-between mb-4">
-                        <div class="flex items-center gap-3">
-                            <i data-lucide="shield-alert" class="w-5 h-5 text-tac-amber"></i>
-                            <h3 class="font-display text-base font-bold text-white tracking-widest uppercase">Wartungsmodus & Website-Status</h3>
-                        </div>
-                        <div id="maintenance-status-badge" class="px-2 py-0.5 border font-mono text-[10px] font-bold tracking-tighter">LADE...</div>
-                    </div>
-                    <div class="flex flex-col sm:flex-row items-center gap-6">
-                        <div class="flex-1">
-                            <p class="font-mono text-xs text-tac-muted leading-relaxed">
-                                Schaltet die Website in den <span class="text-tac-amber">Wartungsmodus</span>. Besucher sehen dann den Wartungs-Screen.
-                                Interne Dienste und das Staff Panel bleiben erreichbar.
-                            </p>
-                        </div>
-                        <button id="maintenance-toggle-btn" onclick="toggleMaintenanceMode()"
-                            class="w-full sm:w-auto px-6 py-2.5 bg-tac-panel border border-tac-border text-tac-muted font-mono text-xs font-bold uppercase tracking-widest hover:border-tac-amber hover:text-white transition-all flex items-center justify-center gap-2 group">
-                            <i data-lucide="power" class="w-4 h-4 group-hover:text-tac-amber"></i>
-                            <span id="maintenance-toggle-text">Status prüfen</span>
-                        </button>
-                    </div>
-                </div>
-
-                <div class="bg-tac-card border border-tac-border p-5 flex flex-col justify-between">
-                    <div>
-                        <div class="flex items-center gap-3 mb-4">
-                            <i data-lucide="activity" class="w-5 h-5 text-tac-blue"></i>
-                            <h3 class="font-display text-base font-bold text-white tracking-widest uppercase">System-Gesundheit</h3>
-                        </div>
-                        <div class="space-y-3">
-                            <div class="flex items-center justify-between font-mono text-[10px]">
-                                <span class="text-tac-muted">API KNOTEN</span>
-                                <span class="text-tac-green font-bold">OPERATIONAL</span>
-                            </div>
-                            <div class="flex items-center justify-between font-mono text-[10px]">
-                                <span class="text-tac-muted">DB LÄTTE</span>
-                                <span class="text-tac-green font-bold">OPTIMAL</span>
-                            </div>
-                        </div>
-                    </div>
-                    <button onclick="testDiscordWebhook()" class="w-full mt-4 py-2 border border-tac-border text-[10px] text-tac-muted font-mono hover:text-tac-blue hover:border-tac-blue/50 transition-colors uppercase tracking-widest">
-                        Webhook Testen
-                    </button>
-                </div>
-            </div>
-
-            <!-- Discord Announcement Form -->
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 items-start">
-
-                <!-- ── Ankündigung senden ── -->
-                <div class="bg-tac-card border border-tac-border p-5 space-y-4">
-                    <div class="flex items-center gap-2 mb-1">
-                        <i data-lucide="megaphone" class="w-4 h-4 text-indigo-400"></i>
-                        <span class="font-display text-sm font-bold tracking-widest text-zinc-200">ANKÜNDIGUNG SENDEN</span>
-                    </div>
-
-                    <div>
-                        <label class="font-mono text-[10px] text-tac-muted block mb-1">TITEL</label>
-                        <input id="dc-title" type="text" maxlength="256" placeholder="z.B. Wartungsarbeiten"
-                            class="w-full bg-tac-panel border border-tac-border text-sm font-mono text-zinc-200 px-3 py-2 placeholder-tac-muted/50 focus:border-indigo-500/50 focus:outline-none">
-                    </div>
-
-                    <div>
-                        <label class="font-mono text-[10px] text-tac-muted block mb-1">NACHRICHT</label>
-                        <textarea id="dc-message" rows="4" maxlength="2000"
-                            placeholder="Nachrichtentext (Markdown unterstützt)..."
-                            class="w-full bg-tac-panel border border-tac-border text-sm font-mono text-zinc-200 px-3 py-2 placeholder-tac-muted/50 focus:border-indigo-500/50 focus:outline-none resize-none"></textarea>
-                        <div class="text-right font-mono text-[9px] text-tac-muted mt-1">
-                            <span id="dc-char-count">0</span>/2000
-                        </div>
-                    </div>
-
-                    <div class="grid grid-cols-2 gap-3">
-                        <div>
-                            <label class="font-mono text-[10px] text-tac-muted block mb-1">FARBE</label>
-                            <div class="flex gap-2">
-                                <input id="dc-color" type="color" value="#5865F2"
-                                    class="h-9 w-10 rounded border border-tac-border bg-tac-panel cursor-pointer p-0.5">
-                                <select id="dc-color-preset" onchange="applyDiscordColorPreset(this.value)"
-                                    class="flex-1 bg-tac-panel border border-tac-border text-zinc-300 font-mono text-[10px] px-2 focus:outline-none">
-                                    <option value="">Benutzerdefiniert</option>
-                                    <option value="#5865F2">Discord Blau</option>
-                                    <option value="#e2a800">Warnung Amber</option>
-                                    <option value="#ef4444">Kritisch Rot</option>
-                                    <option value="#10b981">Info Grün</option>
-                                    <option value="#a855f7">Management Lila</option>
-                                </select>
-                            </div>
-                        </div>
-                        <div>
-                            <label class="font-mono text-[10px] text-tac-muted block mb-1">PING</label>
-                            <select id="dc-ping"
-                                class="w-full bg-tac-panel border border-tac-border text-zinc-300 font-mono text-[10px] px-3 py-2 focus:outline-none">
-                                <option value="">Kein Ping</option>
-                                <option value="@everyone">@everyone</option>
-                                <option value="@here">@here</option>
-                            </select>
-                        </div>
-                    </div>
-
-                    <button onclick="sendDiscordAnnouncement()"
-                        class="w-full bg-indigo-500/10 border border-indigo-500/40 text-indigo-400 hover:bg-indigo-500/20 hover:border-indigo-500/70 transition-colors font-mono text-xs font-bold tracking-widest py-2.5 flex items-center justify-center gap-2">
-                        <i data-lucide="send" class="w-4 h-4"></i> ANKÜNDIGUNG SENDEN
-                    </button>
-                </div>
-
-                <!-- ── Schnell-Vorlagen + Bot-Status ── -->
-                <div class="space-y-4">
-
-                    <!-- Vorlagen -->
-                    <div class="bg-tac-card border border-tac-border p-5">
-                        <div class="flex items-center gap-2 mb-4">
-                            <i data-lucide="layout-template" class="w-4 h-4 text-indigo-400"></i>
-                            <span class="font-display text-sm font-bold tracking-widest text-zinc-200">SCHNELL-VORLAGEN</span>
-                        </div>
-                        <div class="space-y-2">
-                            <button onclick="applyTemplate('wartung')"
-                                class="w-full text-left px-3 py-2.5 border border-tac-border hover:border-indigo-500/40 hover:bg-indigo-500/5 transition-colors">
-                                <span class="font-mono text-xs text-zinc-200 block">Wartungsarbeiten</span>
-                                <span class="font-mono text-[9px] text-tac-muted">Server-Downtime Ankündigung</span>
-                            </button>
-                            <button onclick="applyTemplate('update')"
-                                class="w-full text-left px-3 py-2.5 border border-tac-border hover:border-indigo-500/40 hover:bg-indigo-500/5 transition-colors">
-                                <span class="font-mono text-xs text-zinc-200 block">Update-Nachricht</span>
-                                <span class="font-mono text-[9px] text-tac-muted">Neue Features / Änderungen</span>
-                            </button>
-                            <button onclick="applyTemplate('event')"
-                                class="w-full text-left px-3 py-2.5 border border-tac-border hover:border-indigo-500/40 hover:bg-indigo-500/5 transition-colors">
-                                <span class="font-mono text-xs text-zinc-200 block">Event-Ankündigung</span>
-                                <span class="font-mono text-[9px] text-tac-muted">Ingame-Event Benachrichtigung</span>
-                            </button>
-                            <button onclick="applyTemplate('staffmeeting')"
-                                class="w-full text-left px-3 py-2.5 border border-tac-border hover:border-indigo-500/40 hover:bg-indigo-500/5 transition-colors">
-                                <span class="font-mono text-xs text-zinc-200 block">Staff-Meeting</span>
-                                <span class="font-mono text-[9px] text-tac-muted">Pflicht-Meeting Einladung</span>
-                            </button>
-                        </div>
-                    </div>
-
-                    <!-- Bot / Webhook Status -->
-                    <div class="bg-tac-card border border-tac-border p-5">
-                        <div class="flex items-center gap-2 mb-4">
-                            <i data-lucide="activity" class="w-4 h-4 text-indigo-400"></i>
-                            <span class="font-display text-sm font-bold tracking-widest text-zinc-200">VERBINDUNGSSTATUS</span>
-                        </div>
-                        <div id="discord-connection-status" class="space-y-2 font-mono text-xs">
-                            <div class="flex justify-between py-1.5 border-b border-tac-border/30">
-                                <span class="text-tac-muted">Discord Webhook</span>
-                                <span id="dc-webhook-status" class="text-tac-muted">—</span>
-                            </div>
-                            <div class="flex justify-between py-1.5 border-b border-tac-border/30">
-                                <span class="text-tac-muted">Discord Bot</span>
-                                <span id="dc-bot-status" class="text-tac-muted">—</span>
-                            </div>
-                            <div class="flex justify-between py-1.5">
-                                <span class="text-tac-muted">Letzter Test</span>
-                                <span id="dc-last-test" class="text-tac-muted">Noch nicht getestet</span>
-                            </div>
-                        </div>
-                    </div>
-
-                </div>
-            </div>
-        </div>
-
-        <!-- ==========================================
-             TAB: GAME PANEL (MOD+)
-        =========================================== -->
-        <div id="tab-gamepanel" class="tab-content hidden animate-fade-in text-gray-300">
-            <div
-                class="flex flex-col sm:flex-row sm:items-end justify-between border-b border-tac-green/30 pb-4 mb-6 gap-4">
-                <div>
-                    <h2
-                        class="font-display text-2xl md:text-3xl font-bold text-tac-green uppercase tracking-wider flex items-center gap-3">
-                        <i data-lucide="gamepad-2" class="w-6 h-6"></i> Game Panel
-                    </h2>
-                    <p class="font-mono text-xs text-tac-green/60 mt-1">IN-GAME MODERATION UND SERVER-ZUGRIFFE</p>
-                </div>
-            </div>
-
-            <div id="gp-perm-denied" class="hidden mb-6 bg-tac-red/5 border border-tac-red/30 p-6 clip-tl animate-fade-in">
-                <div class="border border-tac-red/50 bg-tac-red/5 p-6 clip-tl text-center">
-                    <i data-lucide="shield-off" class="w-10 h-10 text-tac-red mx-auto mb-3"></i>
-                    <div class="font-display text-xl text-tac-red mb-1">ZUGRIFF VERWEIGERT</div>
-                    <div class="font-mono text-xs text-tac-muted">Nur Game Moderator+ kann das Game Panel verwenden.
-                    </div>
-                </div>
-            </div>
-
-            <div id="gp-main-content" class="space-y-6">
-                <section class="hud-corners bg-tac-card border border-tac-border clip-tl p-5">
-                    <div class="flex items-center gap-2 mb-4">
-                        <i data-lucide="search" class="w-4 h-4 text-tac-amber"></i>
-                        <span class="font-display text-base font-semibold tracking-widest text-zinc-200">SPIELER
-                            SUCHEN</span>
-                    </div>
-                    <div class="flex gap-3">
-                        <input id="gp-search-input" type="text" placeholder="Benutzername oder Roblox-ID..."
-                            class="flex-1 bg-tac-panel border border-tac-border text-sm font-mono text-zinc-200 px-4 py-2.5 placeholder-tac-muted focus:border-tac-amber focus:outline-none"
-                            onkeydown="if(event.key==='Enter') gpLookupPlayer()" />
-                        <button onclick="gpLookupPlayer()"
-                            class="btn-action bg-tac-amber text-black font-mono text-xs font-bold uppercase tracking-widest px-5 py-2.5 clip-br hover:bg-yellow-400">
-                            SUCHEN
-                        </button>
-                    </div>
-                    <div id="gp-search-hint" class="mt-2 font-mono text-[10px] text-tac-muted">Drücke Enter oder klicke
-                        Suchen</div>
-                    <!-- Recent Searches -->
-                    <div id="gp-recent-section" class="hidden mt-4 pt-4 border-t border-tac-border/50">
-                        <div class="flex items-center gap-2 mb-2">
-                            <i data-lucide="clock" class="w-3 h-3 text-tac-muted"></i>
-                            <span class="font-mono text-[9px] text-tac-muted tracking-widest uppercase">Zuletzt gesucht</span>
-                        </div>
-                        <div id="gp-recent-list" class="flex flex-wrap gap-2"></div>
-                    </div>
-                </section>
-
-                <div id="gp-player-section" class="hidden space-y-6 animate-fade-in">
-                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
-                        <section class="hud-corners bg-tac-card border border-tac-border clip-tl p-5">
-                            <div class="flex items-center gap-2 mb-4">
-                                <i data-lucide="user" class="w-4 h-4 text-tac-amber"></i>
-                                <span
-                                    class="font-display text-sm font-semibold tracking-widest text-zinc-200">PROFIL</span>
-                            </div>
-                            <div class="flex items-center gap-4">
-                                <img id="gp-player-avatar" src="" alt=""
-                                    class="w-16 h-16 border border-tac-border object-cover grayscale" />
-                                <div class="flex-1 min-w-0">
-                                    <div class="font-display text-lg font-bold text-zinc-100"
-                                        id="gp-player-display-name"></div>
-                                    <div class="font-mono text-xs text-tac-muted" id="gp-player-username"></div>
-                                    <div class="font-mono text-[10px] text-tac-muted mt-1">ID: <span id="gp-player-id"
-                                            class="text-zinc-400"></span></div>
-                                    <a id="gp-player-profile-link" href="#" target="_blank"
-                                        class="font-mono text-[10px] text-tac-blue hover:underline mt-1 inline-block">Roblox-Profil
-                                        öffnen →</a>
-                                </div>
-                            </div>
-                            <div id="gp-player-banned-badge"
-                                class="hidden mt-3 flex items-center gap-2 bg-tac-red/10 border border-tac-red/40 px-3 py-1.5 font-mono text-xs text-tac-red">
-                                <i data-lucide="ban" class="w-3.5 h-3.5"></i> Von Roblox gesperrt
-                            </div>
-                        </section>
-
-                        <section class="hud-corners bg-tac-card border border-tac-border clip-br p-5">
-                            <div class="flex items-center justify-between mb-4">
-                                <div class="flex items-center gap-2">
-                                    <i data-lucide="shield-alert" class="w-4 h-4 text-tac-amber"></i>
-                                    <span
-                                        class="font-display text-sm font-semibold tracking-widest text-zinc-200">BAN-STATUS
-                                        (UNIVERSE)</span>
-                                </div>
-                                <button onclick="gpRefreshRestriction()"
-                                    class="font-mono text-[10px] text-tac-muted hover:text-tac-amber transition-colors flex items-center gap-1">
-                                    <i data-lucide="refresh-cw" class="w-3 h-3"></i> Aktualisieren
-                                </button>
-                            </div>
-                            <div id="gp-restriction-loading"
-                                class="text-center py-6 font-mono text-[10px] text-tac-muted">
-                                <div
-                                    class="animate-spin w-5 h-5 border-2 border-tac-border border-t-tac-amber rounded-full mx-auto mb-2">
-                                </div>
-                                Lade Ban-Status...
-                            </div>
-                            <div id="gp-restriction-content" class="hidden"></div>
-                        </section>
-                    </div>
-
-                    <section class="bg-tac-card border border-tac-border p-5">
-                        <div class="flex items-center gap-2 mb-4">
-                            <i data-lucide="zap" class="w-4 h-4 text-tac-amber"></i>
-                            <span
-                                class="font-display text-sm font-semibold tracking-widest text-zinc-200">AKTIONEN</span>
-                        </div>
-                        <div class="flex flex-wrap gap-3">
-                            <button id="gp-btn-kick" onclick="openGpModal('modal-gp-kick')"
-                                class="btn-action data-mod flex items-center gap-2 bg-tac-blue/10 border border-tac-blue/40 text-tac-blue font-mono text-xs uppercase tracking-widest px-4 py-2.5 clip-tl hover:bg-tac-blue/20"><i
-                                    data-lucide="log-out" class="w-3.5 h-3.5"></i> Kick</button>
-                            <button id="gp-btn-ban" onclick="openGpModal('modal-gp-ban')"
-                                class="btn-action data-mod flex items-center gap-2 bg-tac-red/10 border border-tac-red/40 text-tac-red font-mono text-xs uppercase tracking-widest px-4 py-2.5 clip-tl hover:bg-tac-red/20"><i
-                                    data-lucide="hammer" class="w-3.5 h-3.5"></i> Sperren</button>
-                            <button id="gp-btn-unban" onclick="openGpModal('modal-gp-unban')"
-                                class="btn-action data-admin flex items-center gap-2 bg-tac-green/10 border border-tac-green/40 text-tac-green font-mono text-xs uppercase tracking-widest px-4 py-2.5 clip-br hover:bg-tac-green/20"><i
-                                    data-lucide="shield-check" class="w-3.5 h-3.5"></i> Entsperren</button>
-                        </div>
-                    </section>
-                </div>
-            </div>
-        </div>
+      </div>
     </div>
-</main>
 
-<!-- ── Game Panel Modals ─────────────────────────────────────────────────────────── -->
-<div id="modal-gp-kick" class="modal-backdrop hidden"
-    style="position:fixed;inset:0;background:rgba(0,0,0,0.75);z-index:9000;align-items:center;justify-content:center;">
-    <div class="modal-box clip-tl"
-        style="background:#111114;border:1px solid rgba(226,168,0,0.3);max-width:480px;width:90%;padding:0;">
-        <div class="bg-tac-blue/10 border-b border-tac-blue/30 px-5 py-3 flex items-center gap-2">
-            <i data-lucide="log-out" class="w-4 h-4 text-tac-blue"></i>
-            <span class="font-display text-sm font-bold tracking-widest text-tac-blue">SPIELER KICKEN</span>
-        </div>
-        <div class="p-5 space-y-4">
-            <div><label class="block font-mono text-[10px] text-tac-muted uppercase tracking-widest mb-1.5">Ziel</label>
-                <div id="gp-kick-target"
-                    class="font-mono text-sm text-zinc-200 bg-tac-panel border border-tac-border px-3 py-2"></div>
+    <!-- Dienst -->
+    <div id="tab-shift" class="tab-content hidden">
+      <div class="head"><div class="title"><span class="tile-ico"><svg class="ico" aria-hidden="true"><use href="/assets/images/site/icons.svg#clock"/></svg></span><div><h2>Dienst</h2><p>Starte die Uhr, zähle mit, beende den Dienst. Dein Bericht geht dann an Discord.</p></div></div></div>
+      <div class="grid two">
+        <section class="card" id="shift-card">
+          <h3><i class="led"></i><span id="shift-status-text">Nicht im Dienst</span></h3>
+          <div id="shift-timer-display" class="clock" role="timer">00:00:00</div>
+          <div class="btns" style="margin-top:1.5rem">
+            <button type="button" class="plate" id="btn-shift-start" onclick="toggleShift()"><svg class="ico" aria-hidden="true"><use href="/assets/images/site/icons.svg#play"/></svg>Dienst starten</button>
+            <button type="button" class="plate quiet" id="btn-shift-stop" onclick="stopShift()" disabled><svg class="ico" aria-hidden="true"><use href="/assets/images/site/icons.svg#square"/></svg>Beenden</button>
+          </div>
+        </section>
+        <section class="card">
+          <h3><svg class="ico" aria-hidden="true"><use href="/assets/images/site/icons.svg#file-text"/></svg>Dein Bericht</h3>
+          <div class="grid two keep-two">
+            <div class="field"><span>Fälle</span>
+              <div class="count"><button type="button" onclick="adjustMetric('shift-cases', -1)" aria-label="Fälle: einer weniger"><svg class="ico" aria-hidden="true"><use href="/assets/images/site/icons.svg#minus"/></svg></button><input type="number" id="shift-cases" value="0" min="0" readonly aria-label="Fälle"><button type="button" onclick="adjustMetric('shift-cases', 1)" aria-label="Fälle: einer mehr"><svg class="ico" aria-hidden="true"><use href="/assets/images/site/icons.svg#plus"/></svg></button></div>
             </div>
-            <div><label class="block font-mono text-[10px] text-tac-muted uppercase tracking-widest mb-1.5">Begründung
-                    *</label><input id="gp-kick-reason" type="text" placeholder="Begründung eingeben..."
-                    class="w-full bg-tac-panel border border-tac-border text-sm font-mono text-zinc-200 px-3 py-2 placeholder-tac-muted focus:border-tac-amber focus:outline-none" />
+            <div class="field"><span>Bans</span>
+              <div class="count"><button type="button" onclick="adjustMetric('shift-bans', -1)" aria-label="Bans: einer weniger"><svg class="ico" aria-hidden="true"><use href="/assets/images/site/icons.svg#minus"/></svg></button><input type="number" id="shift-bans" value="0" min="0" readonly aria-label="Bans"><button type="button" onclick="adjustMetric('shift-bans', 1)" aria-label="Bans: einer mehr"><svg class="ico" aria-hidden="true"><use href="/assets/images/site/icons.svg#plus"/></svg></button></div>
             </div>
-        </div>
-        <div class="px-5 pb-5 flex gap-3 justify-end">
-            <button onclick="closeGpModal('modal-gp-kick')"
-                class="font-mono text-xs text-tac-muted hover:text-zinc-200 px-4 py-2 border border-tac-border uppercase tracking-wider">Abbrechen</button>
-            <button onclick="executeGpKick()" id="gp-kick-submit"
-                class="btn-action bg-tac-blue font-mono text-xs font-bold text-white uppercase tracking-widest px-5 py-2 clip-br hover:bg-blue-600 transition">KICK
-                SENDEN</button>
-        </div>
+            <div class="field"><span>Verwarnungen</span>
+              <div class="count"><button type="button" onclick="adjustMetric('shift-warns', -1)" aria-label="Verwarnungen: einer weniger"><svg class="ico" aria-hidden="true"><use href="/assets/images/site/icons.svg#minus"/></svg></button><input type="number" id="shift-warns" value="0" min="0" readonly aria-label="Verwarnungen"><button type="button" onclick="adjustMetric('shift-warns', 1)" aria-label="Verwarnungen: einer mehr"><svg class="ico" aria-hidden="true"><use href="/assets/images/site/icons.svg#plus"/></svg></button></div>
+            </div>
+            <div class="field"><span>Kicks</span>
+              <div class="count"><button type="button" onclick="adjustMetric('shift-kicks', -1)" aria-label="Kicks: einer weniger"><svg class="ico" aria-hidden="true"><use href="/assets/images/site/icons.svg#minus"/></svg></button><input type="number" id="shift-kicks" value="0" min="0" readonly aria-label="Kicks"><button type="button" onclick="adjustMetric('shift-kicks', 1)" aria-label="Kicks: einer mehr"><svg class="ico" aria-hidden="true"><use href="/assets/images/site/icons.svg#plus"/></svg></button></div>
+            </div>
+          </div>
+          <label class="field" style="margin-top:1rem"><span>Besondere Vorkommnisse</span><textarea id="shift-notes" rows="3" placeholder="Was war los?"></textarea></label>
+        </section>
+      </div>
     </div>
+
+    <!-- Team (was: Personal) -->
+    <div id="tab-roster" class="tab-content hidden">
+      <div class="head">
+        <div class="title"><span class="tile-ico"><svg class="ico" aria-hidden="true"><use href="/assets/images/site/icons.svg#users"/></svg></span><div><h2>Team</h2><p>Wer gehört dazu, nach Rang. Rechtsklick auf eine Person öffnet Aktionen.</p></div></div>
+        <div class="btns">
+          <div id="staff-search-container" class="with-ico hidden"><svg class="ico" aria-hidden="true"><use href="/assets/images/site/icons.svg#search"/></svg><input type="search" id="staff-search-input" oninput="filterStaff()" placeholder="Name suchen" aria-label="Name suchen"></div>
+          <button type="button" class="plate quiet" onclick="loadStaffHierarchy()"><svg class="ico" aria-hidden="true"><use href="/assets/images/site/icons.svg#refresh-cw"/></svg>Neu laden</button>
+        </div>
+      </div>
+      <div id="staff-loading" class="wait">Team wird geladen</div>
+      <div id="staff-hierarchy-grid" class="hidden"></div>
+    </div>
+
+    <!-- Fall eintragen (was: Mod-Zentrum): find the player, pick the offence, log the case -->
+    <div id="tab-modcenter" class="tab-content hidden">
+      <div class="head"><div class="title"><span class="tile-ico"><svg class="ico" aria-hidden="true"><use href="/assets/images/site/icons.svg#gavel"/></svg></span><div><h2>Fall eintragen</h2><p>Spieler suchen, Vergehen wählen, Strafe festhalten. Im Spiel passiert dadurch noch nichts.</p></div></div><button type="button" class="plate quiet" onclick="resetModCenter()"><svg class="ico" aria-hidden="true"><use href="/assets/images/site/icons.svg#rotate-ccw"/></svg>Von vorn</button></div>
+      <div class="grid three">
+        <div class="stack">
+          <section class="card step now" id="mc-step1">
+            <h3 data-n="1">Spieler suchen</h3>
+            <div class="join">
+              <input type="text" id="lookup-input" placeholder="Name oder Roblox-ID" aria-label="Name oder Roblox-ID" onkeydown="if(event.key==='Enter') lookupPlayer()">
+              <button type="button" class="plate" id="mc-search" onclick="lookupPlayer()"><svg class="ico" aria-hidden="true"><use href="/assets/images/site/icons.svg#search"/></svg>Suchen</button>
+            </div>
+            <div id="lookup-loading" class="wait hidden">Spieler wird gesucht</div>
+            <div id="lookup-result" class="hidden" style="margin-top:1rem">
+              <div class="person"><img id="lookup-avatar" src="/assets/images/logo.png" alt=""><div><b id="lookup-username"></b><small id="lookup-rank"></small></div></div>
+              <div class="btns" style="margin-top:.875rem">
+                <a id="lookup-profile-btn" class="plate quiet small" href="#" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="/assets/images/site/icons.svg#external-link"/></svg>Roblox-Profil</a>
+                <button type="button" id="lookup-gamepanel-btn" class="plate quiet small" data-ingame-only onclick="openInGamePanel(lookedUpPlayer?.username)"><svg class="ico" aria-hidden="true"><use href="/assets/images/site/icons.svg#shield-ban"/></svg>Kicken &amp; Sperren</button>
+              </div>
+            </div>
+          </section>
+          <section id="case-history-section" class="card hidden">
+            <div class="card-head"><h3><svg class="ico" aria-hidden="true"><use href="/assets/images/site/icons.svg#history"/></svg>Bisherige Fälle</h3><span id="case-history-count" class="pill"></span></div>
+            <div id="case-history-list" class="rows scroll"></div>
+          </section>
+        </div>
+        <div class="stack">
+        <section class="card step" id="mc-step2">
+          <h3 data-n="2">Vergehen wählen</h3>
+          <label class="field"><span>Vergehen</span>
+            <select id="calc-offense" onchange="runCalculation(); syncOffenseToGenerator();">
+              <option value="" disabled selected>Bitte wählen</option>
+              <optgroup label="Kampf"><option value="RDM">Random Deathmatch (RDM)</option><option value="VDM">Vehicle Deathmatch (VDM)</option><option value="Spawnkill">Spawn Killing</option><option value="CombatLog">Combat Logging</option></optgroup>
+              <optgroup label="Roleplay"><option value="FailRP">Failure to Roleplay (FailRP)</option><option value="Metagaming">Metagaming</option><option value="Powergaming">Powergaming</option><option value="NLR">New Life Rule (NLR)</option></optgroup>
+              <optgroup label="Verhalten"><option value="Toxicity">Toxizität / Beleidigung</option><option value="Spam">Chat-Spam</option><option value="Advertising">Fremdwerbung</option><option value="Exploiting">Exploiting / Cheating</option><option value="CUSTOM">Eigener Grund</option></optgroup>
+            </select></label>
+          <div class="chips" role="group" aria-label="Häufige Vergehen">
+            <button type="button" class="plate quiet small" onclick="setOffenseAndCalc('RDM')">RDM</button>
+            <button type="button" class="plate quiet small" onclick="setOffenseAndCalc('FailRP')">FailRP</button>
+            <button type="button" class="plate quiet small" onclick="setOffenseAndCalc('Toxicity')">Toxizität</button>
+            <button type="button" class="plate quiet small" onclick="setOffenseAndCalc('NLR')">NLR</button>
+          </div>
+          <div class="field" style="margin-top:1rem"><span>Wie oft schon?</span>
+            <div class="pick3">
+              <label><input type="radio" name="offense-count" value="1" checked onchange="runCalculation(); syncOffenseToGenerator();"><span>1. Mal</span></label>
+              <label><input type="radio" name="offense-count" value="2" onchange="runCalculation(); syncOffenseToGenerator();"><span>2. Mal</span></label>
+              <label><input type="radio" name="offense-count" value="3" onchange="runCalculation(); syncOffenseToGenerator();"><span>3. Mal +</span></label>
+            </div>
+          </div>
+          <div class="advice" aria-live="polite">
+            <span class="dim">Empfohlene Strafe</span>
+            <div id="calc-result" class="result">Noch offen</div>
+            <div id="calc-subtext" class="dim">Wähle zuerst ein Vergehen.</div>
+          </div>
+        </section>
+          <section class="card grow">
+            <div class="card-head"><h3><svg class="ico" aria-hidden="true"><use href="/assets/images/site/icons.svg#list-checks"/></svg>Checkliste</h3><button type="button" class="link" onclick="resetChecklist()">Leeren</button></div>
+            <div class="meter"><div id="checklist-fill"></div></div>
+            <div class="checks">
+              <label><input type="checkbox" class="mod-check" onchange="toggleChecklist()">Spielerakte in Trident geprüft</label>
+              <label><input type="checkbox" class="mod-check" onchange="toggleChecklist()">Richtige Zahl der Verstöße gewählt</label>
+              <label><input type="checkbox" class="mod-check" onchange="toggleChecklist()">Befehl ausgeführt und bestraft</label>
+              <label><input type="checkbox" class="mod-check" onchange="toggleChecklist()">Schichtbericht aktualisiert</label>
+            </div>
+          </section>
+        </div>
+        <section class="card step" id="mc-step3">
+          <h3 data-n="3">Prüfen und eintragen</h3>
+          <label class="field"><span>Spieler</span><input type="text" id="qm-username" placeholder="Kommt aus der Suche" oninput="generateCommand()"></label>
+          <label class="field"><span>Strafe</span>
+            <select id="qm-action" onchange="onActionChange()">
+              <option value="WARN">Verwarnung</option><option value="KICK">Kick</option><option value="BAN">Befristeter Ban</option><option value="PERMBAN">Permanenter Ban</option>
+            </select></label>
+          <label id="qm-duration-row" class="field hidden"><span>Dauer</span><input type="text" id="qm-duration" placeholder="Zum Beispiel 3d" oninput="generateCommand()"><small>d = Tage, w = Wochen, y = Jahre. Leer gilt für immer.</small></label>
+          <label class="field"><span>Grund</span><input type="text" id="qm-reason" placeholder="Was ist passiert?" oninput="generateCommand()"></label>
+          <div id="qm-command-box" class="field hidden"><span>Trident-Befehl fürs Spiel</span>
+            <textarea id="qm-trident-output" rows="3" readonly aria-label="Trident-Befehl"></textarea></div>
+          <div id="qm-action-row" class="btns hidden" style="margin-top:1rem"><button type="button" class="plate" onclick="logModCenterCase()"><svg class="ico" aria-hidden="true"><use href="/assets/images/site/icons.svg#check"/></svg>Fall eintragen</button><button type="button" class="plate quiet" onclick="copyCommand()"><svg class="ico" aria-hidden="true"><use href="/assets/images/site/icons.svg#copy"/></svg>Befehl kopieren</button></div>
+          <p id="qm-hint" class="dim" style="margin-top:1rem">Wähle ein Vergehen oder schreibe selbst einen Grund, dann erscheint hier der Befehl.</p>
+        </section>
+      </div>
+    </div>
+
+    <!-- Dienstzeiten (was: Schichtlog, ADMIN+) -->
+    <div id="tab-shiftlog" class="tab-content hidden">
+      <div class="head">
+        <div class="title"><span class="tile-ico"><svg class="ico" aria-hidden="true"><use href="/assets/images/site/icons.svg#calendar-clock"/></svg></span><div><h2>Dienstzeiten</h2><p>Wer war wie lange im Dienst?</p></div></div>
+        <div class="btns">
+          <select id="sl-mode" onchange="loadShiftLog()" aria-label="Ansicht"><option value="summary">Zusammenfassung</option><option value="log">Einzelne Schichten</option></select>
+          <select id="sl-sort" onchange="loadShiftLog()" aria-label="Sortierung"><option value="total_seconds">Nach Dienstzeit</option><option value="total_shifts">Nach Schichten</option><option value="total_cases">Nach Fällen</option><option value="total_bans">Nach Bans</option></select>
+          <button type="button" class="plate quiet" onclick="loadShiftLog()"><svg class="ico" aria-hidden="true"><use href="/assets/images/site/icons.svg#refresh-cw"/></svg>Neu laden</button>
+        </div>
+      </div>
+      <div id="sl-summary" class="table hidden">
+        <table>
+          <thead><tr><th>Name</th><th>Rolle</th><th class="r">Schichten</th><th class="r">Dienstzeit</th><th class="r">Fälle</th><th class="r">Bans</th><th>Letzte Schicht</th></tr></thead>
+          <tbody id="sl-summary-grid"></tbody>
+        </table>
+      </div>
+      <div id="sl-log" class="hidden">
+        <div class="table">
+          <table>
+            <thead><tr><th>Name</th><th>Rolle</th><th>Start</th><th class="r">Dauer</th><th class="r">Fälle</th><th class="r">Bans</th><th class="r">Warns</th><th class="r">Kicks</th><th>Status</th></tr></thead>
+            <tbody id="sl-log-tbody"></tbody>
+          </table>
+        </div>
+        <div class="pager">
+          <button type="button" class="plate quiet" id="sl-prev" onclick="slPage(-1)"><svg class="ico" aria-hidden="true"><use href="/assets/images/site/icons.svg#chevron-left"/></svg>Zurück</button>
+          <span id="sl-page-info"></span>
+          <button type="button" class="plate quiet" id="sl-next" onclick="slPage(1)">Weiter<svg class="ico" aria-hidden="true"><use href="/assets/images/site/icons.svg#chevron-right"/></svg></button>
+        </div>
+      </div>
+      <div id="sl-loading" class="wait hidden">Schichten werden geladen</div>
+      <p id="sl-empty" class="empty hidden"><svg class="ico" aria-hidden="true"><use href="/assets/images/site/icons.svg#calendar-clock"/></svg>Keine Schichten gefunden.</p>
+    </div>
+
+    <!-- Fallakten -->
+    <div id="tab-cases" class="tab-content hidden">
+      <div class="head">
+        <div class="title"><span class="tile-ico"><svg class="ico" aria-hidden="true"><use href="/assets/images/site/icons.svg#folder-open"/></svg></span><div><h2>Fallakten</h2><p>Alle eingetragenen Fälle<span id="cases-total-badge" class="hidden">, <span id="cases-total-count">0</span> Einträge</span>, neueste zuerst.</p></div></div>
+        <div class="with-ico" style="max-width:20rem"><svg class="ico" aria-hidden="true"><use href="/assets/images/site/icons.svg#search"/></svg><input type="search" id="cases-search" placeholder="Spieler suchen" aria-label="Spieler suchen" oninput="debounceCaseSearch()" onkeydown="if(event.key==='Enter') loadCaseBrowser(true)" style="width:100% !important"></div>
+      </div>
+      <div class="head">
+        <div class="seg" role="group" aria-label="Art der Strafe">
+          <button type="button" id="cf-all" aria-pressed="true" onclick="setCaseFilter('type','')">Alle</button>
+          <button type="button" id="cf-warn" aria-pressed="false" onclick="setCaseFilter('type','WARN')"><svg class="ico" aria-hidden="true"><use href="/assets/images/site/icons.svg#triangle-alert"/></svg>Warn</button>
+          <button type="button" id="cf-kick" aria-pressed="false" onclick="setCaseFilter('type','KICK')"><svg class="ico" aria-hidden="true"><use href="/assets/images/site/icons.svg#door-open"/></svg>Kick</button>
+          <button type="button" id="cf-ban" aria-pressed="false" onclick="setCaseFilter('type','BAN')"><svg class="ico" aria-hidden="true"><use href="/assets/images/site/icons.svg#ban"/></svg>Ban</button>
+          <button type="button" id="cf-perm" aria-pressed="false" onclick="setCaseFilter('type','PERMBAN')"><svg class="ico" aria-hidden="true"><use href="/assets/images/site/icons.svg#lock"/></svg>Permban</button>
+        </div>
+      </div>
+      <div id="cases-loading" class="wait hidden">Akten werden geladen</div>
+      <div id="cases-list" class="rows"></div>
+      <div id="cases-load-more" class="pager hidden"><button type="button" class="plate quiet" onclick="loadCaseBrowser(false, true)"><svg class="ico" aria-hidden="true"><use href="/assets/images/site/icons.svg#chevron-down"/></svg>Weitere laden</button></div>
+    </div>
+
+    <!-- Spielserver -->
+    <div id="tab-radar" class="tab-content hidden">
+      <div class="head">
+        <div class="title"><span class="tile-ico"><svg class="ico" aria-hidden="true"><use href="/assets/images/site/icons.svg#server"/></svg></span><div><h2>Spielserver</h2><p><span id="radar-summary" class="hidden"><span id="radar-total-players">0</span> Spieler auf <span id="radar-server-count">0</span> Servern. </span>Wird jede Minute neu geladen.</p></div></div>
+        <div class="btns">
+          <button type="button" class="plate quiet" id="radar-refresh-btn" onclick="loadServerIntel()"><svg class="ico" aria-hidden="true"><use href="/assets/images/site/icons.svg#refresh-cw"/></svg>Neu laden</button>
+          <button type="button" class="plate quiet danger" id="radar-restart-all-btn" onclick="confirmRestartAll()" style="display:none"><svg class="ico" aria-hidden="true"><use href="/assets/images/site/icons.svg#power"/></svg>Alle neu starten</button>
+        </div>
+      </div>
+      <div id="radar-loading" class="wait">Server werden abgefragt</div>
+      <div id="radar-error" class="empty hidden"><svg class="ico" aria-hidden="true"><use href="/assets/images/site/icons.svg#triangle-alert"/></svg><p id="radar-error-msg">Server nicht erreichbar</p></div>
+      <p id="radar-empty" class="empty hidden"><svg class="ico" aria-hidden="true"><use href="/assets/images/site/icons.svg#server"/></svg>Gerade läuft kein Server.</p>
+      <div id="radar-grid" class="servers hidden"></div>
+    </div>
+
+    <!-- Watchlist -->
+    <div id="tab-watchlist" class="tab-content hidden">
+      <div class="head"><div class="title"><span class="tile-ico"><svg class="ico" aria-hidden="true"><use href="/assets/images/site/icons.svg#eye"/></svg></span><div><h2>Watchlist</h2><p>Auffällige Spieler, auf die das ganze Team achtet.</p></div></div><button type="button" class="plate" onclick="openAddWatchlistModal()"><svg class="ico" aria-hidden="true"><use href="/assets/images/site/icons.svg#user-plus"/></svg>Spieler hinzufügen</button></div>
+      <div id="watchlist-loading" class="wait hidden">Watchlist wird geladen</div>
+      <div id="watchlist-list" class="rows"></div>
+      <p id="watchlist-empty" class="empty hidden"><svg class="ico" aria-hidden="true"><use href="/assets/images/site/icons.svg#eye"/></svg>Niemand steht auf der Watchlist.</p>
+    </div>
+
+    <!-- Nachschlagen: Richtlinien, Befehle, Sanktions-Codes. One menu entry, the strip on top switches between the three -->
+    <div id="tab-rules" class="tab-content hidden">
+      <div class="head"><div class="title"><span class="tile-ico"><svg class="ico" aria-hidden="true"><use href="/assets/images/site/icons.svg#book-open"/></svg></span><div><h2>Nachschlagen</h2><p>Richtlinien, Version 2.0, für alle mit Trident-Rechten.</p></div></div><div class="seg" role="group" aria-label="Nachschlagen"><button type="button" aria-pressed="true" onclick="showTab('rules')"><svg class="ico" aria-hidden="true"><use href="/assets/images/site/icons.svg#scale"/></svg>Richtlinien</button><button type="button" aria-pressed="false" onclick="showTab('commands')"><svg class="ico" aria-hidden="true"><use href="/assets/images/site/icons.svg#terminal"/></svg>Befehle</button><button type="button" aria-pressed="false" onclick="showTab('sanctions')"><svg class="ico" aria-hidden="true"><use href="/assets/images/site/icons.svg#file-text"/></svg>Sanktions-Codes</button></div></div>
+      <div class="grid three">
+        <section class="card">
+          <h3>§1 Allgemeine Grundsätze</h3>
+          <ul class="plain">
+            <li>Als Moderator repräsentierst du das Projekt.</li>
+            <li>Verhalten muss stets <strong>respektvoll, neutral und regelkonform</strong> sein.</li>
+            <li>Entscheidungen sind objektiv zu treffen und nachvollziehbar zu begründen.</li>
+          </ul>
+        </section>
+        <section class="card">
+          <h3>§2 Ingame-Banns und Ausführung</h3>
+          <ul class="plain">
+            <li><strong>Wichtig:</strong> Jeder Ingame-Bann ist grundsätzlich als <strong>IP-Bann</strong> durchzuführen (Trident-Panel Schalter beachten).</li>
+            <li>Dokumentationspflicht: <code>Grund | Gebannt von [Name]</code></li>
+          </ul>
+        </section>
+        <section class="card">
+          <h3>§3 Verhalten im RP</h3>
+          <ul class="plain">
+            <li>Mod-Rechte (Noclip, Godmode) dürfen <strong>niemals</strong> außerhalb eines aktiven Supportfalls genutzt werden.</li>
+            <li>Einmischung in fremde RP-Situationen ist verboten.</li>
+          </ul>
+        </section>
+      </div>
+    </div>
+
+    <!-- Befehle -->
+    <div id="tab-commands" class="tab-content hidden">
+      <div class="head"><div class="title"><span class="tile-ico"><svg class="ico" aria-hidden="true"><use href="/assets/images/site/icons.svg#book-open"/></svg></span><div><h2>Nachschlagen</h2><p>Befehle für Trident. <a href="https://trident.bot/dashboard/1436737649636409356/panel" target="_blank" rel="noopener">Trident-Dashboard öffnen</a></p></div></div><div class="seg" role="group" aria-label="Nachschlagen"><button type="button" aria-pressed="false" onclick="showTab('rules')"><svg class="ico" aria-hidden="true"><use href="/assets/images/site/icons.svg#scale"/></svg>Richtlinien</button><button type="button" aria-pressed="true" onclick="showTab('commands')"><svg class="ico" aria-hidden="true"><use href="/assets/images/site/icons.svg#terminal"/></svg>Befehle</button><button type="button" aria-pressed="false" onclick="showTab('sanctions')"><svg class="ico" aria-hidden="true"><use href="/assets/images/site/icons.svg#file-text"/></svg>Sanktions-Codes</button></div></div>
+      <div class="grid two">
+        <section class="card">
+          <h3><svg class="ico" aria-hidden="true"><use href="/assets/images/site/icons.svg#gavel"/></svg>Bestrafungen</h3>
+          <div class="field"><span>Verwarnung</span><code>/moderate [User] WARN [Grund]</code></div>
+          <div class="field"><span>Kick</span><code>/moderate [User] KICK [Grund]</code></div>
+          <div class="field"><span>Befristeter Bann, zum Beispiel 3d</span><code>/moderate [User] BAN [Tage]d [Grund]</code></div>
+          <div class="field"><span>Permanenter Bann</span><code>/moderate [User] PERMBAN [Grund]</code></div>
+        </section>
+        <section class="card">
+          <h3><svg class="ico" aria-hidden="true"><use href="/assets/images/site/icons.svg#folder-open"/></svg>Akten und Verwaltung</h3>
+          <div class="field"><span>Spielerakte aufrufen</span><code>/moderations [User]</code></div>
+          <div class="field"><span>Eintrag bearbeiten</span><code>/editmoderation [ID]</code></div>
+          <div class="field"><span>Spieler entbannen</span><code>/unban [User] [Grund]</code></div>
+          <div class="field"><span>Bannstatus prüfen</span><code>/checkban [User]</code></div>
+        </section>
+      </div>
+    </div>
+
+    <!-- Sanktions-Codes -->
+    <div id="tab-sanctions" class="tab-content hidden">
+      <div class="head"><div class="title"><span class="tile-ico"><svg class="ico" aria-hidden="true"><use href="/assets/images/site/icons.svg#book-open"/></svg></span><div><h2>Nachschlagen</h2><p>Was die Kürzel bei einer Sperre bedeuten.</p></div></div><div class="seg" role="group" aria-label="Nachschlagen"><button type="button" aria-pressed="false" onclick="showTab('rules')"><svg class="ico" aria-hidden="true"><use href="/assets/images/site/icons.svg#scale"/></svg>Richtlinien</button><button type="button" aria-pressed="false" onclick="showTab('commands')"><svg class="ico" aria-hidden="true"><use href="/assets/images/site/icons.svg#terminal"/></svg>Befehle</button><button type="button" aria-pressed="true" onclick="showTab('sanctions')"><svg class="ico" aria-hidden="true"><use href="/assets/images/site/icons.svg#file-text"/></svg>Sanktions-Codes</button></div></div>
+      <div class="table">
+        <table>
+          <thead><tr><th>Code</th><th>Bedeutung</th><th>Gilt für</th><th>Dauer</th><th>Einspruch</th></tr></thead>
+          <tbody>
+          <tr><td data-l="Code"><span class="tag ">CMA</span></td><td data-l="Bedeutung">Community-Ausschluss</td><td data-l="Gilt für">Spiel und Discord</td><td data-l="Dauer">Befristet</td><td data-l="Einspruch">Ja</td></tr>
+          <tr><td data-l="Code"><span class="tag l2">PCMA</span></td><td data-l="Bedeutung">Permanenter Community-Ausschluss</td><td data-l="Gilt für">Spiel und Discord</td><td data-l="Dauer">Permanent</td><td data-l="Einspruch">Ja</td></tr>
+          <tr><td data-l="Code"><span class="tag ">IGA</span></td><td data-l="Bedeutung">Ingame-Ausschluss</td><td data-l="Gilt für">Nur Roblox</td><td data-l="Dauer">Befristet</td><td data-l="Einspruch">Ja</td></tr>
+          <tr><td data-l="Code"><span class="tag l2">PIGA</span></td><td data-l="Bedeutung">Permanenter Ingame-Ausschluss</td><td data-l="Gilt für">Nur Roblox</td><td data-l="Dauer">Permanent</td><td data-l="Einspruch">Ja</td></tr>
+          <tr><td data-l="Code"><span class="tag ">DCA</span></td><td data-l="Bedeutung">Discord-Ausschluss</td><td data-l="Gilt für">Nur Discord</td><td data-l="Dauer">Befristet</td><td data-l="Einspruch">Ja</td></tr>
+          <tr><td data-l="Code"><span class="tag l2">PDCA</span></td><td data-l="Bedeutung">Permanenter Discord-Ausschluss</td><td data-l="Gilt für">Nur Discord</td><td data-l="Dauer">Permanent</td><td data-l="Einspruch">Ja</td></tr>
+          <tr><td data-l="Code"><span class="tag l3">UCMA</span></td><td data-l="Bedeutung">Unwiderruflicher Community-Ausschluss</td><td data-l="Gilt für">Spiel und Discord</td><td data-l="Dauer">Befristet (Zwangspause)</td><td data-l="Einspruch">Nein</td></tr>
+          <tr><td data-l="Code"><span class="tag l4">UPCMA</span></td><td data-l="Bedeutung">Unwiderruflicher permanenter Community-Ausschluss</td><td data-l="Gilt für">Spiel und Discord</td><td data-l="Dauer">Permanent (Blacklist)</td><td data-l="Einspruch">Nein, absolutes Hausverbot</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="grid two">
+        <section class="card">
+          <h3><svg class="ico" aria-hidden="true"><use href="/assets/images/site/icons.svg#info"/></svg>So liest du die Codes</h3>
+          <div class="pairs">
+            <div><span>CM</span><span>Community: Spiel und Discord</span></div>
+            <div><span>IG</span><span>Ingame: nur Roblox</span></div>
+            <div><span>DC</span><span>Discord: nur der Server</span></div>
+            <div><span>P</span><span>Permanent: zeitlich unbegrenzt</span></div>
+            <div><span>U</span><span>Unwiderruflich: kein Einspruch</span></div>
+          </div>
+        </section>
+        <section class="card">
+          <h3><svg class="ico" aria-hidden="true"><use href="/assets/images/site/icons.svg#ban"/></svg>Beim Bannen</h3>
+          <p>Jeder Bann ist gemäß <strong>§2 der Richtlinien</strong> als IP-Bann durchzuführen.</p>
+          <p style="margin-top:.75rem">Dokumentationspflicht: <code>Grund | [CODE] | Gebannt von [Name]</code></p>
+        </section>
+      </div>
+    </div>
+
+    <!-- Rollen & Zugang (was: Team-Management, ADMIN+) -->
+    <div id="tab-management" class="tab-content hidden">
+      <div class="head"><div class="title"><span class="tile-ico"><svg class="ico" aria-hidden="true"><use href="/assets/images/site/icons.svg#user-cog"/></svg></span><div><h2>Rollen &amp; Zugang</h2><p>Rollen vergeben, Aktivität ansehen, Region-Sperre aufheben.</p></div></div>
+        <div class="btns">
+          <div class="with-ico"><svg class="ico" aria-hidden="true"><use href="/assets/images/site/icons.svg#search"/></svg><input type="search" id="mgmt-search" oninput="filterManagement()" placeholder="Name suchen" aria-label="Name suchen"></div>
+          <button type="button" class="plate quiet" onclick="loadStaffManagement()"><svg class="ico" aria-hidden="true"><use href="/assets/images/site/icons.svg#refresh-cw"/></svg>Neu laden</button>
+        </div>
+      </div>
+      <div class="table">
+        <table>
+          <thead><tr><th>Name</th><th>Rollen</th><th>Zuletzt da</th><th>Region</th><th></th></tr></thead>
+          <tbody id="mgmt-table-body"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Discord (ADMIN+) -->
+    <div id="tab-discord" class="tab-content hidden">
+      <div class="head"><div class="title"><span class="tile-ico"><svg class="ico" aria-hidden="true"><use href="/assets/images/site/icons.svg#megaphone"/></svg></span><div><h2>Discord-Ankündigung</h2><p>Schreibt eine Nachricht in den Ankündigungskanal.</p></div></div></div>
+      <div id="discord-status-bar" class="hint hidden" role="status"></div>
+      <div class="grid two">
+        <section class="card">
+          <h3><svg class="ico" aria-hidden="true"><use href="/assets/images/site/icons.svg#message-square"/></svg>Nachricht</h3>
+          <label class="field"><span>Titel</span><input id="dc-title" type="text" maxlength="256" placeholder="Wartungsarbeiten"></label>
+          <label class="field"><span>Nachricht (<span id="dc-char-count">0</span> von 2000 Zeichen)</span><textarea id="dc-message" rows="8" maxlength="2000" placeholder="Markdown geht auch"></textarea></label>
+          <div class="grid wide-left">
+            <div class="field"><span>Farbe am Rand</span>
+              <div class="join"><input id="dc-color" type="color" value="#5865F2" aria-label="Farbe wählen">
+                <select id="dc-color-preset" onchange="applyDiscordColorPreset(this.value)" aria-label="Farbvorlage">
+                  <option value="">Eigene Farbe</option><option value="#5865F2">Discord Blau</option><option value="#e2a800">Warnung Gelb</option><option value="#ef4444">Kritisch Rot</option><option value="#10b981">Info Grün</option><option value="#a855f7">Management Lila</option>
+                </select></div>
+            </div>
+            <label class="field" style="margin-top:0"><span>Wer wird benachrichtigt?</span>
+              <select id="dc-ping"><option value="">Niemand</option><option value="@everyone">@everyone</option><option value="@here">@here</option></select></label>
+          </div>
+          <div class="btns" style="margin-top:1.25rem"><button type="button" class="plate" id="dc-send" onclick="sendDiscordAnnouncement()"><svg class="ico" aria-hidden="true"><use href="/assets/images/site/icons.svg#send"/></svg>Ankündigung senden</button></div>
+        </section>
+        <div class="stack">
+          <section class="card">
+            <h3><svg class="ico" aria-hidden="true"><use href="/assets/images/site/icons.svg#copy"/></svg>Mit Vorlage beginnen</h3>
+            <div class="btns">
+              <button type="button" class="plate quiet small" onclick="applyTemplate('wartung')">Wartungsarbeiten</button>
+              <button type="button" class="plate quiet small" onclick="applyTemplate('update')">Update</button>
+              <button type="button" class="plate quiet small" onclick="applyTemplate('event')">Event</button>
+              <button type="button" class="plate quiet small" onclick="applyTemplate('staffmeeting')">Staff-Meeting</button>
+            </div>
+          </section>
+          <section class="card">
+            <h3><svg class="ico" aria-hidden="true"><use href="/assets/images/site/icons.svg#gauge"/></svg>Verbindung</h3>
+            <div class="pairs" id="discord-connection-status">
+              <div><span>Webhook</span><span id="dc-webhook-status">Nicht getestet</span></div>
+              <div><span>Letzter Test</span><span id="dc-last-test">Noch keiner</span></div>
+            </div>
+            <div class="btns" style="margin-top:1rem"><button type="button" class="plate quiet" onclick="testDiscordWebhook()"><svg class="ico" aria-hidden="true"><use href="/assets/images/site/icons.svg#refresh-cw"/></svg>Verbindung testen</button></div>
+          </section>
+          <!-- Hidden until the server has a "Website" status (discord.js) -->
+          <section class="card hidden" id="maintenance-card">
+            <div class="card-head"><h3><svg class="ico" aria-hidden="true"><use href="/assets/images/site/icons.svg#power"/></svg>Wartungsmodus</h3><span id="maintenance-status-badge" class="dim">Prüfe...</span></div>
+            <p class="dim">Besucher sehen dann nur die Wartungsseite. Das Team-Panel bleibt erreichbar.</p>
+            <div class="btns" style="margin-top:1rem"><button type="button" class="plate quiet" id="maintenance-toggle-btn" onclick="toggleMaintenanceMode()"><span id="maintenance-toggle-text">Wartung starten</span></button></div>
+          </section>
+        </div>
+      </div>
+    </div>
+
+    <!-- Kicken & Sperren (was: Game Panel, MOD+) -->
+    <div id="tab-gamepanel" class="tab-content hidden">
+      <div class="head"><div class="title"><span class="tile-ico"><svg class="ico" aria-hidden="true"><use href="/assets/images/site/icons.svg#shield-ban"/></svg></span><div><h2>Kicken &amp; Sperren</h2><p>Wirkt sofort im Spiel. Den Fall trägst du danach unter „Fall eintragen“ ein.</p></div></div></div>
+      <p id="gp-perm-denied" class="hint hidden">Dieser Bereich ist erst ab Game Moderator freigegeben.</p>
+      <div id="gp-main-content">
+        <section class="card">
+          <div class="join">
+            <div class="with-ico"><svg class="ico" aria-hidden="true"><use href="/assets/images/site/icons.svg#search"/></svg><input id="gp-search-input" type="text" placeholder="Name oder Roblox-ID" aria-label="Name oder Roblox-ID" onkeydown="if(event.key==='Enter') gpLookupPlayer()"></div>
+            <button type="button" class="plate" onclick="gpLookupPlayer()">Suchen</button>
+          </div>
+          <p id="gp-search-hint" class="dim"></p>
+          <div id="gp-recent-section" class="field hidden" style="margin-top:1rem"><span>Zuletzt gesucht</span><div id="gp-recent-list" class="btns"></div></div>
+        </section>
+        <div id="gp-player-section" class="hidden">
+          <section class="card" style="margin-top:1rem">
+            <div class="grid two">
+              <div>
+                <div class="person big"><img id="gp-player-avatar" src="/assets/images/logo.png" alt=""><div><b id="gp-player-display-name"></b><small><span id="gp-player-username"></span>, ID <span id="gp-player-id"></span></small></div></div>
+                <p id="gp-player-banned-badge" class="hidden" style="margin-top:.75rem"><span class="tag l4"><svg class="ico" aria-hidden="true"><use href="/assets/images/site/icons.svg#ban"/></svg>Von Roblox gesperrt</span></p>
+                <div class="btns" style="margin-top:1rem"><a id="gp-player-profile-link" class="plate quiet small" href="#" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="/assets/images/site/icons.svg#external-link"/></svg>Roblox-Profil</a><button type="button" class="plate quiet small" onclick="openInModCenter(gpCurrentPlayer?.username)"><svg class="ico" aria-hidden="true"><use href="/assets/images/site/icons.svg#gavel"/></svg>Fall eintragen</button></div>
+              </div>
+              <div class="advice" style="margin-top:0">
+                <div class="card-head"><span class="dim">Sperre im Spiel</span><button type="button" class="link" onclick="gpRefreshRestriction()"><svg class="ico" aria-hidden="true"><use href="/assets/images/site/icons.svg#refresh-cw"/></svg>Neu laden</button></div>
+                <div id="gp-restriction-loading" class="wait">Wird geprüft</div>
+                <div id="gp-restriction-content" class="hidden"></div>
+              </div>
+            </div>
+          </section>
+          <section class="card" id="gp-actions">
+            <h3>Was soll passieren?</h3>
+            <div class="quick">
+              <button type="button" id="gp-btn-kick" onclick="openGpModal('modal-gp-kick')"><span class="tile-ico"><svg class="ico" aria-hidden="true"><use href="/assets/images/site/icons.svg#door-open"/></svg></span><span><b>Kicken</b><small>Fliegt raus, darf wiederkommen</small></span><svg class="ico" aria-hidden="true"><use href="/assets/images/site/icons.svg#chevron-right"/></svg></button>
+              <button type="button" id="gp-btn-ban" onclick="openGpModal('modal-gp-ban')"><span class="tile-ico bad"><svg class="ico" aria-hidden="true"><use href="/assets/images/site/icons.svg#ban"/></svg></span><span><b>Sperren</b><small>Kann nicht mehr beitreten</small></span><svg class="ico" aria-hidden="true"><use href="/assets/images/site/icons.svg#chevron-right"/></svg></button>
+              <button type="button" id="gp-btn-unban" onclick="openGpModal('modal-gp-unban')"><span class="tile-ico"><svg class="ico" aria-hidden="true"><use href="/assets/images/site/icons.svg#lock-open"/></svg></span><span><b>Entsperren</b><small>Hebt eine Sperre auf</small></span><svg class="ico" aria-hidden="true"><use href="/assets/images/site/icons.svg#chevron-right"/></svg></button>
+            </div>
+          </section>
+        </div>
+      </div>
+    </div>
+  </main>
 </div>
 
-<div id="modal-gp-ban" class="modal-backdrop hidden"
-    style="position:fixed;inset:0;background:rgba(0,0,0,0.75);z-index:9000;align-items:center;justify-content:center;">
-    <div class="modal-box clip-tl"
-        style="background:#111114;border:1px solid rgba(226,168,0,0.3);max-width:480px;width:90%;padding:0;">
-        <div class="bg-tac-red/10 border-b border-tac-red/30 px-5 py-3 flex items-center gap-2">
-            <i data-lucide="hammer" class="w-4 h-4 text-tac-red"></i>
-            <span class="font-display text-sm font-bold tracking-widest text-tac-red">SPIELER SPERREN</span>
-        </div>
-        <div class="p-5 space-y-4">
-            <div><label class="block font-mono text-[10px] text-tac-muted uppercase tracking-widest mb-1.5">Ziel</label>
-                <div id="gp-ban-target"
-                    class="font-mono text-sm text-zinc-200 bg-tac-panel border border-tac-border px-3 py-2"></div>
-            </div>
-            <div><label class="block font-mono text-[10px] text-tac-muted uppercase tracking-widest mb-1.5">Interne
-                    Begründung *</label><input id="gp-ban-reason" type="text" placeholder="Interne Begründung..."
-                    class="w-full bg-tac-panel border border-tac-border text-sm font-mono text-zinc-200 px-3 py-2 placeholder-tac-muted focus:border-tac-amber focus:outline-none" />
-            </div>
-            <div><label class="block font-mono text-[10px] text-tac-muted uppercase tracking-widest mb-1.5">Öffentliche
-                    Begründung</label><input id="gp-ban-display-reason" type="text"
-                    class="w-full bg-tac-panel border border-tac-border text-sm font-mono text-zinc-200 px-3 py-2 placeholder-tac-muted focus:border-tac-amber focus:outline-none" />
-            </div>
-            <div><label class="block font-mono text-[10px] text-tac-muted uppercase tracking-widest mb-1.5">Dauer (m, h, d, w, y)</label>
-                <input id="gp-ban-duration" type="text" placeholder="z.B. 1h, 2d, 1w... leer für permanent"
-                    class="w-full bg-tac-panel border border-tac-border text-sm font-mono text-zinc-200 px-3 py-2 placeholder-tac-muted focus:border-tac-amber focus:outline-none" />
-            </div>
-        </div>
-        <div class="px-5 pb-5 flex gap-3 justify-end">
-            <button onclick="closeGpModal('modal-gp-ban')"
-                class="font-mono text-xs text-tac-muted hover:text-zinc-200 px-4 py-2 border border-tac-border uppercase tracking-wider">Abbrechen</button>
-            <button onclick="executeGpBan()" id="gp-ban-submit"
-                class="btn-action bg-tac-red font-mono text-xs font-bold text-white uppercase tracking-widest px-5 py-2 clip-br hover:bg-red-600 transition">SPERREN</button>
-        </div>
-    </div>
+<!-- Windows. A click beside the box or Escape closes them (team.html). -->
+<div id="watchlist-modal" class="modal hidden" role="dialog" aria-modal="true" aria-label="Spieler auf die Watchlist setzen">
+  <div class="box">
+    <h3>Auf die Watchlist setzen</h3>
+    <label class="field"><span>Name oder Roblox-ID</span><input type="text" id="wl-input"></label>
+    <label class="field"><span>Grund</span><textarea id="wl-reason" rows="3" placeholder="Worauf soll das Team achten?"></textarea></label>
+    <div class="btns"><button type="button" class="plate quiet" onclick="closeAddWatchlistModal()">Abbrechen</button><button type="button" class="plate" onclick="submitWatchlist()">Speichern</button></div>
+  </div>
 </div>
 
-<div id="modal-gp-unban" class="modal-backdrop hidden"
-    style="position:fixed;inset:0;background:rgba(0,0,0,0.75);z-index:9000;align-items:center;justify-content:center;">
-    <div class="modal-box clip-tl"
-        style="background:#111114;border:1px solid rgba(226,168,0,0.3);max-width:480px;width:90%;padding:0;">
-        <div class="bg-tac-green/10 border-b border-tac-green/30 px-5 py-3 flex items-center gap-2">
-            <i data-lucide="shield-check" class="w-4 h-4 text-tac-green"></i>
-            <span class="font-display text-sm font-bold tracking-widest text-tac-green">BAN AUFHEBEN</span>
-        </div>
-        <div class="p-5 space-y-4">
-            <div><label class="block font-mono text-[10px] text-tac-muted uppercase tracking-widest mb-1.5">Ziel</label>
-                <div id="gp-unban-target"
-                    class="font-mono text-sm text-zinc-200 bg-tac-panel border border-tac-border px-3 py-2"></div>
-            </div>
-        </div>
-        <div class="px-5 pb-5 flex gap-3 justify-end">
-            <button onclick="closeGpModal('modal-gp-unban')"
-                class="font-mono text-xs text-tac-muted hover:text-zinc-200 px-4 py-2 border border-tac-border uppercase tracking-wider">Abbrechen</button>
-            <button onclick="executeGpUnban()" id="gp-unban-submit"
-                class="btn-action bg-tac-green font-mono text-xs font-bold text-black uppercase tracking-widest px-5 py-2 clip-br hover:bg-green-500 transition">BAN
-                AUFHEBEN</button>
-        </div>
-    </div>
+<div id="modal-gp-kick" class="modal hidden" role="dialog" aria-modal="true" aria-label="Spieler kicken">
+  <div class="box">
+    <h3>Spieler kicken</h3>
+    <p id="gp-kick-target"></p>
+    <label class="field"><span>Grund</span><input id="gp-kick-reason" type="text"></label>
+    <div class="btns"><button type="button" class="plate quiet" onclick="closeGpModal('modal-gp-kick')">Abbrechen</button><button type="button" class="plate danger" onclick="executeGpKick()" id="gp-kick-submit">Kicken</button></div>
+  </div>
 </div>
 
-<!-- ═══════════════════════════════════════════════════════════════════
-     NOTES WIDGET (floating, bottom-right)
-════════════════════════════════════════════════════════════════════ -->
-<div id="notes-fab"
-    onclick="toggleNotes()"
-    class="fixed bottom-6 right-6 z-50 w-11 h-11 bg-tac-amber/90 hover:bg-tac-amber text-black flex items-center justify-center cursor-pointer shadow-lg transition-transform hover:scale-110"
-    title="Persönliche Notizen">
-    <i data-lucide="sticky-note" class="w-5 h-5"></i>
-    <span id="notes-pin-badge" class="hidden absolute -top-1.5 -right-1.5 bg-tac-red text-white text-[8px] font-bold font-mono rounded-full px-1 min-w-[14px] text-center"></span>
+<div id="modal-gp-ban" class="modal hidden" role="dialog" aria-modal="true" aria-label="Spieler sperren">
+  <div class="box">
+    <h3>Spieler sperren</h3>
+    <p id="gp-ban-target"></p>
+    <label class="field"><span>Grund fürs Team</span><input id="gp-ban-reason" type="text"></label>
+    <label class="field"><span>Grund, den der Spieler sieht (leer = derselbe)</span><input id="gp-ban-display-reason" type="text"></label>
+    <label class="field"><span>Dauer</span><input id="gp-ban-duration" type="text" placeholder="Leer = für immer"><small>h = Stunden, d = Tage, w = Wochen, y = Jahre. Leer sperrt für immer.</small></label>
+    <div class="chips" role="group" aria-label="Dauer wählen"><button type="button" class="plate quiet small" onclick="document.getElementById('gp-ban-duration').value='1h'">1 Stunde</button><button type="button" class="plate quiet small" onclick="document.getElementById('gp-ban-duration').value='1d'">1 Tag</button><button type="button" class="plate quiet small" onclick="document.getElementById('gp-ban-duration').value='3d'">3 Tage</button><button type="button" class="plate quiet small" onclick="document.getElementById('gp-ban-duration').value='7d'">7 Tage</button><button type="button" class="plate quiet small" onclick="document.getElementById('gp-ban-duration').value='30d'">30 Tage</button><button type="button" class="plate quiet small" onclick="document.getElementById('gp-ban-duration').value=''">Für immer</button></div>
+    <div class="btns"><button type="button" class="plate quiet" onclick="closeGpModal('modal-gp-ban')">Abbrechen</button><button type="button" class="plate danger" onclick="executeGpBan()" id="gp-ban-submit">Sperren</button></div>
+  </div>
 </div>
 
-<div id="notes-panel"
-    class="hidden fixed bottom-20 right-6 z-50 w-80 bg-tac-panel border border-tac-border shadow-2xl flex flex-col"
-    style="max-height:70vh">
-    <!-- Header -->
-    <div class="flex items-center justify-between px-4 py-3 border-b border-tac-border bg-tac-amber/10">
-        <div class="flex items-center gap-2">
-            <i data-lucide="sticky-note" class="w-4 h-4 text-tac-amber"></i>
-            <span class="font-display text-sm font-bold tracking-widest text-tac-amber">NOTIZEN</span>
-        </div>
-        <div class="flex items-center gap-1">
-            <button onclick="saveNotes()" id="notes-save-btn" title="Speichern"
-                class="p-1.5 text-tac-muted hover:text-tac-green transition-colors">
-                <i data-lucide="save" class="w-3.5 h-3.5"></i>
-            </button>
-            <button onclick="toggleNotes()" class="p-1.5 text-tac-muted hover:text-white transition-colors">
-                <i data-lucide="x" class="w-3.5 h-3.5"></i>
-            </button>
-        </div>
-    </div>
-
-    <!-- Text area -->
-    <textarea id="notes-text"
-        class="flex-1 bg-tac-dark text-zinc-300 font-mono text-xs p-3 resize-none focus:outline-none placeholder-tac-muted/50"
-        style="min-height:120px;max-height:220px"
-        placeholder="Persönliche Notizen hier eintragen...&#10;&#10;Verwende 'An Notizen anheften' in der Fallakte,&#10;um Tickets hier zu verlinken."
-        oninput="markNotesDirty()"></textarea>
-
-    <!-- Pinned Tickets -->
-    <div id="notes-pins-section" class="border-t border-tac-border" style="display:none">
-        <div class="px-3 py-2 flex items-center justify-between">
-            <span class="font-mono text-[9px] text-tac-muted tracking-widest">ANGEPINNTE FÄLLE</span>
-        </div>
-        <div id="notes-pins" class="px-3 pb-3 space-y-1.5 max-h-40 overflow-y-auto"></div>
-    </div>
-
-    <!-- Status bar -->
-    <div class="px-3 py-1.5 border-t border-tac-border flex items-center justify-between">
-        <span id="notes-status" class="font-mono text-[9px] text-tac-muted">Bereit</span>
-        <span id="notes-saved-at" class="font-mono text-[9px] text-tac-muted"></span>
-    </div>
+<div id="modal-gp-unban" class="modal hidden" role="dialog" aria-modal="true" aria-label="Sperre aufheben">
+  <div class="box">
+    <h3>Sperre aufheben</h3>
+    <p id="gp-unban-target"></p>
+    <div class="btns"><button type="button" class="plate quiet" onclick="closeGpModal('modal-gp-unban')">Abbrechen</button><button type="button" class="plate" onclick="executeGpUnban()" id="gp-unban-submit">Sperre aufheben</button></div>
+  </div>
 </div>
 
-<!-- ═══════════════════════════════════════════════════════════════════
-     ROLE ASSIGN MODAL (Team Management)
-════════════════════════════════════════════════════════════════════ -->
-<div id="role-assign-modal"
-    class="hidden fixed inset-0 z-50 bg-black/70 flex items-center justify-center p-4">
-    <div class="bg-tac-panel border border-purple-500/30 w-full max-w-md flex flex-col" style="max-height:80vh">
-        <div class="flex items-center justify-between px-5 py-4 border-b border-purple-500/20">
-            <div>
-                <p class="font-mono text-[9px] text-purple-400/60 tracking-widest mb-0.5">ROLLEN ZUWEISEN</p>
-                <p class="font-display font-bold text-white tracking-widest" id="ram-username">—</p>
-            </div>
-            <button onclick="closeRoleAssignModal()" class="text-tac-muted hover:text-white transition-colors p-1">
-                <i data-lucide="x" class="w-5 h-5"></i>
-            </button>
-        </div>
-        <input type="hidden" id="ram-user-id" />
-        <div id="ram-role-list" class="flex-1 overflow-y-auto divide-y divide-tac-border/30 py-2">
-            <div class="text-tac-muted text-xs font-mono text-center py-8">Lade...</div>
-        </div>
-        <div class="px-5 py-3 border-t border-tac-border">
-            <p class="font-mono text-[9px] text-tac-muted">Änderungen werden sofort gespeichert.</p>
-        </div>
-    </div>
+<div id="role-assign-modal" class="modal hidden" role="dialog" aria-modal="true" aria-label="Rollen zuweisen">
+  <div class="box">
+    <div class="card-head"><h3>Rollen von <span id="ram-username"></span></h3><button type="button" class="icon-btn" onclick="closeRoleAssignModal()" aria-label="Schließen"><svg class="ico" aria-hidden="true"><use href="/assets/images/site/icons.svg#x"/></svg></button></div>
+    <p class="dim">Änderungen werden sofort gespeichert.</p>
+    <input type="hidden" id="ram-user-id">
+    <div id="ram-role-list"></div>
+  </div>
 </div>
 
-<!-- ═══════════════════════════════════════════════════════════════════
-     ACTIVITY MODAL (Team Management)
-════════════════════════════════════════════════════════════════════ -->
-<div id="activity-modal"
-    class="hidden fixed inset-0 z-50 bg-black/70 flex items-center justify-center p-4">
-    <div class="bg-tac-panel border border-tac-blue/30 w-full max-w-lg flex flex-col" style="max-height:85vh">
-        <div class="flex items-center justify-between px-5 py-4 border-b border-tac-blue/20">
-            <div>
-                <p class="font-mono text-[9px] text-tac-blue/60 tracking-widest mb-0.5">MITARBEITER-AKTIVITÄT</p>
-                <p class="font-display font-bold text-white tracking-widest" id="am-username">—</p>
-            </div>
-            <button onclick="closeActivityModal()" class="text-tac-muted hover:text-white transition-colors p-1">
-                <i data-lucide="x" class="w-5 h-5"></i>
-            </button>
-        </div>
-        <div id="am-body" class="flex-1 overflow-y-auto p-5">
-            <div class="flex items-center justify-center py-12">
-                <div class="animate-spin w-6 h-6 border-2 border-tac-border border-t-tac-blue rounded-full"></div>
-            </div>
-        </div>
-    </div>
+<div id="activity-modal" class="modal hidden" role="dialog" aria-modal="true" aria-label="Aktivität">
+  <div class="box big">
+    <div class="card-head"><h3>Aktivität von <span id="am-username"></span></h3><button type="button" class="icon-btn" onclick="closeActivityModal()" aria-label="Schließen"><svg class="ico" aria-hidden="true"><use href="/assets/images/site/icons.svg#x"/></svg></button></div>
+    <div id="am-body"></div>
+  </div>
 </div>
 
-<!-- ═══════════════════════════════════════════════════════════════════
-     RESTART ALL CONFIRMATION MODAL
-════════════════════════════════════════════════════════════════════ -->
-<div id="restart-confirm-modal"
-    class="hidden fixed inset-0 z-50 bg-black/80 flex items-center justify-center p-4">
-    <div class="bg-tac-panel border border-tac-red/50 w-full max-w-md clip-tl p-6">
-        <div class="flex items-center gap-3 mb-4">
-            <i data-lucide="alert-triangle" class="w-6 h-6 text-tac-red"></i>
-            <h3 class="font-display text-lg font-bold text-tac-red tracking-widest">RESTART ALL</h3>
-        </div>
-        <p class="font-mono text-xs text-zinc-300 mb-3">
-            Alle aktiven Spielserver werden neugestartet. Spieler werden kurz getrennt.
-        </p>
-        <div class="bg-tac-amber/10 border border-tac-amber/30 p-3 mb-4">
-            <p class="font-mono text-[10px] text-tac-amber">
-                <i data-lucide="shield" class="w-3 h-3 inline-block mr-1"></i>
-                Der Management-Server und alle konfigurierten Kern-Server sind automatisch geschützt und werden <strong>nicht</strong> neugestartet.
-            </p>
-        </div>
-        <div class="mb-4">
-            <label class="font-mono text-[10px] text-tac-muted block mb-1">ZUSÄTZLICHE SERVER-JOB-IDs SCHÜTZEN (optional, eine pro Zeile)</label>
-            <textarea id="restart-extra-protect" rows="3"
-                class="w-full bg-tac-dark border border-tac-border text-zinc-300 font-mono text-xs p-2 resize-none focus:outline-none focus:border-tac-amber placeholder-tac-muted/50"
-                placeholder="job-id-1&#10;job-id-2"></textarea>
-        </div>
-        <div class="flex gap-3 justify-end">
-            <button onclick="closeRestartConfirm()"
-                class="font-mono text-xs text-tac-muted hover:text-zinc-200 px-4 py-2 border border-tac-border uppercase tracking-wider">ABBRECHEN</button>
-            <button onclick="executeRestartAll()"
-                class="font-mono text-xs font-bold text-white px-5 py-2 bg-tac-red/80 hover:bg-tac-red border border-tac-red uppercase tracking-widest transition-colors">
-                JETZT NEUSTARTEN
-            </button>
-        </div>
-    </div>
+<div id="restart-confirm-modal" class="modal hidden" role="dialog" aria-modal="true" aria-label="Alle Server neu starten">
+  <div class="box">
+    <h3>Alle Server neu starten?</h3>
+    <p>Alle Spieler werden kurz getrennt. Der Management-Server und die eingetragenen Kern-Server sind geschützt und laufen weiter.</p>
+    <label class="field"><span>Weitere Server schützen (Job-ID, eine pro Zeile)</span><textarea id="restart-extra-protect" rows="3"></textarea></label>
+    <div class="btns"><button type="button" class="plate quiet" onclick="closeRestartConfirm()">Abbrechen</button><button type="button" class="plate danger" id="restart-all-submit" onclick="executeRestartAll()">Jetzt neu starten</button></div>
+  </div>
+</div>
+
+<!-- Personal notes -->
+<div id="notes-panel" class="hidden">
+  <div class="card-head"><h3>Notizen</h3><span class="btns"><button type="button" class="plate quiet small" id="notes-save-btn" onclick="saveNotes()"><svg class="ico" aria-hidden="true"><use href="/assets/images/site/icons.svg#save"/></svg>Speichern</button><button type="button" class="icon-btn" onclick="toggleNotes()" aria-label="Schließen"><svg class="ico" aria-hidden="true"><use href="/assets/images/site/icons.svg#x"/></svg></button></span></div>
+  <textarea id="notes-text" aria-label="Notizen" placeholder="Nur du siehst das. Fälle kannst du in den Fallakten anheften." oninput="markNotesDirty()"></textarea>
+  <div id="notes-pins-section" style="display:none"><span class="dim">Angeheftete Fälle</span><div id="notes-pins"></div></div>
+  <div class="card-head"><span id="notes-status">Bereit</span><span id="notes-saved-at"></span></div>
 </div>

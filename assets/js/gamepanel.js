@@ -41,24 +41,20 @@ async function gpApplyStaffProtection(robloxId) {
         [kickBtn, banBtn, unbanBtn].forEach(btn => {
             if (!btn) return;
             btn.disabled = true;
-            btn.classList.add('opacity-40', 'cursor-not-allowed');
             btn.onclick = null;
         });
 
-        const actionsSection = document.getElementById('gp-player-section')?.querySelector('section:last-of-type');
-        if (actionsSection) {
-            const warn = document.createElement('div');
-            warn.id = 'gp-staff-warning';
-            warn.className = 'flex items-center gap-3 bg-tac-amber/5 border border-tac-amber/30 px-4 py-3 font-mono text-xs text-tac-amber';
-            warn.innerHTML = `<i data-lucide="shield" class="w-4 h-4 flex-shrink-0"></i><span>STAFF-SCHUTZ AKTIV — Dieser Spieler ist ${escHtml(targetRole)} und kann von dir nicht sanktioniert werden.</span>`;
-            actionsSection.insertAdjacentElement('beforebegin', warn);
-            if (typeof lucide !== 'undefined') lucide.createIcons({ nodes: [warn] });
-        }
+        const warn = document.createElement('p');
+        warn.id = 'gp-staff-warning';
+        warn.className = 'hint';
+        warn.style.marginTop = '1rem';
+        warn.textContent = `Dieser Spieler gehört zum Team (${roleName(targetRole)}). Du kannst ihn nicht bestrafen.`;
+        document.getElementById('gp-actions')?.insertAdjacentElement('beforebegin', warn);
     } else {
         // Re-enable (may have been disabled from a previous search)
-        if (kickBtn)  { kickBtn.disabled  = false; kickBtn.classList.remove('opacity-40','cursor-not-allowed');  kickBtn.onclick  = () => openGpModal('modal-gp-kick'); }
-        if (banBtn)   { banBtn.disabled   = false; banBtn.classList.remove('opacity-40','cursor-not-allowed');   banBtn.onclick   = () => openGpModal('modal-gp-ban'); }
-        if (unbanBtn) { unbanBtn.disabled = false; unbanBtn.classList.remove('opacity-40','cursor-not-allowed'); unbanBtn.onclick = () => openGpModal('modal-gp-unban'); }
+        if (kickBtn)  { kickBtn.disabled  = false; kickBtn.onclick  = () => openGpModal('modal-gp-kick'); }
+        if (banBtn)   { banBtn.disabled   = false; banBtn.onclick   = () => openGpModal('modal-gp-ban'); }
+        if (unbanBtn) { unbanBtn.disabled = false; unbanBtn.onclick = () => openGpModal('modal-gp-unban'); }
     }
 }
 
@@ -86,7 +82,7 @@ async function gpLookupPlayer() {
         gpCurrentPlayer = player;
 
         const avatar = document.getElementById('gp-player-avatar');
-        avatar.src = player.avatarUrl || '';
+        avatar.src = player.avatarUrl || '/assets/images/logo.png';
         avatar.alt = player.username;
         document.getElementById('gp-player-display-name').textContent = player.displayName || player.username;
         document.getElementById('gp-player-username').textContent = '@' + player.username;
@@ -104,15 +100,14 @@ async function gpLookupPlayer() {
         document.getElementById('gp-unban-target').textContent = targetLabel;
 
         document.getElementById('gp-player-section').classList.remove('hidden');
-        document.getElementById('gp-search-hint').textContent = 'Drücke Enter oder klicke Suchen';
+        document.getElementById('gp-search-hint').textContent = '';
 
         gpLoadRestriction(player.id);
         gpApplyStaffProtection(player.id);
         gpSaveRecentSearch(player);
 
-        if (typeof lucide !== 'undefined') lucide.createIcons();
     } catch (e) {
-        document.getElementById('gp-search-hint').textContent = 'Drücke Enter oder klicke Suchen';
+        document.getElementById('gp-search-hint').textContent = '';
         if (e.status === 404) showStatus('Spieler nicht gefunden.', 'error');
         else showStatus(friendlyApiError(e, 'Spieler-Lookup fehlgeschlagen'), 'error');
     } finally {
@@ -130,9 +125,8 @@ async function gpLoadRestriction(userId) {
         const data = await window.api.getCloudRestriction(userId);
         gpRenderRestriction(data);
     } catch (e) {
-        content.innerHTML = `<div class="font-mono text-xs text-tac-red"><i data-lucide="alert-triangle" class="w-3.5 h-3.5 inline"></i> Fehler beim Laden: ${escHtml(e.message)}</div>`;
+        content.innerHTML = `<p>Fehler beim Laden: ${escHtml(e.message)}</p>`;
         content.classList.remove('hidden');
-        if (typeof lucide !== 'undefined') lucide.createIcons({ nodes: [content] });
     } finally {
         loading.classList.add('hidden');
     }
@@ -178,16 +172,9 @@ function gpRenderRestriction(data) {
     const privateReason = data?.gameJoinRestriction?.privateReason ?? '–';
 
     if (!active) {
-        content.innerHTML = `
-        <div class="flex items-center gap-3">
-            <div class="w-3 h-3 rounded-full bg-tac-green flex-shrink-0"></div>
-            <div>
-                <div class="font-mono text-sm text-tac-green font-bold">NICHT GESPERRT</div>
-                <div class="font-mono text-[10px] text-tac-muted mt-0.5">Kein aktiver Universe-Ban.</div>
-            </div>
-        </div>`;
+        content.innerHTML = '<div class="result">Nicht gesperrt</div><p class="dim">Kann dem Spiel normal beitreten.</p>';
     } else {
-        let timeLabel = 'PERMANENT';
+        let timeLabel = 'Permanent';
         if (!isPerm && startTime) {
             const durationMs = parseIso8601Duration(duration);
             if (durationMs !== null) {
@@ -198,23 +185,10 @@ function gpRenderRestriction(data) {
         }
 
         content.innerHTML = `
-        <div class="flex items-start justify-between gap-3 mb-4">
-            <div class="flex items-start gap-3">
-                <div class="w-3 h-3 rounded-full bg-tac-red flex-shrink-0 mt-0.5"></div>
-                <div class="font-mono text-sm text-tac-red font-bold">${isPerm ? 'PERMANENT GESPERRT' : 'TEMPORÄR GESPERRT'}</div>
-            </div>
-            <div class="font-mono text-xs text-tac-amber font-bold tracking-widest">${escHtml(timeLabel)}</div>
-        </div>
-        <div class="space-y-2">
-            <div class="bg-tac-panel border border-tac-border p-3">
-                <div class="font-mono text-[9px] text-tac-muted uppercase tracking-widest mb-1">Öffentliche Begründung</div>
-                <div class="font-mono text-xs text-zinc-300">${escHtml(displayReason)}</div>
-            </div>
-            <div class="bg-tac-panel border border-tac-border p-3">
-                <div class="font-mono text-[9px] text-tac-muted uppercase tracking-widest mb-1">Interne Begründung</div>
-                <div class="font-mono text-xs text-zinc-300">${escHtml(privateReason)}</div>
-            </div>
-        </div>`;
+        <div class="result">${isPerm ? 'Permanent gesperrt' : 'Gesperrt'}</div>
+        ${isPerm ? '' : `<p>${escHtml(timeLabel)}</p>`}
+        <p style="margin-top:.75rem"><span class="dim">Sieht der Spieler:</span> ${escHtml(displayReason)}</p>
+        <p><span class="dim">Fürs Team:</span> ${escHtml(privateReason)}</p>`;
     }
     content.classList.remove('hidden');
 }
@@ -224,8 +198,8 @@ async function gpRefreshRestriction() {
     gpLoadRestriction(gpCurrentPlayer.id);
 }
 
-function openGpModal(id) { document.getElementById(id).style.display = 'flex'; }
-function closeGpModal(id) { document.getElementById(id).style.display = 'none'; }
+function openGpModal(id) { document.getElementById(id).classList.remove('hidden'); }
+function closeGpModal(id) { document.getElementById(id).classList.add('hidden'); }
 
 async function executeGpKick() {
     if (!gpCurrentPlayer) return;
@@ -234,11 +208,11 @@ async function executeGpKick() {
 
     const btn = document.getElementById('gp-kick-submit');
     const orig = btn.textContent;
-    btn.textContent = 'SENDET...'; btn.disabled = true;
+    btn.textContent = 'Wird gesendet...'; btn.disabled = true;
 
     try {
         await window.api.cloudKick(gpCurrentPlayer.id, gpCurrentPlayer.username, reason);
-        showStatus('Kick-Signal gesendet', 'success');
+        showStatus('Spieler wird gekickt.', 'success');
         closeGpModal('modal-gp-kick');
         document.getElementById('gp-kick-reason').value = '';
     } catch(e) {
@@ -276,7 +250,7 @@ async function executeGpBan() {
 
     const btn = document.getElementById('gp-ban-submit');
     const orig = btn.textContent;
-    btn.textContent = 'SPERRT...'; btn.disabled = true;
+    btn.textContent = 'Wird gesperrt...'; btn.disabled = true;
 
     try {
         await window.api.cloudBan(gpCurrentPlayer.id, gpCurrentPlayer.username, privateR, displayR, durationIso, {
@@ -302,7 +276,7 @@ async function executeGpUnban() {
 
     const btn = document.getElementById('gp-unban-submit');
     const orig = btn.textContent;
-    btn.textContent = 'HEBT AUF...'; btn.disabled = true;
+    btn.textContent = 'Wird aufgehoben...'; btn.disabled = true;
 
     try {
         await window.api.cloudUnban(gpCurrentPlayer.id, gpCurrentPlayer.username);
@@ -345,12 +319,7 @@ function gpRenderRecentSearches() {
     if (!items.length) { section.classList.add('hidden'); return; }
     section.classList.remove('hidden');
     list.innerHTML = items.map(p => `
-        <button onclick="gpSearchRecent('${escHtml(String(p.id))}')"
-            class="flex items-center gap-2 bg-tac-panel border border-tac-border px-2.5 py-1.5 hover:border-tac-amber/50 transition-colors group max-w-[140px]">
-            <img src="${escHtml(p.avatarUrl)}" onerror="this.src='/assets/images/logo.png'"
-                class="w-6 h-6 object-cover flex-shrink-0 grayscale group-hover:grayscale-0 transition-all">
-            <span class="font-mono text-[10px] text-zinc-300 truncate">${escHtml(p.displayName)}</span>
-        </button>
+        <button type="button" class="plate quiet small" onclick="gpSearchRecent('${escHtml(String(p.id))}')">${_ico('user-round')}${escHtml(p.displayName)}</button>
     `).join('');
 }
 

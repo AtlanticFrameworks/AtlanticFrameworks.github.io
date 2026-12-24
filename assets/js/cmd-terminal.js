@@ -40,53 +40,53 @@
   const STYLES = `
     #cmd-overlay {
       display:none; position:fixed; inset:0; z-index:99999;
-      background:rgba(0,0,0,.75); backdrop-filter:blur(4px);
+      background:rgb(10 11 12 / .8);
       align-items:flex-start; justify-content:center; padding-top:15vh;
-      font-family:'JetBrains Mono','Courier New',monospace;
+      font-family:'Barlow','Segoe UI',sans-serif;
     }
     #cmd-overlay.cmd-open { display:flex; }
-    #cmd-card { background:#111114; border:1px solid #252529; width:620px; max-width:95vw; }
+    #cmd-card { background:#1b1d1f; border-radius:4px; width:620px; max-width:95vw; }
     #cmd-header {
       display:flex; justify-content:space-between; align-items:center;
-      padding:9px 14px; border-bottom:1px solid #252529;
-      font-size:9px; letter-spacing:.15em; color:#71717a;
+      padding:9px 14px; border-bottom:1px solid #232528;
+      font-size:14px; color:#a8adb5;
     }
-    #cmd-header .cmd-title { color:#e2a800; }
+    #cmd-header .cmd-title { color:#e4e9f0; }
     #cmd-input-wrap {
       display:flex; align-items:center; gap:10px;
-      padding:12px 14px; border-bottom:1px solid #1a1a1e;
+      padding:12px 14px; border-bottom:1px solid #232528;
     }
-    #cmd-input-wrap .cmd-prompt { color:#e2a800; font-size:13px; user-select:none; }
+    #cmd-input-wrap .cmd-prompt { color:#e4e9f0; font-size:13px; user-select:none; }
     #cmd-input, #cmd-totp-input {
       width:100%; background:transparent; border:none; outline:none;
-      color:#fff; font-family:inherit; font-size:14px; caret-color:#e2a800;
+      color:#eef0f3; font-family:inherit; font-size:14px; caret-color:#e4e9f0;
     }
     #cmd-totp-input { text-align:center; letter-spacing:.4em; font-size:22px; }
     #cmd-totp-wrap  { padding:24px 20px; }
-    #cmd-totp-hint  { font-size:10px; color:#52525b; letter-spacing:.08em; margin-bottom:14px; }
-    #cmd-totp-error { font-size:10px; color:#ef4444; letter-spacing:.05em; margin-top:8px; min-height:16px; }
+    #cmd-totp-hint  { font-size:14px; color:#a8adb5;  margin-bottom:14px; }
+    #cmd-totp-error { font-size:14px; color:#eef0f3;  margin-top:8px; min-height:16px; }
     #cmd-suggestions { max-height:280px; overflow-y:auto; }
     .cmd-suggestion {
       display:flex; align-items:baseline; gap:10px;
-      padding:7px 14px; cursor:pointer; border-left:2px solid transparent; font-size:12px;
+      flex-wrap:wrap; padding:7px 14px; cursor:pointer; border-left:2px solid transparent; font-size:15px;
     }
     .cmd-suggestion:hover, .cmd-suggestion.cmd-sel {
-      background:rgba(226,168,0,.07); border-left-color:#e2a800;
+      background:#232528; border-left-color:#e4e9f0;
     }
-    .cmd-sug-name  { color:#a1a1aa; flex:1; }
-    .cmd-sug-name .cmd-hi { color:#e2a800; }
-    .cmd-sug-args  { color:#3f3f46; font-size:11px; }
-    .cmd-sug-desc  { color:#52525b; font-size:10px; white-space:nowrap; }
+    .cmd-sug-name  { color:#a8adb5; flex:1; }
+    .cmd-sug-name .cmd-hi { color:#e4e9f0; }
+    .cmd-sug-args  { color:#a8adb5; font-size:14px; }
+    .cmd-sug-desc  { color:#a8adb5; font-size:14px; white-space:nowrap; }
     #cmd-result {
-      padding:8px 14px; font-size:11px; letter-spacing:.04em;
-      border-top:1px solid #1a1a1e; min-height:28px; display:none;
+      padding:8px 14px; font-size:14px; 
+      border-top:1px solid #232528; min-height:28px; display:none;
     }
-    #cmd-result.ok      { color:#4ade80; display:block; }
-    #cmd-result.err     { color:#f87171; display:block; }
-    #cmd-result.pending { color:#71717a; display:block; }
-    #cmd-timer { font-size:11px; color:#e2a800; letter-spacing:.06em; }
-    #cmd-timer.warn { color:#f97316; }
-    #cmd-timer.crit { color:#ef4444; }
+    #cmd-result.ok      { color:#eef0f3; display:block; }
+    #cmd-result.err     { color:#eef0f3; display:block; }
+    #cmd-result.pending { color:#a8adb5; display:block; }
+    #cmd-timer { font-size:14px; color:#e4e9f0;  }
+    #cmd-timer.warn { color:#eef0f3; }
+    #cmd-timer.crit { color:#eef0f3; }
   `;
 
   function injectDOM() {
@@ -100,12 +100,12 @@
     el.innerHTML = `
       <div id="cmd-card">
         <div id="cmd-header">
-          <span class="cmd-title">KOMMANDO TERMINAL</span>
+          <span class="cmd-title">Terminal</span>
           <span id="cmd-timer" style="display:none"></span>
         </div>
         <div id="cmd-totp-view">
           <div id="cmd-totp-wrap">
-            <div id="cmd-totp-hint">AUTHENTICATOR-CODE EINGEBEN</div>
+            <div id="cmd-totp-hint">Code aus der Authenticator-App</div>
             <input id="cmd-totp-input" type="text" maxlength="6"
                    placeholder="000000" inputmode="numeric" autocomplete="one-time-code">
             <div id="cmd-totp-error"></div>
@@ -186,7 +186,7 @@
   // ── TOTP auth ─────────────────────────────────────────────────────────────
   async function authenticate(code) {
     const errEl = document.getElementById('cmd-totp-error');
-    errEl.textContent = 'VERIFIZIERUNG...';
+    errEl.textContent = 'Wird geprüft...';
     try {
       const r = await fetch(`${API_BASE}/cmd/auth`, {
         method: 'POST',
@@ -417,7 +417,7 @@
     if (!matched)       { showResult(false, `Unbekannter Befehl: "${parts[0]}"`); return; }
     if (!EXEC[matched.id]) { showResult(false, `Kein Executor: ${matched.id}`); return; }
 
-    showResult(null, 'WIRD AUSGEFÜHRT...');
+    showResult(null, 'Wird ausgeführt...');
     try {
       const res = await EXEC[matched.id](argParts);
       showResult(res.ok, res.message);

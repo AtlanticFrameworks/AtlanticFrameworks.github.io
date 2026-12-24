@@ -1,17 +1,17 @@
 <!DOCTYPE html>
-<html lang="de" class="scroll-smooth">
+<html lang="de">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Staff Panel | ATLANTIC Studios</title>
+    <title>Team-Panel | Bundeswehr Roleplay</title>
 
     <!-- Open Graph / Social Preview -->
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Bundeswehr Roleplay">
     <meta property="og:locale" content="de_DE">
     <meta property="og:url" content="https://bwrp.net/team.html">
-    <meta property="og:title" content="Staff Panel | Bundeswehr Roleplay">
+    <meta property="og:title" content="Team-Panel | Bundeswehr Roleplay">
     <meta property="og:description" content="Internes Staff-Panel für ATLANTIC Studios Moderation und Teamverwaltung. Nur für autorisierte Mitarbeiter.">
     <meta property="og:image" content="https://bwrp.net/assets/images/og-image.png">
     <meta property="og:image:type" content="image/png">
@@ -21,454 +21,75 @@
 
     <!-- X / Twitter -->
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Staff Panel | Bundeswehr Roleplay">
+    <meta name="twitter:title" content="Team-Panel | Bundeswehr Roleplay">
     <meta name="twitter:description" content="Internes Staff-Panel für ATLANTIC Studios Moderation und Teamverwaltung. Nur für autorisierte Mitarbeiter.">
     <meta name="twitter:image" content="https://bwrp.net/assets/images/og-image.png">
     <meta name="twitter:image:alt" content="Bundeswehr Roleplay — Wir. Dienen. Roblox.">
 
-    <meta name="theme-color" content="#E2B007">
+    <meta name="theme-color" content="#131415">
     <link rel="canonical" href="https://bwrp.net/team.html">
     <meta name="description"
         content="Internes Staff-Panel für ATLANTIC Studios Moderation und Teamverwaltung. Nur für autorisierte Mitarbeiter.">
     <meta name="robots" content="noindex, nofollow">
 
-    <!-- Fonts -->
-    <link
-        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Oswald:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700;800&display=swap"
-        rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
     <link rel="icon" href="/favicon.ico" sizes="any">
     <link rel="icon" type="image/svg+xml" href="/favicon.svg">
     <link rel="manifest" href="/manifest.json">
 
-    <!-- Icons -->
-    <script src="https://unpkg.com/lucide@latest"></script>
-
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/driver.js@1.0.1/dist/driver.css" />
     <script src="https://cdn.jsdelivr.net/npm/driver.js@1.0.1/dist/driver.js.iife.js"></script>
 
-    <style>
-        /* === SCROLLBAR === */
-        ::-webkit-scrollbar {
-            width: 5px;
-            height: 5px;
-        }
-
-        ::-webkit-scrollbar-track {
-            background: #08080a;
-        }
-
-        ::-webkit-scrollbar-thumb {
-            background: #3f3f46;
-            border-radius: 0;
-        }
-
-        ::-webkit-scrollbar-thumb:hover {
-            background: #e2a800;
-        }
-
-        /* === CLIP PATHS === */
-        .clip-tl {
-            clip-path: polygon(12px 0, 100% 0, 100% 100%, 0 100%, 0 12px);
-        }
-
-        .clip-br {
-            clip-path: polygon(0 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%);
-        }
-
-        .clip-both {
-            clip-path: polygon(12px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%, 0 12px);
-        }
-
-        /* Context Menu Styling */
-        #context-menu {
-            display: none;
-            position: fixed;
-            z-index: 10000;
-            min-width: 180px;
-            background: #111114;
-            border: 1px solid rgba(226, 168, 0, 0.4);
-            box-shadow: 10px 10px 0px rgba(0, 0, 0, 0.5);
-            animation: cm-reveal 0.15s ease-out;
-        }
-
-        @keyframes cm-reveal {
-            from {
-                opacity: 0;
-                transform: scale(0.95) translateY(-5px);
-            }
-
-            to {
-                opacity: 1;
-                transform: scale(1) translateY(0);
-            }
-        }
-
-        .cm-item {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            padding: 10px 14px;
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 11px;
-            color: #d4d4d8;
-            cursor: pointer;
-            transition: all 0.2s;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.03);
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
-        }
-
-        .cm-item:hover {
-            background: rgba(226, 168, 0, 0.1);
-            color: #e2a800;
-            padding-left: 18px;
-        }
-
-        .cm-item i {
-            width: 14px;
-            height: 14px;
-            opacity: 0.6;
-        }
-
-        .cm-header {
-            padding: 8px 14px;
-            background: rgba(226, 168, 0, 0.05);
-            border-bottom: 1px solid rgba(226, 168, 0, 0.2);
-            font-family: 'Oswald', sans-serif;
-            font-weight: 700;
-            font-size: 10px;
-            color: #e2a800;
-            letter-spacing: 0.1em;
-        }
-
-        /* === HUD CORNERS === */
-        .hud-corners {
-            position: relative;
-        }
-
-        .hud-corners::before,
-        .hud-corners::after {
-            content: '';
-            position: absolute;
-            width: 14px;
-            height: 14px;
-            border-color: #e2a800;
-            border-style: solid;
-            opacity: 0.5;
-        }
-
-        .hud-corners::before {
-            top: 0;
-            left: 0;
-            border-width: 2px 0 0 2px;
-        }
-
-        .hud-corners::after {
-            bottom: 0;
-            right: 0;
-            border-width: 0 2px 2px 0;
-        }
-
-        /* === CRT SUBTLE === */
-        .crt-overlay::after {
-            content: '';
-            position: fixed;
-            inset: 0;
-            background: repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0, 0, 0, 0.05) 2px, rgba(0, 0, 0, 0.05) 4px);
-            pointer-events: none;
-            z-index: 9999;
-        }
-
-        /* === BRACKET HOVER EFFECT === */
-        .bracket-hover {
-            position: relative;
-            transition: all 0.2s;
-        }
-
-        .bracket-hover::before {
-            content: '[';
-            position: absolute;
-            left: 0;
-            color: #e2a800;
-            opacity: 0;
-            transform: translateX(4px);
-            transition: all 0.2s;
-        }
-
-        .bracket-hover::after {
-            content: ']';
-            position: absolute;
-            right: 0;
-            color: #e2a800;
-            opacity: 0;
-            transform: translateX(-4px);
-            transition: all 0.2s;
-        }
-
-        .bracket-hover:hover::before {
-            opacity: 1;
-            transform: translateX(-10px);
-        }
-
-        .bracket-hover:hover::after {
-            opacity: 1;
-            transform: translateX(10px);
-        }
-
-        /* === CURSOR BLINK === */
-        .cursor-blink::after {
-            content: '█';
-            color: #e2a800;
-            animation: blink 1s step-start infinite;
-        }
-
-        @keyframes blink {
-            50% {
-                opacity: 0;
-            }
-        }
-
-        /* === Selection === */
-        ::selection {
-            background: #e2a800;
-            color: black;
-        }
-
-        /* === NAV ACTIVE GLOW === */
-        .nav-active {
-            box-shadow: inset 3px 0 0 #e2a800, inset 0 0 20px rgba(226, 168, 0, 0.07);
-        }
-
-        /* === TOAST === */
-        #toast-container {
-            position: fixed;
-            bottom: 1.5rem;
-            right: 1.5rem;
-            z-index: 9998;
-            display: flex;
-            flex-direction: column;
-            gap: 0.5rem;
-            pointer-events: none;
-        }
-
-        /* === PULSE DOT === */
-        .pulse-dot {
-            position: relative;
-            display: inline-flex;
-        }
-
-        .pulse-dot::before {
-            content: '';
-            position: absolute;
-            inset: 0;
-            border-radius: 9999px;
-            background: currentColor;
-            opacity: 0.4;
-            animation: ping 1s cubic-bezier(0, 0, 0.2, 1) infinite;
-        }
-
-        @keyframes ping {
-
-            75%,
-            100% {
-                transform: scale(2);
-                opacity: 0;
-            }
-        }
-        /* === DRIVER JS THEME === */
-        .driver-popover.driverjs-theme {
-            background-color: #111114 !important;
-            color: #ffffff !important;
-            border: 1px solid #252529 !important;
-            border-radius: 0 !important;
-            font-family: 'JetBrains Mono', monospace !important;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.5) !important;
-            padding: 15px !important;
-        }
-
-        .driver-popover.driverjs-theme .driver-popover-title {
-            font-family: 'Oswald', sans-serif !important;
-            text-transform: uppercase !important;
-            letter-spacing: 0.1em !important;
-            color: #e2a800 !important;
-            font-size: 16px !important;
-        }
-
-        .driver-popover.driverjs-theme .driver-popover-description {
-            color: #a1a1aa !important;
-            font-size: 11px !important;
-            line-height: 1.5 !important;
-        }
-
-        .driver-popover.driverjs-theme .driver-popover-next-btn,
-        .driver-popover.driverjs-theme .driver-popover-prev-btn,
-        .driver-popover.driverjs-theme .driver-popover-close-btn {
-            background-color: #e2a800 !important;
-            color: #000000 !important;
-            border: none !important;
-            border-radius: 0 !important;
-            font-weight: 700 !important;
-            text-shadow: none !important;
-            transition: all 0.2s !important;
-            font-size: 10px !important;
-            text-transform: uppercase !important;
-        }
-
-        .driver-popover.driverjs-theme .driver-popover-next-btn:hover,
-        .driver-popover.driverjs-theme .driver-popover-prev-btn:hover {
-            background-color: #ffffff !important;
-        }
-
-        .driver-popover.driverjs-theme .driver-popover-progress-text {
-            color: #71717a !important;
-            font-size: 10px !important;
-        }
-
-        .driver-popover.driverjs-theme .driver-popover-arrow-side-left::after { border-left-color: #111114 !important; }
-        .driver-popover.driverjs-theme .driver-popover-arrow-side-right::after { border-right-color: #111114 !important; }
-        .driver-popover.driverjs-theme .driver-popover-arrow-side-top::after { border-top-color: #111114 !important; }
-        .driver-popover.driverjs-theme .driver-popover-arrow-side-bottom::after { border-bottom-color: #111114 !important; }
-    </style>
-    <link rel="stylesheet" href="assets/css/main.css">
+    <link rel="stylesheet" href="/assets/css/site.css">
+    <link rel="stylesheet" href="/assets/css/staff.css?v=2">
 </head>
 
-<body class="bg-tac-dark text-zinc-300 font-sans h-screen overflow-hidden crt-overlay bg-grid-pattern">
+<body class="staff">
 
-    <!-- ================================================
-         TOAST CONTAINER
-    ================================================= -->
     <div id="toast-container" aria-live="polite"></div>
 
-    <!-- ================================================
-         AUTH GATE
-    ================================================= -->
-    <div id="login-gate" class="fixed inset-0 z-50 flex items-center justify-center bg-tac-dark bg-grid-pattern">
-        <!-- Ambient glow -->
-        <div class="absolute inset-0 pointer-events-none">
-            <div
-                class="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-tac-amber/5 rounded-full blur-3xl">
+    <!-- Login -->
+    <div id="login-gate" class="gate">
+        <div>
+            <a class="wordmark" href="/"><img src="/assets/images/site/logo.webp" width="480" height="139" alt="Bundeswehr Roleplay"></a>
+            <h1>Team-Panel</h1>
+            <p class="lead">Für das Team von Bundeswehr Roleplay, ab Game Moderator. Dein Rang wird über Roblox geprüft.</p>
+            <div id="step-1" class="actions">
+                <button type="button" onclick="startRobloxOAuth()" id="btn-oauth" class="plate"><svg class="ico" aria-hidden="true"><use href="/assets/images/site/icons.svg#log-in"/></svg>Mit Roblox anmelden</button>
+                <a href="/" class="plate quiet">Zur Website</a>
             </div>
+            <div id="step-2" class="wait hidden"><span id="verify-text">Anmeldung läuft</span></div>
+            <div id="status-msg" class="hidden" role="status"></div>
         </div>
+        <div class="fig"><img src="/assets/images/site/unit-feldjaeger.webp" alt=""></div>
+    </div>
 
-        <div class="relative w-full max-w-md px-6 py-10 hud-corners">
-            <!-- Extra corner decorations -->
-            <div class="absolute top-0 right-0 w-4 h-4 border-t-2 border-r-2 border-tac-amber opacity-50"></div>
-            <div class="absolute bottom-0 left-0 w-4 h-4 border-b-2 border-l-2 border-tac-amber opacity-50"></div>
+    <!-- Right-click menu on a person in "Personal" -->
+    <div id="context-menu">
+        <b id="cm-user-title"></b>
+        <button type="button" onclick="handleCmAction('lookup')"><svg class="ico" aria-hidden="true"><use href="/assets/images/site/icons.svg#gavel"/></svg>Fall eintragen</button>
+        <button type="button" onclick="handleCmAction('gamepanel')" data-ingame-only><svg class="ico" aria-hidden="true"><use href="/assets/images/site/icons.svg#shield-ban"/></svg>Kicken &amp; Sperren</button>
+        <button type="button" onclick="handleCmAction('cases')"><svg class="ico" aria-hidden="true"><use href="/assets/images/site/icons.svg#folder-open"/></svg>Fallakten ansehen</button>
+    </div>
 
-            <!-- Header -->
-            <div class="text-center mb-8">
-                <div
-                    class="inline-flex items-center justify-center w-20 h-20 rounded-full border border-tac-border bg-tac-panel mb-5 relative">
-                    <i data-lucide="shield-alert" class="w-9 h-9 text-tac-amber"></i>
-                    <div class="absolute inset-0 rounded-full border border-tac-amber/20 animate-ping opacity-30"></div>
-                </div>
-                <h1 class="font-display text-3xl font-bold uppercase tracking-[0.2em] text-white">
-                    ATLANTIC <span class="text-tac-amber">STUDIOS</span>
-                </h1>
-                <p class="font-mono text-[10px] text-tac-muted tracking-widest mt-1 cursor-blink" id="typewriter-el">
-                </p>
-            </div>
-
-            <!-- Terminal Status Block -->
-            <div class="bg-black/60 border border-tac-border p-4 font-mono text-xs mb-6" id="login-terminal">
-                <p class="text-tac-green">&gt; SERVER: ONLINE</p>
-                <p class="text-tac-green">&gt; VERBINDUNG: AUFGEBAUT</p>
-                <p class="text-tac-amber mt-1">&gt; WARTE AUF OPERATOR-ZUGANGSDATEN...</p>
-            </div>
-
-            <!-- STEP 1: OAuth -->
-            <div id="step-1">
-                <button onclick="startRobloxOAuth()" id="btn-oauth"
-                    class="w-full bg-white text-black font-display font-bold py-4 uppercase tracking-widest hover:bg-tac-amber transition-all flex items-center justify-center gap-3 clip-both group mb-3">
-                    <i data-lucide="gamepad-2" class="w-5 h-5"></i>
-                    Mit Roblox anmelden
-                </button>
-                <p class="text-center font-mono text-[10px] text-tac-muted mt-2">
-                    Rang-Anforderung: <span class="text-tac-amber">Game Mod+</span>
-                </p>
-            </div>
-
-            <!-- STEP 2: Verifying animation -->
-            <div id="step-2" class="hidden flex flex-col items-center justify-center space-y-4 py-6">
-                <i data-lucide="loader-2" class="w-10 h-10 text-tac-amber animate-spin"></i>
-                <p class="font-mono text-sm text-tac-amber cursor-blink" id="verify-text">AUTHENTIFIZIERUNG LÄUFT</p>
-            </div>
-
-            <!-- Status Messages -->
-            <div id="status-msg" class="mt-5 text-xs font-mono hidden text-center"></div>
+    <!-- Broadcast (no button opens it, and api.js has no cloudBroadcast) -->
+    <div id="broadcast-modal" class="modal hidden" role="dialog" aria-modal="true" aria-label="Nachricht an alle Server">
+        <div class="box">
+            <h3>Nachricht an alle Server</h3>
+            <p>Erscheint im Chat aller Spieler.</p>
+            <label class="field"><span>Nachricht</span><textarea id="broadcast-msg" rows="4"></textarea></label>
+            <div class="btns"><button type="button" class="plate quiet" onclick="closeBroadcastModal()">Abbrechen</button><button type="button" class="plate" onclick="sendBroadcast()">Senden</button></div>
         </div>
     </div>
 
-    <!-- ================================================
-         TACTICAL CONTEXT MENU
-    ================================================= -->
-    <div id="context-menu" class="clip-both">
-        <div class="cm-header" id="cm-user-title">USER: UNKNOWN</div>
-        <div class="cm-item" onclick="handleCmAction('lookup')">
-            <i data-lucide="search"></i>
-            <span>Lookup Player</span>
-        </div>
-        <div class="cm-item" onclick="handleCmAction('gamepanel')" data-ingame-only>
-            <i data-lucide="gamepad-2"></i>
-            <span>Game Panel öffnen</span>
-        </div>
-        <div class="cm-item" onclick="handleCmAction('warn')">
-            <i data-lucide="zap"></i>
-            <span>Trident Warn</span>
-        </div>
-        <div class="cm-item border-none text-tac-red hover:bg-tac-red/10" onclick="closeCm()">
-            <i data-lucide="x"></i>
-            <span>Schließen</span>
-        </div>
-    </div>
+    <!-- Loaded from assets/fragments/dashboard.html after the login -->
+    <div id="dashboard" class="hidden"></div>
 
-    <!-- ================================================
-         BROADCAST MODAL
-    ================================================= -->
-    <div id="broadcast-modal" class="fixed inset-0 z-[9500] hidden items-center justify-center">
-        <div class="absolute inset-0 bg-black/85 backdrop-blur-sm" onclick="closeBroadcastModal()"></div>
-        <div class="relative bg-tac-panel border border-tac-red/40 shadow-2xl w-full max-w-md mx-4 p-6">
-            <div
-                class="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-tac-red to-transparent opacity-50">
-            </div>
-            <div class="flex items-center gap-3 mb-6 border-b border-tac-border pb-4">
-                <i data-lucide="radio" class="w-5 h-5 text-tac-red"></i>
-                <h3 class="font-display font-bold text-white uppercase tracking-wider">Globaler Broadcast</h3>
-                <span class="ml-auto font-mono text-[9px] text-tac-red border border-tac-red/30 px-2 py-0.5">ALLE
-                    SERVER</span>
-            </div>
-            <p class="font-mono text-xs text-tac-muted mb-4 uppercase">Nachricht wird an alle aktiven Spielserver
-                gesendet und erscheint im Chat aller Spieler.</p>
-            <div class="space-y-4">
-                <div>
-                    <label class="block font-mono text-[10px] text-tac-muted uppercase mb-1">Nachricht</label>
-                    <textarea id="broadcast-msg" rows="4" placeholder="Systemnachricht eingeben..."
-                        class="w-full bg-tac-dark border border-tac-border px-3 py-2 text-white font-mono text-sm focus:border-tac-red outline-none transition-colors resize-none"></textarea>
-                </div>
-                <div class="flex gap-3">
-                    <button onclick="closeBroadcastModal()"
-                        class="flex-1 font-mono text-xs py-2.5 border border-tac-border text-tac-muted hover:text-white transition-colors">ABBRECHEN</button>
-                    <button onclick="sendBroadcast()"
-                        class="flex-1 font-mono text-xs py-2.5 bg-tac-red text-white font-bold hover:bg-red-400 transition-colors uppercase flex items-center justify-center gap-2">
-                        <i data-lucide="radio" class="w-3.5 h-3.5"></i> SENDEN
-                    </button>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- ================================================
-         MAIN DASHBOARD (dynamisch geladen)
-    ================================================= -->
-    <div id="dashboard" class="hidden h-screen w-full flex"></div>
-
-    <!-- ================================================
-         SCRIPTS
-    ================================================= -->
-    <script src="assets/js/i18n.js?v=2"></script>
     <script src="assets/js/api.js?v=2"></script>
-    <script src="assets/js/auth.js?v=3"></script>
-    <script src="assets/js/db.js?v=2"></script>
+    <script src="assets/js/auth.js?v=5"></script>
+    <script src="assets/js/staff.js?v=1"></script>
+    <script src="assets/js/db.js?v=4"></script>
 
     <script>
         // ===================================================
@@ -478,37 +99,13 @@
         const dashboard = document.getElementById('dashboard');
         const statusMsg = document.getElementById('status-msg');
 
-        // ===================================================
-        // INITIALIZATION
-        // ===================================================
-        (function () {
-            // Typewriter effect for login gate
-            const text = 'SICHERER TERMINAL // ZUGANG BESCHRÄNKT';
-            const el = document.getElementById('typewriter-el');
-            if (el) {
-                el.textContent = '';
-                let i = 0;
-                function type() {
-                    if (i < text.length) { el.textContent += text[i++]; setTimeout(type, 45); }
-                }
-                setTimeout(type, 600);
-            }
-
-            // Initialization
-            // NOTE: checkOAuthCallback()/checkSession() are intentionally NOT called
-            // here — they already run once from the DOMContentLoaded listener near
-            // the bottom of this file. Calling them twice raced the OAuth code
-            // (single-use): when login started from /division and forwarded back
-            // through /team, this duplicate call could redeem the code on /team
-            // itself before the forward-back navigation happened, leaving nothing
-            // valid for /division to redeem and stranding the user on /team.
-            document.addEventListener('DOMContentLoaded', () => {
-                if (typeof lucide !== 'undefined') lucide.createIcons();
-            });
-        })();
-
-        // =/api.js already loaded above
-
+        // NOTE: checkOAuthCallback()/checkSession() are intentionally NOT called
+        // here — they already run once from the DOMContentLoaded listener near
+        // the bottom of this file. Calling them twice raced the OAuth code
+        // (single-use): when login started from /division and forwarded back
+        // through /team, this duplicate call could redeem the code on /team
+        // itself before the forward-back navigation happened, leaving nothing
+        // valid for /division to redeem and stranding the user on /team.
 
         // ===================================================
         // ENTER DASHBOARD
@@ -516,7 +113,7 @@
         async function enterDashboard(username, rank, avatarUrl) {
             window.currentRole = rank; // 'OWNER' | 'ADMIN' | 'MOD' | 'TRAINEE'
             try {
-                const res = await fetch('assets/fragments/dashboard.html?v=14');
+                const res = await fetch('assets/fragments/dashboard.html?v=16');
                 if (!res.ok) throw new Error(`Fetch Error: ${res.status}`);
                 const html = await res.text();
                 if (!html) throw new Error('Dashboard-Fragment leer');
@@ -527,16 +124,15 @@
                 const avatarEl = document.getElementById('user-avatar');
                 const nameEl = document.getElementById('user-name');
                 const rankEl = document.getElementById('user-rank');
-                if (avatarEl) avatarEl.src = avatarUrl;
+                if (avatarEl) avatarEl.src = avatarUrl || '/assets/images/logo.png';
                 if (nameEl) nameEl.textContent = username;
-                if (rankEl) rankEl.textContent = rank;
+                if (rankEl) rankEl.textContent = roleName(rank);
 
                 // Reveal
                 gate.style.transition = 'opacity 0.5s ease';
                 gate.style.opacity = '0';
                 setTimeout(() => gate.classList.add('hidden'), 500);
                 dashboard.classList.remove('hidden');
-                dashboard.classList.add('animate-fade-in');
 
                 // Hide in-game action buttons for TRAINEE users
                 if (typeof applyRoleVisibility === 'function') applyRoleVisibility();
@@ -555,7 +151,6 @@
                 }
 
                 // Init
-                if (typeof lucide !== 'undefined') lucide.createIcons();
                 startClock();
                 if (typeof initDashboardListeners === 'function') initDashboardListeners();
                 if (typeof initDatabase === 'function') initDatabase().catch(e => console.error('DB Fehler:', e));
@@ -571,7 +166,7 @@
 
             } catch (e) {
                 console.error('Dashboard-Ladefehler:', e);
-                showStatus('DASHBOARD LADEFEHLER: ' + e.message, 'error');
+                showStatus('Das Panel konnte nicht geladen werden: ' + e.message, 'error');
             }
         }
 
@@ -586,11 +181,10 @@
                 const timeStr = now.toLocaleTimeString('de-DE', { 
                     hour: '2-digit', 
                     minute: '2-digit', 
-                    second: '2-digit',
                     hour12: false,
                     timeZone: 'Europe/Berlin'
                 });
-                el.textContent = timeStr + ' UHR';
+                el.textContent = now.toLocaleDateString('de-DE', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'Europe/Berlin' }) + ', ' + timeStr + ' Uhr';
             }
             tick();
             setInterval(tick, 1000);
@@ -607,16 +201,14 @@
         window.showTab = function (tabId) {
             document.querySelectorAll('.tab-content').forEach(el => {
                 el.classList.add('hidden');
-                el.classList.remove('block', 'animate-fade-in');
+                el.classList.remove('block');
             });
-            document.querySelectorAll('.nav-btn').forEach(btn => {
-                btn.classList.remove('text-tac-amber', 'nav-active');
-                btn.classList.add('text-zinc-500');
-            });
+            document.querySelectorAll('.nav-btn').forEach(btn => btn.removeAttribute('aria-current'));
             const tab = document.getElementById(`tab-${tabId}`);
-            if (tab) { tab.classList.remove('hidden'); tab.classList.add('block', 'animate-fade-in'); }
-            const btn = document.querySelector(`.nav-btn[data-tab="${tabId}"]`);
-            if (btn) { btn.classList.remove('text-zinc-500'); btn.classList.add('text-tac-amber', 'nav-active'); }
+            if (tab) { tab.classList.remove('hidden'); tab.classList.add('block'); }
+            const navTab = ['commands', 'sanctions'].includes(tabId) ? 'rules' : tabId; // one menu entry "Nachschlagen" for the three
+            document.querySelector(`.nav-btn[data-tab="${navTab}"]`)?.setAttribute('aria-current', 'page');
+            window.scrollTo({ top: 0, behavior: 'instant' });
 
             // Persist active tab
             localStorage.setItem('bwrp_active_tab', tabId);
@@ -624,15 +216,11 @@
             // Auto-focus modcenter search
             if (tabId === 'modcenter') setTimeout(() => document.getElementById('lookup-input')?.focus(), 100);
 
-            // Mobile: close sidebar
-            const sidebar = document.getElementById('sidebar');
-            if (sidebar && window.innerWidth < 768) sidebar.classList.add('-translate-x-full');
+            toggleSidebar(false); // phone: the menu lies over the page
         };
 
-        window.toggleSidebar = function () {
-            const sidebar = document.getElementById('sidebar');
-            if (sidebar) sidebar.classList.toggle('-translate-x-full');
-        };
+        const ROLE_NAMES = { OWNER: 'Projektleitung', ADMIN: 'Admin', MOD: 'Moderator', TRAINEE: 'Trainee' };
+        const roleName = r => ROLE_NAMES[r] ?? r ?? '';
 
         let staffLoaded = false;
         let isStaffLoading = false;
@@ -655,7 +243,7 @@
             try {
                 const { roster } = await window.api.getRoster();
                 if (!roster?.length) {
-                    grid.innerHTML = '<div class="text-center text-tac-muted font-mono text-xs py-12">Keine Mitarbeiter in der Datenbank gefunden.</div>';
+                    grid.innerHTML = '<p class="empty">Keine Mitarbeiter gefunden.</p>';
                     staffLoaded = true;
                     return;
                 }
@@ -674,7 +262,7 @@
                         roleMap.get(primary.role_id).members.push(user);
                     } else {
                         // No custom role assigned
-                        if (!roleMap.has(0)) roleMap.set(0, { role_id: 0, name: 'Kein Rang', color: '#52525b', hierarchy: -1, members: [] });
+                        if (!roleMap.has(0)) roleMap.set(0, { role_id: 0, name: 'Kein Rang', color: '#6b7078', hierarchy: -1, members: [] });
                         roleMap.get(0).members.push(user);
                     }
                 }
@@ -683,44 +271,18 @@
                 const groups = [...roleMap.values()].sort((a, b) => b.hierarchy - a.hierarchy);
 
                 // ── Rebuild grid HTML ──────────────────────────────────────────
-                // Clear static tier containers; we'll write dynamic blocks
-                ['container-pr', 'container-hr', 'container-mr'].forEach(id => {
-                    const el = document.getElementById(id);
-                    if (el) el.innerHTML = '';
-                });
-
-                // Replace entire grid content
                 grid.innerHTML = groups.map(group => `
                     <div class="roster-group" data-role-id="${group.role_id}">
-                        <div class="flex items-center gap-3 border-b border-tac-border/50 pb-2 mb-4">
-                            <div class="w-2 h-2 rounded-full flex-shrink-0" style="background:${group.color}"></div>
-                            <h3 class="font-display font-bold tracking-[0.2em] uppercase text-base" style="color:${group.color}">${group.name}</h3>
-                            <span class="font-mono text-[10px] text-tac-muted ml-auto">${group.members.length} OPS</span>
-                        </div>
-                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2 mb-8">
+                        <h3><span class="dot" style="background:${_esc(group.color)}"></span>${_esc(group.name)}<span class="pill">${group.members.length}</span></h3>
+                        <div class="roster">
                             ${group.members.map(m => `
-                                <div class="user-card group flex items-center gap-2 bg-tac-dark border border-tac-border p-2 hover:border-zinc-600 transition-all cursor-default"
-                                     data-user-id="${m.id}" data-username="${m.username}">
-                                    <div class="w-9 h-9 bg-zinc-800 border border-tac-border overflow-hidden flex-shrink-0">
-                                        <img src="${m.avatar_url || AVATAR_FALLBACK}"
-                                             class="w-full h-full object-cover opacity-80 grayscale group-hover:grayscale-0 transition-all"
-                                             loading="lazy"
-                                             onerror="this.src='${AVATAR_FALLBACK}'">
+                                <div class="user-card person" data-user-id="${m.id}" data-username="${_esc(m.username)}">
+                                    <img src="${_esc(m.avatar_url || AVATAR_FALLBACK)}" alt="" loading="lazy" onerror="this.onerror=null;this.src='${AVATAR_FALLBACK}'">
+                                    <div>
+                                        <b class="user-name">${_esc(m.username)}</b>
+                                        <small>${_esc(m.customRoles?.length ? m.customRoles.map(r => r.name).join(', ') : roleName(m.role))}</small>
                                     </div>
-                                    <div class="overflow-hidden flex-1 min-w-0">
-                                        <p class="user-name font-mono text-[11px] font-bold text-zinc-200 truncate">${m.username}</p>
-                                        <div class="flex items-center gap-1 mt-0.5 flex-wrap">
-                                            ${(m.customRoles ?? []).map(r =>
-                                                `<span class="font-mono text-[8px] font-bold px-1 border" style="color:${r.color};border-color:${r.color}40">${r.name}</span>`
-                                            ).join('')}
-                                            ${(!m.customRoles || !m.customRoles.length) ? `<span class="font-mono text-[9px] text-tac-muted">${m.role}</span>` : ''}
-                                        </div>
-                                    </div>
-                                    <a href="https://www.roblox.com/users/${m.roblox_id}/profile" target="_blank"
-                                       class="opacity-0 group-hover:opacity-100 transition-opacity p-1 text-tac-muted hover:text-tac-amber flex-shrink-0"
-                                       title="Roblox-Profil">
-                                        <i data-lucide="external-link" class="w-3 h-3"></i>
-                                    </a>
+                                    <a href="https://www.roblox.com/users/${_esc(m.roblox_id)}/profile" class="icon-btn" target="_blank" rel="noopener" aria-label="Roblox-Profil von ${_esc(m.username)}" title="Roblox-Profil">${_ico('external-link')}</a>
                                 </div>
                             `).join('')}
                         </div>
@@ -728,12 +290,9 @@
                 `).join('');
 
                 staffLoaded = true;
-                lucide.createIcons({ nodes: [grid] });
             } catch (e) {
                 console.error('Hierarchie-Ladefehler:', e);
-                grid.innerHTML = `<div class="text-center text-tac-red font-mono text-xs p-4 border border-tac-red/20 bg-tac-red/5">
-                    FEHLER BEIM LADEN: ${e.message}
-                </div>`;
+                grid.innerHTML = `<p class="empty">Das Team konnte nicht geladen werden: ${_esc(e.message)}</p>`;
             } finally {
                 isStaffLoading = false;
                 if (loading) loading.classList.add('hidden');
@@ -747,6 +306,9 @@
             document.querySelectorAll('.user-card').forEach(card => {
                 const name = card.querySelector('.user-name')?.textContent?.toUpperCase() || '';
                 card.style.display = name.includes(filter) ? '' : 'none';
+            });
+            document.querySelectorAll('.roster-group').forEach(g => {
+                g.style.display = [...g.querySelectorAll('.user-card')].some(c => c.style.display !== 'none') ? '' : 'none';
             });
         };
 
@@ -768,24 +330,9 @@
             const el = document.getElementById('shift-timer-display');
             if (el) el.textContent = `${h}:${m}:${s}`;
 
-            // SVG Progress Ring (seconds within current minute)
-            const ring = document.getElementById('timer-progress');
-            if (ring) {
-                const pct = (secs % 60) / 60;
-                ring.style.strokeDashoffset = 283 - 283 * pct;
-            }
-
-            // Shift Status Chip in header
             const chip = document.getElementById('shift-chip');
-            if (chip) {
-                if (isShiftActive) {
-                    chip.textContent = 'IM DIENST';
-                    chip.className = 'hidden md:flex items-center gap-1.5 font-mono text-[10px] text-tac-green tracking-wider px-2 py-1 border border-tac-green/30 bg-tac-green/10';
-                } else {
-                    chip.textContent = 'AUS DIENST';
-                    chip.className = 'hidden md:flex items-center gap-1.5 font-mono text-[10px] text-tac-muted tracking-wider px-2 py-1 border border-tac-border bg-tac-panel';
-                }
-            }
+            if (chip) chip.textContent = secs ? `${isShiftActive ? 'Im Dienst' : 'Pause'} ${h}:${m}` : isShiftActive ? 'Im Dienst' : 'Nicht im Dienst';
+            document.querySelectorAll('#shift-bar, #shift-card').forEach(e => e.classList.toggle('on-duty', isShiftActive));
         }
 
         function saveShiftState() {
@@ -824,7 +371,6 @@
                     if (shiftTimeElap > 0) updateShiftButtons('paused');
                     updateTimerDisplay();
                 }
-                if (typeof lucide !== 'undefined') lucide.createIcons();
             } catch (e) { console.error('Shift-Status-Fehler:', e); }
         }
 
@@ -845,11 +391,10 @@
             }
             updateTimerDisplay();
             saveShiftState();
-            lucide.createIcons();
         };
 
         window.stopShift = function (force = false) {
-            if (!force) { showConfirm('Schicht wirklich beenden?', 'Die Zeit und Metriken werden zurückgesetzt.', _doStopShift); return; }
+            if (!force) { showConfirm('Schicht wirklich beenden?', 'Dein Bericht geht an Discord, danach stehen Uhr und Zähler wieder auf null.', _doStopShift, 'Dienst beenden'); return; }
             _doStopShift();
         };
 
@@ -883,36 +428,21 @@
             const notes = document.getElementById('shift-notes');
             if (notes) notes.value = '';
             localStorage.removeItem('atlantic_shift_state');
-            lucide.createIcons();
         };
 
         function updateShiftButtons(state) {
             const btnToggle = document.getElementById('btn-shift-start');
             const btnStop = document.getElementById('btn-shift-stop');
-            const statusInd = document.getElementById('shift-status-indicator');
             const statusTxt = document.getElementById('shift-status-text');
-
+            const homeBtn = document.getElementById('home-shift-btn');
             if (!btnToggle) return;
 
-            if (state === 'active') {
-                btnToggle.innerHTML = '<i data-lucide="pause" class="w-4 h-4"></i> Pause';
-                btnToggle.className = 'flex-1 bg-tac-amber/10 border border-tac-amber text-tac-amber font-mono font-bold py-3 hover:bg-tac-amber hover:text-black transition-all clip-both text-sm flex justify-center items-center gap-2';
-                if (btnStop) btnStop.disabled = false;
-                if (statusInd) { statusInd.className = 'pulse-dot w-2.5 h-2.5 rounded-full bg-tac-green text-tac-green flex-shrink-0'; }
-                if (statusTxt) { statusTxt.textContent = 'IM DIENST'; statusTxt.className = 'font-mono text-xs text-tac-green'; }
-            } else if (state === 'paused') {
-                btnToggle.innerHTML = '<i data-lucide="play" class="w-4 h-4"></i> Fortsetzen';
-                btnToggle.className = 'flex-1 bg-tac-green/10 border border-tac-green text-tac-green font-mono font-bold py-3 hover:bg-tac-green hover:text-black transition-all clip-both text-sm flex justify-center items-center gap-2';
-                if (btnStop) btnStop.disabled = false;
-                if (statusInd) { statusInd.className = 'w-2.5 h-2.5 rounded-full bg-tac-amber flex-shrink-0'; }
-                if (statusTxt) { statusTxt.textContent = 'PAUSIERT'; statusTxt.className = 'font-mono text-xs text-tac-amber'; }
-            } else {
-                btnToggle.innerHTML = '<i data-lucide="play" class="w-4 h-4"></i> Starten';
-                btnToggle.className = 'flex-1 bg-tac-green/10 border border-tac-green text-tac-green font-mono font-bold py-3 hover:bg-tac-green hover:text-black transition-all clip-both text-sm flex justify-center items-center gap-2';
-                if (btnStop) { btnStop.disabled = true; }
-                if (statusInd) { statusInd.className = 'w-2.5 h-2.5 rounded-full bg-zinc-600 flex-shrink-0'; }
-                if (statusTxt) { statusTxt.textContent = 'AUS DIENST'; statusTxt.className = 'font-mono text-xs text-tac-muted'; }
-            }
+            const [toggle, status] = { active: ['Pause', 'Im Dienst'], paused: ['Fortsetzen', 'Pausiert'] }[state] ?? ['Dienst starten', 'Nicht im Dienst'];
+            btnToggle.innerHTML = _ico(state === 'active' ? 'pause' : 'play') + toggle;
+            btnToggle.classList.toggle('quiet', state === 'active');
+            if (btnStop) { btnStop.disabled = !['active', 'paused'].includes(state); btnStop.classList.toggle('quiet', state !== 'active'); }
+            if (statusTxt) statusTxt.textContent = status;
+            if (homeBtn) homeBtn.innerHTML = _ico(state === 'active' ? 'clock' : 'play') + ({ active: 'Zum Dienst', paused: 'Dienst fortsetzen' }[state] ?? 'Dienst starten');
         }
 
         function autoLogShift(event) {
@@ -965,13 +495,9 @@
             if (!offense || !countRadio || !resultEl) return;
 
             if (offense === 'CUSTOM') {
-                resultEl.textContent = 'MANUELLE EINGABE';
-                resultEl.className = 'font-display text-2xl md:text-3xl font-bold tracking-widest text-tac-amber';
-                if (subtextEl) { 
-                    subtextEl.textContent = 'EIGENER GRUND AKTIVIERT'; 
-                    subtextEl.className = 'font-mono text-xs text-tac-amber mt-1'; 
-                }
-                
+                resultEl.textContent = 'Eigene Strafe';
+                if (subtextEl) subtextEl.textContent = 'Grund und Strafe trägst du selbst ein.';
+
                 const reasonInput = document.getElementById('qm-reason');
                 if (reasonInput && !offenseOverride) {
                     reasonInput.value = '';
@@ -986,20 +512,10 @@
             if (!entry) return;
 
             const punishment = entry.data[countIndex];
-            resultEl.textContent = punishment.toUpperCase();
+            resultEl.textContent = punishment;
 
-            // Color-coding
             const p = punishment.toLowerCase();
-            if (p.includes('permanenter ban')) {
-                resultEl.className = 'font-display text-3xl md:text-4xl font-bold tracking-widest text-tac-red animate-glitch';
-                if (subtextEl) { subtextEl.textContent = 'KRITISCHE MASSNAHME ERFORDERLICH'; subtextEl.className = 'font-mono text-xs text-tac-red mt-1'; }
-            } else if (p.includes('ban')) {
-                resultEl.className = 'font-display text-3xl md:text-4xl font-bold tracking-widest text-tac-amber';
-                if (subtextEl) { subtextEl.textContent = 'SUSPENDIERUNG PROTOKOLL'; subtextEl.className = 'font-mono text-xs text-tac-amber mt-1'; }
-            } else {
-                resultEl.className = 'font-display text-3xl md:text-4xl font-bold tracking-widest text-tac-green';
-                if (subtextEl) { subtextEl.textContent = 'STANDARD-MASSNAHME ERTEILT'; subtextEl.className = 'font-mono text-xs text-tac-green mt-1'; }
-            }
+            if (subtextEl) subtextEl.textContent = p.includes('permanenter ban') ? 'Schwerster Verstoß, Ban ohne Ende.' : p.includes('ban') ? 'Befristete Sperre.' : 'Noch keine Sperre.';
 
             // Sync to case builder
             const countLbl = ['1. Verstoß', '2. Verstoß', '3.+ Verstoß'][countIndex];
@@ -1047,6 +563,8 @@
             const result = document.getElementById('lookup-result');
             const loading = document.getElementById('lookup-loading');
             lookedUpPlayer = null;
+            _caseLogged = false;
+            updateSteps();
             if (result) result.classList.add('hidden');
             if (loading) loading.classList.remove('hidden');
             document.getElementById('case-history-section')?.classList.add('hidden');
@@ -1062,7 +580,7 @@
                 const avatarEl = document.getElementById('lookup-avatar');
                 const profileBtn = document.getElementById('lookup-profile-btn');
 
-                if (nameEl) nameEl.textContent = player.isBanned ? `${player.username} [GEBANNT]` : player.username;
+                if (nameEl) nameEl.textContent = player.isBanned ? `${player.username} (gebannt)` : player.username;
                 if (rankEl) rankEl.textContent = `ID: ${player.id}`;
                 if (avatarEl) avatarEl.src = player.avatarUrl;
                 if (profileBtn) profileBtn.href = player.profileUrl;
@@ -1076,10 +594,6 @@
                 // Pre-fill username in case builder
                 const qmUser = document.getElementById('qm-username');
                 if (qmUser) { qmUser.value = player.username; generateCommand(); }
-
-                // Update Game Panel shortcut
-                const gpBtn = document.getElementById('lookup-gamepanel-btn');
-                if (gpBtn) gpBtn.href = `/gamepanel?player=${encodeURIComponent(String(player.id))}`;
 
             } catch (e) {
                 if (loading) loading.classList.add('hidden');
@@ -1098,7 +612,22 @@
             generateCommand();
         };
 
+        // Ticks off the numbered steps of "Fall eintragen" and marks the one that is next
+        function updateSteps() {
+            const done = [!!lookedUpPlayer, !!document.getElementById('qm-reason')?.value.trim(), _caseLogged];
+            const next = done.indexOf(false);
+            done.forEach((d, i) => {
+                const el = document.getElementById(`mc-step${i + 1}`);
+                el?.classList.toggle('done', d);
+                el?.classList.toggle('now', i === next);
+            });
+            document.getElementById('mc-search')?.classList.toggle('quiet', done[0]); // the light button is always the next one
+        }
+        let _caseLogged = false;
+
         window.generateCommand = function () {
+            _caseLogged = false;
+            updateSteps();
             const username = document.getElementById('qm-username')?.value?.trim() || '[Username]';
             const action = document.getElementById('qm-action')?.value || 'WARN';
             const duration = document.getElementById('qm-duration')?.value?.trim();
@@ -1140,7 +669,7 @@
             const el = document.getElementById('qm-trident-output');
             if (!el || !el.value) return;
             navigator.clipboard.writeText(el.value)
-                .then(() => showToast('Befehl kopiert!', 'success'))
+                .then(() => showToast('Befehl kopiert.', 'success', 3000))
                 .catch(() => showToast('Kopieren fehlgeschlagen.', 'error'));
         };
 
@@ -1148,7 +677,8 @@
             const username = document.getElementById('qm-username')?.value?.trim();
             const action = document.getElementById('qm-action')?.value || 'WARN';
             const durationRaw = document.getElementById('qm-duration')?.value?.trim();
-            const duration = durationRaw ? parseInt(durationRaw) : undefined;
+            // The server stores whole days: 1w = 7, 1y = 365, hours and minutes count as one day
+            const duration = parseInt(durationRaw) ? Math.ceil(parseInt(durationRaw) * ({ w: 7, y: 365, h: 1 / 24, m: 1 / 1440 }[durationRaw.slice(-1).toLowerCase()] ?? 1)) : undefined;
             const reason = document.getElementById('qm-reason')?.value?.trim();
 
             if (!username) { showToast('Kein Spieler ausgewählt – bitte zuerst Spieler suchen.', 'warn'); return; }
@@ -1163,7 +693,9 @@
                     reason,
                     ...(action === 'BAN' && duration ? { durationDays: duration } : {}),
                 });
-                showToast('Case erfolgreich eingetragen!', 'success');
+                showToast('Fall eingetragen.', 'success', 4000);
+                _caseLogged = true;
+                updateSteps();
                 renderCaseHistory(lookedUpPlayer.id);
             } catch (e) {
                 showToast(friendlyApiError(e, 'Fehler beim Eintragen'), 'error');
@@ -1177,8 +709,6 @@
             const checked = document.querySelectorAll('.mod-check:checked').length;
             const pct = Math.round((checked / total) * 100);
             fill.style.width = pct + '%';
-            fill.textContent = pct + '%';
-            fill.className = `h-full font-mono text-[10px] flex items-center justify-end pr-2 transition-all duration-500 ${pct === 100 ? 'bg-tac-green text-black' : pct > 50 ? 'bg-tac-amber text-black' : 'bg-tac-blue text-white'}`;
         };
 
         window.resetChecklist = function () {
@@ -1202,9 +732,9 @@
             const r1 = document.querySelector('input[name="offense-count"][value="1"]');
             if (r1) r1.checked = true;
             const resultEl = document.getElementById('calc-result');
-            if (resultEl) { resultEl.textContent = 'STANDBY'; resultEl.className = 'font-display text-3xl md:text-4xl font-bold tracking-widest text-white'; }
+            if (resultEl) resultEl.textContent = 'Noch offen';
             const subtextEl = document.getElementById('calc-subtext');
-            if (subtextEl) { subtextEl.textContent = 'WARTE AUF PARAMETER'; subtextEl.className = 'font-mono text-xs text-tac-muted'; }
+            if (subtextEl) subtextEl.textContent = 'Wähle zuerst ein Vergehen.';
             const qmUser = document.getElementById('qm-username');
             if (qmUser) qmUser.value = '';
             const qmReason = document.getElementById('qm-reason');
@@ -1221,6 +751,8 @@
             document.getElementById('lookup-result')?.classList.add('hidden');
             document.getElementById('case-history-section')?.classList.add('hidden');
             lookedUpPlayer = null;
+            _caseLogged = false;
+            updateSteps();
             resetChecklist();
         };
 
@@ -1291,22 +823,16 @@
         function _renderSummary(rows) {
             const grid = document.getElementById('sl-summary-grid');
             if (!grid) return;
-            const roleColors = { OWNER: 'text-red-400', ADMIN: 'text-orange-400', MOD: 'text-blue-400', TRAINEE: 'text-zinc-500' };
-            grid.innerHTML = rows.map((r, i) => `
-                <div class="bg-tac-panel border border-tac-border p-4 flex items-center gap-5">
-                    <div class="w-8 h-8 flex items-center justify-center font-display font-bold text-sm ${i === 0 ? 'text-tac-amber' : i === 1 ? 'text-zinc-400' : i === 2 ? 'text-orange-700' : 'text-tac-muted'} border border-current opacity-70 flex-shrink-0">${i + 1}</div>
-                    <div class="flex-1 min-w-0">
-                        <span class="font-mono font-bold text-sm text-white">${_esc(r.username)}</span>
-                        <span class="ml-2 font-mono text-[10px] ${roleColors[r.role] ?? 'text-zinc-500'}">${_esc(r.role)}</span>
-                    </div>
-                    <div class="hidden sm:grid grid-cols-4 gap-6 text-center font-mono text-xs">
-                        <div><p class="text-white font-bold">${r.total_shifts ?? 0}</p><p class="text-tac-muted text-[9px]">SCHICHTEN</p></div>
-                        <div><p class="text-tac-amber font-bold">${_fmtDuration(r.total_seconds)}</p><p class="text-tac-muted text-[9px]">AKTIVZEIT</p></div>
-                        <div><p class="text-tac-green font-bold">${r.total_cases ?? 0}</p><p class="text-tac-muted text-[9px]">FÄLLE</p></div>
-                        <div><p class="text-tac-red font-bold">${r.total_bans ?? 0}</p><p class="text-tac-muted text-[9px]">BANS</p></div>
-                    </div>
-                    <p class="font-mono text-[9px] text-tac-muted hidden lg:block">${r.last_shift ? 'LETZTE: ' + _fmtDate(r.last_shift) : 'NOCH KEINE SCHICHT'}</p>
-                </div>
+            grid.innerHTML = rows.map(r => `
+                <tr>
+                    <td data-l="Name"><b>${_esc(r.username)}</b></td>
+                    <td data-l="Rolle">${_esc(roleName(r.role))}</td>
+                    <td data-l="Schichten" class="r">${r.total_shifts ?? 0}</td>
+                    <td data-l="Dienstzeit" class="r">${_fmtDuration(r.total_seconds)}</td>
+                    <td data-l="Fälle" class="r">${r.total_cases ?? 0}</td>
+                    <td data-l="Bans" class="r">${r.total_bans ?? 0}</td>
+                    <td data-l="Letzte Schicht">${r.last_shift ? _fmtDate(r.last_shift) : 'Noch keine'}</td>
+                </tr>
             `).join('');
             document.getElementById('sl-summary')?.classList.remove('hidden');
         }
@@ -1314,33 +840,30 @@
         function _renderLog(rows, offset, total) {
             const tbody = document.getElementById('sl-log-tbody');
             if (!tbody) return;
-            const roleC = { OWNER: 'text-red-400', ADMIN: 'text-orange-400', MOD: 'text-blue-400', TRAINEE: 'text-zinc-500' };
-            const statusC = { ENDED: 'text-tac-muted', ACTIVE: 'text-tac-green' };
             tbody.innerHTML = rows.map(s => `
-                <tr class="border-b border-tac-border/50 hover:bg-tac-panel/40 transition-colors">
-                    <td class="px-4 py-2.5 text-white font-semibold">${_esc(s.username)}</td>
-                    <td class="px-4 py-2.5 ${roleC[s.role] ?? 'text-zinc-500'}">${_esc(s.role)}</td>
-                    <td class="px-4 py-2.5 text-tac-muted">${_fmtDate(s.start_time)}</td>
-                    <td class="px-4 py-2.5 text-tac-amber">${_fmtDuration(s.duration_seconds)}</td>
-                    <td class="px-4 py-2.5 text-center text-tac-green">${s.cases_count ?? 0}</td>
-                    <td class="px-4 py-2.5 text-center text-tac-red">${s.bans_count ?? 0}</td>
-                    <td class="px-4 py-2.5 text-center text-yellow-400">${s.warns_count ?? 0}</td>
-                    <td class="px-4 py-2.5 text-center text-orange-400">${s.kicks_count ?? 0}</td>
-                    <td class="px-4 py-2.5 ${statusC[s.status] ?? 'text-tac-muted'} text-[10px]">${_esc(s.status)}</td>
+                <tr>
+                    <td data-l="Name"><b>${_esc(s.username)}</b></td>
+                    <td data-l="Rolle">${_esc(roleName(s.role))}</td>
+                    <td data-l="Start">${_fmtDate(s.start_time)}</td>
+                    <td data-l="Dauer" class="r">${_fmtDuration(s.duration_seconds)}</td>
+                    <td data-l="Fälle" class="r">${s.cases_count ?? 0}</td>
+                    <td data-l="Bans" class="r">${s.bans_count ?? 0}</td>
+                    <td data-l="Warns" class="r">${s.warns_count ?? 0}</td>
+                    <td data-l="Kicks" class="r">${s.kicks_count ?? 0}</td>
+                    <td data-l="Status">${_esc({ ACTIVE: 'Läuft', ENDED: 'Beendet' }[s.status] ?? s.status)}</td>
                 </tr>
-            `).join('') || '<tr><td colspan="9" class="text-center text-tac-muted py-8">Keine Einträge</td></tr>';
+            `).join('');
 
             const page = Math.floor(offset / SL_PAGE) + 1;
             const pages = Math.max(1, Math.ceil(total / SL_PAGE));
             const info = document.getElementById('sl-page-info');
             const prev = document.getElementById('sl-prev');
             const next = document.getElementById('sl-next');
-            if (info) info.textContent = `SEITE ${page} / ${pages} (${total} GESAMT)`;
+            if (info) info.textContent = `Seite ${page} von ${pages}, ${total} Schichten`;
             if (prev) prev.disabled = offset <= 0;
             if (next) next.disabled = offset + SL_PAGE >= total;
 
             document.getElementById('sl-log')?.classList.remove('hidden');
-            if (typeof lucide !== 'undefined') lucide.createIcons({ nodes: [tbody] });
         }
 
         // ===================================================
@@ -1354,30 +877,8 @@
                 if (!res.ok) return;
                 const data = await res.json();
                 if (!Array.isArray(data) || !data.length) return;
-                feed.innerHTML = '';
-                feed.classList.remove('hidden');
-                const colorMap = {
-                    'KRITISCH': 'border-tac-red',
-                    'UPDATE': 'border-tac-green',
-                    'NEU': 'border-tac-green',
-                    'INFO': 'border-tac-amber',
-                    'WARN': 'border-yellow-500',
-                    'FIX': 'border-tac-blue',
-                };
-                data.slice(0, 3).forEach(item => {
-                    const el = document.createElement('div');
-                    const borderClass = colorMap[item.badge] || 'border-tac-border';
-                    el.className = `border-l-2 ${borderClass} pl-4 py-2 bg-tac-card border border-l-2 ${borderClass} border-tac-border`;
-                    el.innerHTML = `
-                        <div class="flex items-center gap-2 mb-1">
-                            <span class="font-mono text-[10px] font-bold text-tac-muted">${item.badge || 'INFO'}</span>
-                            <span class="font-mono text-[10px] text-tac-muted">${item.date}</span>
-                        </div>
-                        <p class="font-bold text-sm text-white">${item.title}</p>
-                        <p class="font-mono text-xs text-tac-muted mt-1">${item.content}</p>
-                    `;
-                    feed.appendChild(el);
-                });
+                feed.innerHTML = data.slice(0, 3).map(item => `
+                    <details><summary><span>${_esc(item.title)}</span>${_ico('chevron-down')}</summary><p>${_esc(item.content)} (${_esc(item.date)})</p></details>`).join('');
             } catch (e) { console.warn('Ankündigungen fehlgeschlagen:', e); }
         }
 
@@ -1423,62 +924,16 @@
                 allowClose: true,
                 popoverClass: 'driverjs-theme',
                 overlayColor: 'rgba(0,0,0,0.85)',
+                nextBtnText: 'Weiter', prevBtnText: 'Zurück', doneBtnText: 'Fertig', progressText: '{{current}} von {{total}}',
                 steps: [
-                    { 
-                        popover: { 
-                            title: 'Willkommen Operatør', 
-                            description: 'Diese taktische Schnittstelle dient der Überwachung und Verwaltung von Atlantic Studios Knoten.' 
-                        } 
-                    },
-                    { 
-                        element: '#sidebar', 
-                        popover: { 
-                            title: 'Zentral-Menü', 
-                            description: 'Navigiere hier zwischen System-Modulen wie Dienst-Terminal oder Personalakte.' 
-                        } 
-                    },
-                    { 
-                        element: '#sidebar-profile', 
-                        popover: { 
-                            title: 'Operator-ID', 
-                            description: 'Überprüfe hier stets deinen aktuellen Status und deine autorisierte Identität.' 
-                        } 
-                    },
-                    { 
-                        element: '[data-tab="home"]', 
-                        popover: { 
-                            title: 'Dashboard', 
-                            description: 'Der primäre Monitor für Systemstabilität und externe Knoten-Verbindungen.' 
-                        } 
-                    },
-                    { 
-                        element: '[data-tab="shift"]', 
-                        popover: { 
-                            title: 'Dienst-Terminal', 
-                            description: 'WICHTIG: Starte hier deine Schicht, damit deine Einsatzzeiten korrekt im Protokoll erfasst werden.' 
-                        } 
-                    },
-                    { 
-                        element: '[data-tab="modcenter"]', 
-                        popover: { 
-                            title: 'Mod-Zentrum', 
-                            description: 'Durchsuche die Datenbank nach Subjekten und verhänge bei Verstößen entsprechende Sanktionen.' 
-                        } 
-                    },
-                    { 
-                        element: '#sys-time', 
-                        popover: { 
-                            title: 'Synchronzeit', 
-                            description: 'Alle Log-Daten werden in dieser synchronisierten UTC-Zeit erfasst.' 
-                        } 
-                    },
-                    { 
-                        popover: { 
-                            title: 'Status: Einsatzbereit', 
-                            description: 'Die Einführung ist abgeschlossen. Dein Zugang ist nun vollständig initialisiert. Viel Erfolg.' 
-                        } 
-                    }
-                ],
+                    { popover: { title: 'Willkommen im Team-Panel', description: 'Eine kurze Runde durch die wichtigsten Bereiche.' } },
+                    { element: '#sidebar', popover: { title: 'Menü', description: 'Hier wechselst du zwischen den Bereichen.' } },
+                    { element: '.find', popover: { title: 'Suche', description: 'Der schnellste Weg: Tippe einen Spielernamen oder einen Bereich. Mit Strg + K öffnest du sie von überall.' } },
+                    { element: '[data-tab="shift"]', popover: { title: 'Dienst', description: 'Wichtig: Starte hier deine Schicht, sonst wird deine Zeit nicht erfasst.' } },
+                    { element: '[data-tab="modcenter"]', popover: { title: 'Fall eintragen', description: 'Spieler suchen, Strafe bestimmen und den Fall eintragen.' } },
+                    { element: '[data-tab="cases"]', popover: { title: 'Fallakten', description: 'Alle bisherigen Fälle, mit Suche und Filter.' } },
+                    { popover: { title: 'Fertig', description: 'Die Einführung findest du jederzeit unten im Menü.' } }
+                ].filter(s => !s.element || document.querySelector(s.element)?.offsetParent),
                 onDestroyed: () => {
                     localStorage.setItem('bwrp_tutorial_complete', 'true');
                 }
@@ -1501,116 +956,40 @@
 
 
 
-    <!-- ================================================
-         STYLED CONFIRM MODAL
-    ================================================= -->
-    <div id="confirm-modal" class="fixed inset-0 z-[9100] hidden items-center justify-center">
-        <div class="absolute inset-0 bg-black/70 backdrop-blur-sm" onclick="closeConfirm()"></div>
-        <div class="relative bg-tac-panel border border-tac-border shadow-2xl w-full max-w-sm mx-4 p-6">
-            <div class="flex items-start gap-4 mb-6">
-                <div
-                    class="w-10 h-10 border border-tac-red/40 bg-tac-red/10 flex items-center justify-center flex-shrink-0">
-                    <i data-lucide="alert-triangle" class="w-5 h-5 text-tac-red"></i>
-                </div>
-                <div>
-                    <p id="confirm-title" class="font-display font-bold text-white uppercase tracking-wider"></p>
-                    <p id="confirm-body" class="font-mono text-xs text-tac-muted mt-1"></p>
-                </div>
-            </div>
-            <div class="flex gap-3">
-                <button onclick="closeConfirm()"
-                    class="flex-1 font-mono text-xs py-2.5 border border-tac-border text-tac-muted hover:text-white hover:border-zinc-500 transition-colors">
-                    ABBRECHEN
-                </button>
-                <button id="confirm-ok"
-                    class="flex-1 font-mono text-xs py-2.5 border border-tac-red/60 bg-tac-red/10 text-tac-red hover:bg-tac-red hover:text-black transition-colors font-bold">
-                    BESTÄTIGEN
-                </button>
-            </div>
-        </div>
-    </div>
-
-    <!-- ================================================
-         COMMAND PALETTE OVERLAY (Ctrl+K)
-    ================================================= -->
-    <div id="cmd-palette" class="fixed inset-0 z-[9000] hidden" aria-modal="true" role="dialog">
-        <!-- Backdrop -->
-        <div class="absolute inset-0 bg-black/70 backdrop-blur-sm" onclick="closePalette()"></div>
-
-        <!-- Panel -->
-        <div class="relative mx-auto mt-24 w-full max-w-lg px-4">
-            <div class="bg-tac-panel border border-tac-border shadow-2xl shadow-black/60 overflow-hidden">
-
-                <!-- Search input -->
-                <div class="flex items-center gap-3 px-4 py-3 border-b border-tac-border">
-                    <i data-lucide="search" class="w-4 h-4 text-tac-muted flex-shrink-0"></i>
-                    <input id="cmd-input" type="text" placeholder="Befehl oder Tab suchen..."
-                        class="flex-1 bg-transparent font-mono text-sm text-white placeholder:text-zinc-600 focus:outline-none"
-                        oninput="filterPalette()" onkeydown="paletteKeyNav(event)">
-                    <kbd class="font-mono text-[10px] text-tac-muted border border-tac-border px-1.5 py-0.5">ESC</kbd>
-                </div>
-
-                <!-- Results -->
-                <ul id="cmd-list" class="max-h-80 overflow-y-auto py-2" role="listbox"></ul>
-
-                <!-- Footer hint -->
-                <div
-                    class="px-4 py-2 border-t border-tac-border flex items-center gap-4 font-mono text-[9px] text-tac-muted">
-                    <span><kbd class="border border-tac-border px-1">↑↓</kbd> navigieren</span>
-                    <span><kbd class="border border-tac-border px-1">↵</kbd> ausführen</span>
-                    <span><kbd class="border border-tac-border px-1">ESC</kbd> schließen</span>
-                </div>
-            </div>
+    <!-- Quick search, Ctrl+K. Not "cmd-input": cmd-terminal.js uses that id. -->
+    <div id="cmd-palette" class="modal hidden" role="dialog" aria-modal="true" aria-label="Bereich oder Aktion suchen">
+        <div class="box">
+            <input id="palette-input" type="text" placeholder="Spielername, ID oder Bereich" aria-label="Spielername, ID oder Bereich" oninput="filterPalette()" onkeydown="paletteKeyNav(event)">
+            <ul id="cmd-list" role="listbox"></ul>
         </div>
     </div>
 
     <script>
         // ====================================================
-        // STYLED CONFIRM MODAL
-        // ====================================================
-        function showConfirm(title, body, onConfirm) {
-            const modal = document.getElementById('confirm-modal');
-            if (!modal) { onConfirm(); return; }
-            document.getElementById('confirm-title').textContent = title;
-            document.getElementById('confirm-body').textContent = body;
-            document.getElementById('confirm-ok').onclick = () => { closeConfirm(); onConfirm(); };
-            modal.classList.remove('hidden');
-            modal.classList.add('flex');
-            if (typeof lucide !== 'undefined') lucide.createIcons({ nodes: [modal] });
-        }
-
-        function closeConfirm() {
-            const modal = document.getElementById('confirm-modal');
-            modal?.classList.add('hidden');
-            modal?.classList.remove('flex');
-        }
-
-        // ====================================================
         // CASE BROWSER (FALLAKTEN TAB)
         // ====================================================
-        const CASE_BADGE = {
-            WARN: 'border-yellow-500/60 text-yellow-400 bg-yellow-500/10',
-            KICK: 'border-orange-400/60 text-orange-400 bg-orange-400/10',
-            BAN: 'border-tac-red/60    text-tac-red    bg-tac-red/10',
-            PERMBAN: 'border-red-900/60    text-red-500    bg-red-900/10',
-        };
+        // How dark or light a case is shown: the harder the punishment, the lighter the tag
+        const CASE_LEVEL = { WARN: '', KICK: 'l2', BAN: 'l3', PERMBAN: 'l4' };
+        const CASE_ICON = { WARN: 'triangle-alert', KICK: 'door-open', BAN: 'ban', PERMBAN: 'lock' };
+        const _tag = c => `<span class="tag ${CASE_LEVEL[c.type] ?? ''}">${_esc(c.type)}${c.duration_days ? ` ${c.duration_days}d` : ''}</span>`;
+        const _arg = v => _esc(JSON.stringify(String(v ?? ''))); // text as an argument inside onclick="..."
 
         let _caseFilter = { type: '', search: '' };
         let _caseOffset = 0;
         let _caseDebounce = null;
+        let _caseDay = '';
+
+        function _dayName(iso) {
+            if (!iso) return 'Ohne Datum';
+            const d = new Date(iso), days = Math.round((new Date().setHours(0, 0, 0, 0) - new Date(iso).setHours(0, 0, 0, 0)) / 864e5);
+            return { 0: 'Heute', 1: 'Gestern' }[days] ?? d.toLocaleDateString('de-DE', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+        }
 
         window.setCaseFilter = function (key, value) {
             _caseFilter[key] = value;
             _caseOffset = 0;
-            // Update active filter button style
-            ['all', 'warn', 'kick', 'ban', 'perm'].forEach(k => {
-                const btn = document.getElementById(`cf-${k}`);
-                if (btn) btn.classList.remove('border-tac-red', 'text-tac-red', 'bg-tac-red/10');
-            });
             const map = { '': 'all', WARN: 'warn', KICK: 'kick', BAN: 'ban', PERMBAN: 'perm' };
-            const activeId = `cf-${map[value] || 'all'}`;
-            const activeBtn = document.getElementById(activeId);
-            if (activeBtn) activeBtn.classList.add('border-tac-red', 'text-tac-red', 'bg-tac-red/10');
+            Object.values(map).forEach(k => document.getElementById(`cf-${k}`)?.setAttribute('aria-pressed', String(k === (map[value] || 'all'))));
             loadCaseBrowser(true);
         };
 
@@ -1631,6 +1010,7 @@
             if (!listEl) return;
 
             if (reset) { _caseOffset = 0; listEl.innerHTML = ''; }
+            if (!append) _caseDay = '';
             if (append) _caseOffset += 50;
 
             loadingEl?.classList.remove('hidden');
@@ -1651,78 +1031,79 @@
                 }
 
                 if (!cases.length && !append) {
-                    listEl.innerHTML = '<div class="text-center py-12 font-mono text-sm text-tac-muted">KEINE EINTRÄGE GEFUNDEN</div>';
+                    listEl.innerHTML = `<p class="empty">${_ico('folder-open')}Keine Einträge gefunden.</p>`;
                     return;
                 }
 
                 const _hasGlobalDelete = (window._currentUserPermissions ?? []).includes('DELETE_CASES');
                 cases.forEach(c => {
-                    const badge = CASE_BADGE[c.type] || 'border-tac-border text-tac-muted bg-transparent';
-                    const date = c.created_at ? new Date(c.created_at).toLocaleDateString('de-DE', { day: '2-digit', month: '2-digit', year: '2-digit', hour: '2-digit', minute: '2-digit' }) : '?';
-                    const dur = c.duration_days ? ` · ${c.duration_days}d` : '';
+                    const day = _dayName(c.created_at);
+                    if (day !== _caseDay) { // one heading per day
+                        const h = document.createElement('h4');
+                        h.textContent = _caseDay = day;
+                        listEl.appendChild(h);
+                    }
+                    const time = c.created_at ? new Date(c.created_at).toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' }) + ' Uhr' : '?';
                     const canDelete = _hasGlobalDelete || (window._currentUserId != null && window._currentUserId === c.moderator_id);
-                    const safeUsername = c.target_username.replace(/'/g, "\\'");
                     const row = document.createElement('div');
-                    row.className = 'flex items-start gap-3 bg-tac-panel border border-tac-border p-3 hover:border-zinc-600 transition-colors';
+                    row.className = 'row';
                     row.innerHTML = `
-                    <span class="font-mono text-[9px] font-bold px-2 py-1 border flex-shrink-0 uppercase mt-0.5 ${badge}">${c.type}${dur}</span>
-                    <div class="flex-1 overflow-hidden">
-                        <div class="flex items-baseline gap-2 flex-wrap">
-                            <span class="font-mono text-sm font-bold text-white">${c.target_username}</span>
-                            <span class="font-mono text-[10px] text-tac-muted">${c.incident_id}</span>
-                            ${c.active ? '<span class="font-mono text-[9px] text-tac-red border border-tac-red/30 px-1">AKTIV</span>' : ''}
-                        </div>
-                        <p class="font-mono text-xs text-zinc-400 mt-0.5 truncate">${c.reason}</p>
-                        <p class="font-mono text-[9px] text-tac-muted mt-1">${date} · ${c.moderator_username ?? 'Unbekannt'}</p>
+                    <span class="tile-ico${c.type === 'BAN' || c.type === 'PERMBAN' ? ' bad' : ''}">${_ico(CASE_ICON[c.type] ?? 'file-text')}</span>
+                    <div>
+                        <b>${_esc(c.target_username)}</b>${_tag(c)}${c.active ? ' <small>aktiv</small>' : ''}
+                        <p>${_esc(c.reason)}</p>
+                        <small>${time}, ${_esc(c.moderator_username ?? 'Unbekannt')}, ${_esc(c.incident_id)}</small>
                     </div>
-                    <button onclick="pinTicketToNotes(${c.id}, '${c.incident_id}', '${c.type}', '${safeUsername}', '${c.created_at}')"
-                        class="flex-shrink-0 p-1.5 text-tac-muted hover:text-tac-amber transition-colors" title="An Notizen anheften">
-                        <i data-lucide="pin" class="w-3.5 h-3.5"></i>
-                    </button>
-                    ${canDelete ? `<button onclick="deleteCaseFromBrowser(${c.id}, '${c.incident_id}', '${safeUsername}')"
-                        class="flex-shrink-0 p-1.5 text-tac-muted hover:text-tac-red transition-colors" title="Fall löschen">
-                        <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
-                    </button>` : ''}`;
+                    <span class="btns">
+                        <button type="button" class="plate quiet small" title="An deine Notizen heften" onclick="pinTicketToNotes(${c.id}, ${_arg(c.incident_id)}, ${_arg(c.type)}, ${_arg(c.target_username)}, ${_arg(c.created_at)})">${_ico('pin')}Anheften</button>
+                        ${canDelete ? `<button type="button" class="plate quiet danger small" onclick="deleteCaseFromBrowser(${c.id}, ${_arg(c.incident_id)}, ${_arg(c.target_username)})">${_ico('trash-2')}Löschen</button>` : ''}
+                    </span>`;
                     listEl.appendChild(row);
                 });
 
                 if (_caseOffset + 50 < total) moreEl?.classList.remove('hidden');
-                if (typeof lucide !== 'undefined') lucide.createIcons({ nodes: [listEl] });
-
             } catch (e) {
                 loadingEl?.classList.add('hidden');
-                listEl.innerHTML = `<div class="text-center py-8 font-mono text-xs text-tac-red">FEHLER: ${e.message}</div>`;
+                listEl.innerHTML = `<p class="empty">Die Akten konnten nicht geladen werden: ${_esc(e.message)}</p>`;
             }
         };
 
-        window.deleteCaseFromBrowser = async function (caseId, incidentId, targetUsername) {
-            if (!confirm(`Fall ${incidentId} (${targetUsername}) wirklich löschen? Diese Aktion kann nicht rückgängig gemacht werden.`)) return;
-            try {
-                await window.api.deleteCase(caseId);
-                showToast(`Fall ${incidentId} gelöscht.`, 'success', 4000);
-                loadCaseBrowser(true);
-            } catch (e) {
-                showToast(friendlyApiError(e, 'Fall konnte nicht gelöscht werden'), 'error', 5000);
-            }
+        window.deleteCaseFromBrowser = function (caseId, incidentId, targetUsername) {
+            showConfirm('Fall löschen?', `${incidentId} (${targetUsername}) wird endgültig gelöscht.`, async () => {
+                try {
+                    await window.api.deleteCase(caseId);
+                    showToast(`Fall ${incidentId} gelöscht.`, 'success', 4000);
+                    loadCaseBrowser(true);
+                } catch (e) {
+                    showToast(friendlyApiError(e, 'Fall konnte nicht gelöscht werden'), 'error', 5000);
+                }
+            }, 'Fall löschen', true);
         };
 
         // ====================================================
         // COMMAND PALETTE
         // ====================================================
-        const PALETTE_ACTIONS = [
-            { label: 'Übersicht', icon: 'layout-dashboard', group: 'Navigation', action: () => showTab('home') },
-            { label: 'Dienst-Terminal', icon: 'clock', group: 'Navigation', action: () => showTab('shift') },
-            { label: 'Personalakte', icon: 'users', group: 'Navigation', action: () => showTab('roster') },
-            { label: 'Mod-Zentrum', icon: 'zap', group: 'Navigation', action: () => showTab('modcenter') },
-            { label: 'Fallakten', icon: 'folder-open', group: 'Navigation', action: () => { showTab('cases'); loadCaseBrowser(); } },
-            { label: 'Server Intel', icon: 'radar', group: 'Navigation', action: () => { showTab('radar'); loadServerIntel(); } },
-            { label: 'Richtlinien', icon: 'book-open', group: 'Navigation', action: () => showTab('rules') },
-            { label: 'Befehlsreferenz', icon: 'terminal', group: 'Navigation', action: () => showTab('commands') },
-            { label: 'Dienst starten', icon: 'play', group: 'Aktionen', action: () => { showTab('shift'); if (!isShiftActive) toggleShift(); } },
-            { label: 'Dienst pausieren', icon: 'pause', group: 'Aktionen', action: () => { if (isShiftActive) toggleShift(); } },
-            { label: 'Dienst beenden', icon: 'square', group: 'Aktionen', action: () => stopShift() },
-            { label: 'Abmelden', icon: 'log-out', group: 'Aktionen', action: () => logout() },
-        ];
+        // Areas come from the menu itself, so a rank only finds what it may open. A typed name can go straight to a player.
+        function paletteEntries(q) {
+            const hit = e => e.label.toLowerCase().includes(q.toLowerCase());
+            const tab = (label, icon, id) => ({ group: 'Bereiche', label, icon, action: () => showTab(id) });
+            const areas = [...document.querySelectorAll('.nav-btn')].filter(b => b.style.display !== 'none' && !b.classList.contains('hidden')).map(b => ({
+                group: 'Bereiche', label: b.querySelector('span').textContent, icon: b.querySelector('use').getAttribute('href').split('#')[1], action: () => b.click(),
+            }));
+            areas.push(tab('Richtlinien', 'scale', 'rules'), tab('Befehle', 'terminal', 'commands'), tab('Sanktions-Codes', 'file-text', 'sanctions'));
+            const actions = [
+                { label: 'Dienst starten', icon: 'play', action: () => { showTab('shift'); if (!isShiftActive) toggleShift(); } },
+                { label: 'Dienst pausieren', icon: 'pause', action: () => { if (isShiftActive) toggleShift(); } },
+                { label: 'Dienst beenden', icon: 'square', action: () => stopShift() },
+                { label: 'Abmelden', icon: 'log-out', action: () => logout() },
+            ].map(a => ({ ...a, group: 'Aktionen' }));
+            const player = q.length < 3 ? [] : [
+                { label: `Fall eintragen für „${q}“`, icon: 'gavel', action: () => openInModCenter(q) },
+                ...(canDoIngame() ? [{ label: `„${q}“ kicken oder sperren`, icon: 'shield-ban', action: () => openInGamePanel(q) }] : []),
+                { label: `Fallakten von „${q}“`, icon: 'folder-open', action: () => openCasesOf(q) },
+            ].map(a => ({ ...a, group: 'Spieler' }));
+            return [...areas.filter(hit), ...actions.filter(hit), ...player];
+        }
 
         let paletteIndex = -1;
 
@@ -1730,7 +1111,7 @@
             const overlay = document.getElementById('cmd-palette');
             if (!overlay) return;
             overlay.classList.remove('hidden');
-            const input = document.getElementById('cmd-input');
+            const input = document.getElementById('palette-input');
             if (input) { input.value = ''; input.focus(); }
             filterPalette();
         }
@@ -1741,40 +1122,39 @@
         }
 
         function filterPalette() {
-            const q = (document.getElementById('cmd-input')?.value || '').toLowerCase();
+            const q = (document.getElementById('palette-input')?.value || '').trim();
             const list = document.getElementById('cmd-list');
             if (!list) return;
 
-            const filtered = PALETTE_ACTIONS.filter(a =>
-                a.label.toLowerCase().includes(q) || a.group.toLowerCase().includes(q)
-            );
+            const filtered = paletteEntries(q);
             paletteIndex = filtered.length ? 0 : -1;
 
             // Group by category
             const groups = {};
             filtered.forEach(a => { (groups[a.group] = groups[a.group] || []).push(a); });
 
-            list.innerHTML = '';
+            list.innerHTML = filtered.length ? '' : '<li class="group-name">Nichts gefunden</li>';
             let globalIdx = 0;
             Object.entries(groups).forEach(([grp, items]) => {
                 const header = document.createElement('li');
-                header.className = 'px-4 pt-2 pb-1 font-mono text-[9px] text-tac-muted tracking-widest uppercase';
+                header.className = 'group-name';
                 header.textContent = grp;
                 list.appendChild(header);
 
                 items.forEach(item => {
                     const idx = globalIdx++;
                     const li = document.createElement('li');
-                    li.className = `cmd-item flex items-center gap-3 px-4 py-2.5 font-mono text-sm cursor-pointer transition-colors ${idx === 0 ? 'bg-tac-amber/10 text-tac-amber' : 'text-zinc-300 hover:bg-white/5 hover:text-white'}`;
+                    li.className = 'cmd-item';
+                    li.setAttribute('aria-selected', String(idx === 0));
                     li.setAttribute('data-idx', idx);
                     li.setAttribute('role', 'option');
-                    li.innerHTML = `<i data-lucide="${item.icon}" class="w-4 h-4 flex-shrink-0 opacity-60"></i><span>${item.label}</span>`;
-                    li.onclick = () => { item.action(); closePalette(); };
+                    li.innerHTML = _ico(item.icon);
+                    li.append(item.label);
+                    li.onclick = () => { closePalette(); item.action(); };
                     list.appendChild(li);
                 });
             });
 
-            if (typeof lucide !== 'undefined') lucide.createIcons({ nodes: [list] });
         }
 
         function paletteKeyNav(e) {
@@ -1788,9 +1168,7 @@
 
             items.forEach((el, i) => {
                 const active = i === paletteIndex;
-                el.classList.toggle('bg-tac-amber/10', active);
-                el.classList.toggle('text-tac-amber', active);
-                el.classList.toggle('text-zinc-300', !active);
+                el.setAttribute('aria-selected', String(active));
                 if (active) el.scrollIntoView({ block: 'nearest' });
             });
         }
@@ -1803,19 +1181,11 @@
                 if (!palette) return;
                 palette.classList.contains('hidden') ? openPalette() : closePalette();
             }
-            if (e.key === 'Escape') closePalette();
         });
 
         // ====================================================
         // CASE HISTORY (rendered inside lookupPlayer)
         // ====================================================
-        const CASE_TYPE_STYLE = {
-            WARN: { color: 'text-yellow-400', label: 'WARN' },
-            KICK: { color: 'text-orange-400', label: 'KICK' },
-            BAN: { color: 'text-red-400', label: 'BAN' },
-            PERMBAN: { color: 'text-red-600', label: 'PERM' },
-        };
-
         async function renderCaseHistory(robloxId) {
             const section = document.getElementById('case-history-section');
             const list = document.getElementById('case-history-list');
@@ -1823,33 +1193,24 @@
             if (!section || !list) return;
 
             section.classList.remove('hidden');
-            list.innerHTML = '<div class="font-mono text-[10px] text-tac-muted py-2 italic">Lade Akten...</div>';
+            list.innerHTML = '<p class="dim">Wird geladen...</p>';
 
             try {
                 const { cases } = await window.api.getPlayerCases(robloxId);
-                if (counter) counter.textContent = cases.length ? `${cases.length} Einträge` : '';
+                if (counter) counter.textContent = cases.length ? String(cases.length) : '';
 
                 if (!cases.length) {
-                    list.innerHTML = '<div class="font-mono text-[10px] text-tac-muted py-2 italic">Keine Einträge vorhanden.</div>';
+                    list.innerHTML = '<p class="dim">Noch keine Fälle.</p>';
                     return;
                 }
 
-                list.innerHTML = cases.slice(0, 15).map(c => {
-                    const style = CASE_TYPE_STYLE[c.type] || { color: 'text-tac-muted', label: c.type };
-                    const date = c.created_at ? new Date(c.created_at).toLocaleDateString('de-DE') : '?';
-                    const mod = c.moderator_username ?? 'Unbekannt';
-                    const dur = c.duration_days ? ` (${c.duration_days}d)` : '';
-                    return `
-                <div class="border border-tac-border/60 bg-black/30 px-3 py-2 flex gap-2 items-start">
-                    <span class="font-mono text-[9px] font-bold ${style.color} uppercase flex-shrink-0 mt-0.5 w-8">${style.label}${dur}</span>
-                    <div class="flex-1 overflow-hidden">
-                        <p class="font-mono text-[10px] text-zinc-200 truncate">${c.reason}</p>
-                        <p class="font-mono text-[9px] text-tac-muted mt-0.5">${date} · ${mod}${c.active ? ' · <span class="text-tac-red">AKTIV</span>' : ''}</p>
-                    </div>
-                </div>`;
-                }).join('');
+                list.innerHTML = cases.slice(0, 15).map(c => `
+                    <div class="row">
+                        ${_tag(c)}
+                        <div><p>${_esc(c.reason)}</p><small>${c.created_at ? new Date(c.created_at).toLocaleDateString('de-DE') : '?'}, ${_esc(c.moderator_username ?? 'Unbekannt')}${c.active ? ', aktiv' : ''}</small></div>
+                    </div>`).join('');
             } catch (e) {
-                list.innerHTML = `<div class="font-mono text-[10px] text-tac-red py-2">Fehler: ${e.message}</div>`;
+                list.innerHTML = `<p class="dim">Fehler: ${_esc(e.message)}</p>`;
             }
         }
 
@@ -1892,45 +1253,17 @@
                 if (grid) {
                     grid.innerHTML = servers.map(s => {
                         const fillPct = Math.round((s.players / s.maxPlayers) * 100);
-                        const fillColor = fillPct >= 90 ? 'bg-tac-red' : fillPct >= 60 ? 'bg-tac-amber' : 'bg-tac-green';
-                        const pingColor = s.ping < 80 ? 'text-tac-green' : s.ping < 150 ? 'text-tac-amber' : 'text-tac-red';
-                        const fpsColor = s.fps >= 55 ? 'text-tac-green' : s.fps >= 30 ? 'text-tac-amber' : 'text-tac-red';
                         return `
-                    <div class="bg-tac-panel border border-tac-border p-4 relative overflow-hidden group hover:border-tac-green/40 transition-colors">
-                        <div class="absolute top-0 right-0 p-4 opacity-5 group-hover:opacity-10 transition-opacity">
-                            <i data-lucide="server" class="w-12 h-12 text-tac-green"></i>
-                        </div>
-                        <p class="font-mono text-[9px] text-tac-muted tracking-widest mb-3">SERVER #${s.index}</p>
-
-                        <div class="flex items-end justify-between mb-3">
-                            <div>
-                                <p class="font-display text-2xl font-bold text-white">${s.players}<span class="text-tac-muted text-base">/${s.maxPlayers}</span></p>
-                                <p class="font-mono text-[9px] text-tac-muted uppercase">Spieler</p>
-                            </div>
-                            <div class="text-right">
-                                <p class="font-mono text-sm font-bold ${pingColor}">${s.ping}ms</p>
-                                <p class="font-mono text-[9px] text-tac-muted">Ping</p>
-                            </div>
-                        </div>
-
-                        <div class="w-full h-1 bg-tac-dark border border-tac-border/50 mb-3">
-                            <div class="h-full ${fillColor} transition-all" style="width:${fillPct}%"></div>
-                        </div>
-
-                        <div class="flex justify-between font-mono text-[9px] text-tac-muted mb-3">
-                            <span>FPS: <span class="${fpsColor} font-bold">${s.fps}</span></span>
-                            <span class="text-[8px] truncate max-w-[100px] opacity-50">${s.jobId.substring(0, 8)}…</span>
-                        </div>
-
+                    <div class="card">
+                        <div class="card-head"><h3>${_ico('server')}Server ${s.index}</h3><small class="dim" title="${_esc(s.jobId)}">${_esc(s.jobId.substring(0, 8))}</small></div>
+                        <p><strong>${s.players}</strong> <span class="dim">von ${s.maxPlayers} Spielern</span></p>
+                        <div class="meter" style="margin:.5rem 0 .75rem"><div style="width:${fillPct}%"></div></div>
+                        <div class="pairs"><div><span>Ping</span><span>${s.ping} ms</span></div><div><span>FPS</span><span>${s.fps}</span></div></div>
                         ${(['ADMIN','OWNER'].includes(window.currentRole)) ? `
-                        <button onclick="confirmShutdownServer('${s.jobId}', ${s.players})"
-                            class="w-full mt-1 border border-tac-red/30 text-tac-red/60 hover:text-tac-red hover:border-tac-red/60 hover:bg-tac-red/5 transition-colors font-mono text-[9px] py-1 flex items-center justify-center gap-1">
-                            <i data-lucide="power" class="w-3 h-3"></i> HERUNTERFAHREN
-                        </button>` : ''}
+                        <button type="button" class="plate quiet danger small wide-btn" style="margin-top:.75rem" onclick="confirmShutdownServer(${_arg(s.jobId)}, ${s.players})">${_ico('power')}Herunterfahren</button>` : ''}
                     </div>`;
                     }).join('');
                     grid.classList.remove('hidden');
-                    if (typeof lucide !== 'undefined') lucide.createIcons({ nodes: [grid] });
                 }
 
                 // Auto-refresh every 60s
@@ -1946,65 +1279,10 @@
             } catch (e) {
                 loading.classList.add('hidden');
                 const errMsg = document.getElementById('radar-error-msg');
-                if (errMsg) errMsg.textContent = e.message || 'SERVER NICHT ERREICHBAR';
+                if (errMsg) errMsg.textContent = e.message || 'Server nicht erreichbar';
                 errDiv?.classList.remove('hidden');
             } finally {
                 if (refreshBtn) refreshBtn.disabled = false;
-            }
-        };
-
-        window.confirmShutdownServer = function (jobId, players) {
-            showConfirm(
-                'Server herunterfahren?',
-                `Bist du sicher, dass du diesen Server (${players} Spieler) herunterfahren möchtest?\n\nDer Server wird sofort gestoppt.`,
-                () => executeShutdownServer(jobId)
-            );
-        };
-
-        window.executeShutdownServer = async function (jobId) {
-            try {
-                await window.api.shutdownServer(jobId);
-                showToast('✓ Shutdown-Signal gesendet', 'success');
-                loadServerIntel();
-            } catch (e) {
-                showToast(friendlyApiError(e, 'Shutdown fehlgeschlagen'), 'error');
-            }
-        };
-
-        window.confirmRestartAll = function () {
-            const modal = document.getElementById('restart-confirm-modal');
-            if (modal) {
-                modal.classList.remove('hidden');
-                modal.classList.add('flex');
-                document.getElementById('protected-ids').value = '';
-                if (typeof lucide !== 'undefined') lucide.createIcons({ nodes: [modal] });
-            } else {
-                // Fallback if modal not found
-                showConfirm(
-                    'ALLE Server neu starten?',
-                    'Bist du sicher, dass alle Spielserver neu gestartet werden sollen?\n\nDies betrifft alle Instanzen ohne Schutz-ID.',
-                    () => executeRestartAll()
-                );
-            }
-        };
-
-        window.closeRestartConfirm = function () {
-            const modal = document.getElementById('restart-confirm-modal');
-            modal?.classList.add('hidden');
-            modal?.classList.remove('flex');
-        };
-
-        window.executeRestartAll = async function () {
-            const input = document.getElementById('protected-ids')?.value.trim() || '';
-            const protectedIds = input ? input.split(',').map(id => id.trim()) : [];
-
-            try {
-                closeRestartConfirm();
-                await window.api.restartAllServers(protectedIds);
-                showToast('✓ Globaler Neustart eingeleitet', 'success');
-                setTimeout(loadServerIntel, 2000);
-            } catch (e) {
-                showToast(friendlyApiError(e, 'Neustart fehlgeschlagen'), 'error');
             }
         };
 
@@ -2015,7 +1293,7 @@
             try {
                 const stats = await window.api.getStats();
                 document.getElementById('stat-total-shifts').textContent = stats.total_shifts;
-                document.getElementById('stat-total-hours').textContent = (stats.total_seconds / 3600).toFixed(1);
+                document.getElementById('stat-total-hours').textContent = (stats.total_seconds / 3600).toLocaleString('de-DE', { maximumFractionDigits: 1 });
                 document.getElementById('stat-week-cases').textContent = stats.week_cases;
                 document.getElementById('stat-total-bans').textContent = stats.total_bans;
             } catch (e) {
@@ -2030,7 +1308,6 @@
             const modal = document.getElementById('watchlist-modal');
             if (modal) {
                 modal.classList.remove('hidden');
-                modal.classList.add('flex');
                 document.getElementById('wl-input').value = '';
                 document.getElementById('wl-reason').value = '';
                 document.getElementById('wl-input').focus();
@@ -2038,11 +1315,7 @@
         };
 
         window.closeAddWatchlistModal = function () {
-            const modal = document.getElementById('watchlist-modal');
-            if (modal) {
-                modal.classList.add('hidden');
-                modal.classList.remove('flex');
-            }
+            document.getElementById('watchlist-modal')?.classList.add('hidden');
         };
 
         window.submitWatchlist = async function () {
@@ -2054,11 +1327,11 @@
                 // Lookup player first to get ID/Username
                 const player = await window.api.lookupPlayer(input);
                 await window.api.addToWatchlist({
-                    robloxId: String(player.id),
-                    robloxUsername: player.username,
+                    playerRobloxId: String(player.id),
+                    playerUsername: player.username,
                     reason: reason
                 });
-                showToast('Eintrag hinzugefügt.', 'success');
+                showToast('Eintrag hinzugefügt.', 'success', 4000);
                 closeAddWatchlistModal();
                 loadWatchlist();
             } catch (e) {
@@ -2081,7 +1354,7 @@
                 const { watchlist } = await window.api.getWatchlist();
                 loadingEl.classList.add('hidden');
 
-                if (badgeEl) badgeEl.textContent = watchlist.length > 0 ? `WATCHLIST (${watchlist.length})` : 'WATCHLIST';
+                if (badgeEl) badgeEl.textContent = watchlist.length || '';
 
                 if (!watchlist.length) {
                     emptyEl.classList.remove('hidden');
@@ -2090,60 +1363,50 @@
 
                 watchlist.forEach(item => {
                     const card = document.createElement('div');
-                    card.className = 'bg-tac-panel border border-tac-border p-4 flex gap-4 items-start group hover:border-yellow-500/40 transition-colors';
+                    card.className = 'row';
                     card.innerHTML = `
-                    <div class="w-12 h-12 bg-tac-dark border border-tac-border overflow-hidden flex-shrink-0">
-                        <img src="https://www.roblox.com/headshot-thumbnail/image?userId=${item.roblox_id}&width=150&height=150&format=png" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all">
+                    <div class="person"><img src="https://www.roblox.com/headshot-thumbnail/image?userId=${encodeURIComponent(item.player_roblox_id)}&width=150&height=150&format=png" alt="" onerror="this.onerror=null;this.src='/assets/images/logo.png'"></div>
+                    <div>
+                        <b>${_esc(item.player_username)}</b>
+                        <p>${_esc(item.reason)}</p>
+                        <small>ID ${_esc(item.player_roblox_id)}${item.added_by_username ? `, von ${_esc(item.added_by_username)}` : ''}</small>
                     </div>
-                    <div class="flex-1 min-w-0">
-                        <div class="flex justify-between items-start">
-                            <h4 class="font-display font-bold text-white truncate">${item.roblox_username}</h4>
-                            <button onclick="removeFromWatchlist(${item.id})" class="text-tac-muted hover:text-tac-red transition-colors p-1" title="Entfernen">
-                                <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
-                            </button>
-                        </div>
-                        <p class="font-mono text-[10px] text-tac-muted uppercase mb-1">ID: ${item.roblox_id}</p>
-                        <p class="font-mono text-xs text-zinc-400 break-words">${item.reason}</p>
-                    </div>`;
+                    <span class="btns">
+                        <button type="button" class="plate quiet small" onclick="openInModCenter(${_arg(item.player_username)})">${_ico('gavel')}Fall eintragen</button>
+                        <button type="button" class="plate quiet danger small" onclick="removeFromWatchlist(${item.id})">${_ico('trash-2')}Entfernen</button>
+                    </span>`;
                     listEl.appendChild(card);
                 });
-                if (typeof lucide !== 'undefined') lucide.createIcons({ nodes: [listEl] });
             } catch (e) {
                 loadingEl.classList.add('hidden');
-                listEl.innerHTML = `<div class="text-center py-8 font-mono text-xs text-tac-red uppercase">FEHLER BEIM LADEN</div>`;
+                listEl.innerHTML = `<p class="empty">Die Watchlist konnte nicht geladen werden.</p>`;
             }
         };
 
-        window.removeFromWatchlist = async function (id) {
-            if (!confirm('Eintrag wirklich löschen?')) return;
-            try {
-                await window.api.removeFromWatchlist(id);
-                showToast('Eintrag entfernt.', 'success');
-                loadWatchlist();
-            } catch (e) {
-                showToast(friendlyApiError(e, 'Löschen fehlgeschlagen'), 'error');
-            }
+        window.removeFromWatchlist = function (id) {
+            showConfirm('Von der Watchlist nehmen?', 'Der Eintrag wird gelöscht.', async () => {
+                try {
+                    await window.api.removeFromWatchlist(id);
+                    showToast('Eintrag entfernt.', 'success', 4000);
+                    loadWatchlist();
+                } catch (e) {
+                    showToast(friendlyApiError(e, 'Löschen fehlgeschlagen'), 'error');
+                }
+            }, 'Entfernen', true);
         };
 
         // ====================================================
-        // ROBLOX OPEN CLOUD INTEGRATION → redirected to Game Panel
+        // BROADCAST
         // ====================================================
-        // All in-game actions (kick, ban, unban) are handled in /gamepanel.
-        // The context menu "Game Panel öffnen" opens it with the player pre-filled.
-
         window.openBroadcastModal = function () {
             const modal = document.getElementById('broadcast-modal');
             document.getElementById('broadcast-msg').value = '';
             modal?.classList.remove('hidden');
-            modal?.classList.add('flex');
-            if (typeof lucide !== 'undefined') lucide.createIcons({ nodes: [modal] });
             document.getElementById('broadcast-msg').focus();
         };
 
         window.closeBroadcastModal = function () {
-            const modal = document.getElementById('broadcast-modal');
-            modal?.classList.add('hidden');
-            modal?.classList.remove('flex');
+            document.getElementById('broadcast-modal')?.classList.add('hidden');
         };
 
         window.sendBroadcast = async function () {
@@ -2155,7 +1418,7 @@
                 async () => {
                     try {
                         await window.api.cloudBroadcast(msg);
-                        showToast('✓ Broadcast erfolgreich gesendet.', 'success');
+                        showToast('Nachricht gesendet.', 'success');
                         closeBroadcastModal();
                     } catch (e) {
                         showToast(friendlyApiError(e, 'Broadcast fehlgeschlagen'), 'error');
@@ -2188,17 +1451,17 @@
             if (gpDenied) gpDenied.classList.toggle('hidden', canIngame);
             if (gpMain) gpMain.classList.toggle('hidden', !canIngame);
 
-            // DB Panel + SYSTEM section — OWNER only
+            // DB Panel — OWNER only
             const isOwner = window.currentRole === 'OWNER';
             const dbLink = document.getElementById('nav-dbpanel');
-            const sysLabel = document.getElementById('nav-section-owner');
             if (dbLink) dbLink.style.display = isOwner ? '' : 'none';
-            if (sysLabel) sysLabel.style.display = isOwner ? '' : 'none';
 
             // Schichtlog — ADMIN+
             const isAdminPlus = ['ADMIN', 'OWNER'].includes(window.currentRole || '');
             const slLink = document.getElementById('nav-shiftlog');
             if (slLink) slLink.style.display = isAdminPlus ? '' : 'none';
+            const adminLabel = document.getElementById('nav-section-owner'); // heading above the ADMIN+ entries
+            if (adminLabel) adminLabel.style.display = isAdminPlus ? '' : 'none';
         }
 
         // ====================================================
@@ -2218,7 +1481,7 @@
             const title = document.getElementById('cm-user-title');
             if (!menu || !title) return;
 
-            title.textContent = `USER: ${username.toUpperCase()}`;
+            title.textContent = username;
 
             // Show/hide in-game actions based on role
             menu.querySelectorAll('[data-ingame-only]').forEach(el => {
@@ -2231,7 +1494,7 @@
             // Adjust if it goes off screen
             let x = e.clientX;
             let y = e.clientY;
-            const menuWidth = 180;
+            const menuWidth = 224;
             const menuHeight = 220;
 
             if (x + menuWidth > window.innerWidth) x -= menuWidth;
@@ -2239,9 +1502,26 @@
 
             menu.style.left = x + 'px';
             menu.style.top = y + 'px';
-
-            if (typeof lucide !== 'undefined') lucide.createIcons({ nodes: [menu] });
         }
+
+        window.openInGamePanel = function (username) {
+            showTab('gamepanel');
+            const input = document.getElementById('gp-search-input');
+            if (input && username) { input.value = username; gpLookupPlayer(); }
+        };
+
+        window.openInModCenter = function (username) {
+            showTab('modcenter');
+            const input = document.getElementById('lookup-input');
+            if (input && username) { input.value = username; lookupPlayer(); }
+        };
+
+        window.openCasesOf = function (username) {
+            showTab('cases');
+            document.getElementById('cases-search').value = username;
+            _caseFilter.search = username;
+            setCaseFilter('type', '');
+        };
 
         window.handleCmAction = async function (action) {
             closeCm();
@@ -2249,24 +1529,15 @@
 
             switch (action) {
                 case 'lookup':
-                    showTab('modcenter');
-                    const lookupInput = document.getElementById('lookup-input');
-                    if (lookupInput) {
-                        lookupInput.value = cmTarget.username;
-                        lookupPlayer();
-                    }
+                    openInModCenter(cmTarget.username);
                     break;
 
                 case 'gamepanel':
-                    showTab('gamepanel');
-                    const gpInput = document.getElementById('gp-search-input');
-                    if (gpInput) { gpInput.value = cmTarget.username; if (typeof gpLookupPlayer === 'function') gpLookupPlayer(); }
+                    openInGamePanel(cmTarget.username);
                     break;
 
-                case 'warn':
-                    showTab('modcenter');
-                    const qmUser = document.getElementById('qm-username');
-                    if (qmUser) { qmUser.value = cmTarget.username; generateCommand(); }
+                case 'cases':
+                    openCasesOf(cmTarget.username);
                     break;
             }
         };
@@ -2290,11 +1561,11 @@
         window.closeCm = closeCm;
 
     </script>
-    <script src="assets/js/management.js?v=12"></script>
-    <script src="assets/js/gamepanel.js?v=13"></script>
-    <script src="assets/js/notes.js?v=1"></script>
-    <script src="assets/js/discord.js?v=1"></script>
-    <script src="/assets/js/cmd-terminal.js"></script>
+    <script src="assets/js/management.js?v=14"></script>
+    <script src="assets/js/gamepanel.js?v=15"></script>
+    <script src="assets/js/notes.js?v=3"></script>
+    <script src="assets/js/discord.js?v=3"></script>
+    <script src="/assets/js/cmd-terminal.js?v=2"></script>
 </body>
 
 </html>

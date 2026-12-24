@@ -47,13 +47,18 @@ function showToast(message, type = 'info', autoDismissMs = 0) {
 
     const toast = document.createElement('div');
     toast.id = id;
-    toast.className = `pointer-events-auto flex items-start gap-3 px-4 py-3 border font-mono text-xs max-w-sm backdrop-blur-sm animate-slide-in-r ${colorMap[type] || colorMap.info}`;
+    toast.className = `toast ${type} pointer-events-auto flex items-start gap-3 px-4 py-3 border font-mono text-xs max-w-sm backdrop-blur-sm animate-slide-in-r ${colorMap[type] || colorMap.info}`;
     toast.innerHTML = `
         <i data-lucide="${iconMap[type] || 'info'}" class="w-4 h-4 flex-shrink-0 mt-0.5"></i>
-        <span class="flex-1 leading-relaxed">${message}</span>
+        <span class="flex-1 leading-relaxed"></span>
         <button onclick="dismissToast('${id}')" class="flex-shrink-0 opacity-50 hover:opacity-100 transition-opacity ml-1 cursor-pointer" title="Schließen">
             <i data-lucide="x" class="w-3.5 h-3.5"></i>
         </button>`;
+    if (document.body.classList.contains('staff')) { // new look, styled in staff.css
+        toast.className = `toast ${type}`;
+        toast.innerHTML = `${_ico(iconMap[type] || 'info')}<span></span><button type="button" class="icon-btn" onclick="dismissToast('${id}')" aria-label="Schließen">${_ico('x')}</button>`;
+    }
+    toast.querySelector('span').textContent = message; // may hold names or server texts
 
     container.appendChild(toast);
     if (typeof lucide !== 'undefined') lucide.createIcons({ nodes: [toast] });
@@ -144,6 +149,11 @@ function logout() {
 
 // ─── Gate UI Helpers ────────────────────────────────────────────────────────
 function showStatus(msg, type = 'neutral') {
+    // Once the login is gone its status line is invisible: use a toast
+    if (document.getElementById('login-gate')?.classList.contains('hidden') && document.getElementById('toast-container')) {
+        showToast(msg, type, type === 'error' ? 0 : 4000);
+        return;
+    }
     const statusMsg = document.getElementById('status-msg');
     if (!statusMsg) return;
     statusMsg.textContent = msg;

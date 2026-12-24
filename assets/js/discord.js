@@ -62,16 +62,8 @@ function showDiscordStatusBar(state, text) {
     const bar = document.getElementById('discord-status-bar');
     if (!bar) return;
 
-    const cfg = {
-        loading: { border: 'border-tac-amber/40',  text: 'text-tac-amber', icon: 'loader-2',    spin: true  },
-        success: { border: 'border-tac-green/40',  text: 'text-tac-green', icon: 'circle-check', spin: false },
-        error:   { border: 'border-tac-red/40',    text: 'text-tac-red',   icon: 'circle-x',     spin: false },
-    }[state] ?? { border: 'border-tac-border', text: 'text-zinc-400', icon: 'info', spin: false };
-
-    bar.className = `mb-6 p-3 border font-mono text-xs flex items-center gap-3 ${cfg.border} ${cfg.text}`;
-    bar.innerHTML = `<i data-lucide="${cfg.icon}" class="w-4 h-4 flex-shrink-0${cfg.spin ? ' animate-spin' : ''}"></i><span>${text}</span>`;
+    bar.textContent = text;
     bar.classList.remove('hidden');
-    if (typeof lucide !== 'undefined') lucide.createIcons({ nodes: [bar] });
 
     if (state === 'success') {
         setTimeout(() => bar.classList.add('hidden'), 5000);
@@ -96,19 +88,18 @@ async function loadMaintenanceStatus() {
 
     try {
         const data = await window.api.getStatus();
-        const site = (data || []).find(s => s.service === 'Website');
+        const site = (data.status ?? []).find(s => s.service === 'Website');
+        btn.disabled = !site;
+        document.getElementById('maintenance-card')?.classList.toggle('hidden', !site); // the worker has no such status yet
+        if (!site) return;
         const isMaint = site?.status === 'MAINTENANCE';
 
-        badge.textContent = isMaint ? 'WARTUNG' : 'ONLINE';
-        badge.className = `px-2 py-0.5 border font-mono text-[10px] font-bold tracking-tighter ${isMaint ? 'border-tac-amber text-tac-amber bg-tac-amber/5' : 'border-tac-green text-tac-green bg-tac-green/5'}`;
-        
-        text.textContent = isMaint ? 'WARTUNG BEENDEN' : 'WARTUNGSMODUS STARTEN';
-        btn.classList.toggle('border-tac-amber', isMaint);
-        btn.classList.toggle('text-white', isMaint);
+        badge.textContent = isMaint ? 'Wartung läuft' : 'Website ist online';
+        text.textContent = isMaint ? 'Wartung beenden' : 'Wartung starten';
         btn.dataset.current = site?.status || 'ONLINE';
     } catch (e) {
-        badge.textContent = 'FEHLER';
-        badge.className = 'px-2 py-0.5 border border-tac-red text-tac-red bg-tac-red/5 font-mono text-[10px] font-bold tracking-tighter';
+        badge.textContent = 'Status unbekannt';
+        btn.disabled = true;
     }
 }
 
@@ -118,19 +109,15 @@ async function toggleMaintenanceMode() {
     const next = curr === 'MAINTENANCE' ? 'ONLINE' : 'MAINTENANCE';
 
     btn.disabled = true;
-    const orig = btn.innerHTML;
-    btn.innerHTML = '<i data-lucide="loader-2" class="w-4 h-4 animate-spin"></i> VERARBEITE...';
 
     try {
         await window.api.post('/status/update', { service: 'Website', status: next });
-        showToast(`Website-Status auf ${next} geändert.`, 'success');
+        showToast(next === 'MAINTENANCE' ? 'Wartung gestartet.' : 'Wartung beendet.', 'success', 4000);
         await loadMaintenanceStatus();
     } catch (e) {
         showToast('Fehler beim Ändern des Status: ' + e.message, 'error');
     } finally {
         btn.disabled = false;
-        btn.innerHTML = orig;
-        if (typeof lucide !== 'undefined') lucide.createIcons({ nodes: [btn] });
     }
 }
 
@@ -145,24 +132,23 @@ async function sendDiscordAnnouncement() {
         return;
     }
 
-    const btn = document.querySelector('[onclick="sendDiscordAnnouncement()"]');
+    const btn = document.getElementById('dc-send');
     if (btn) {
         btn.disabled = true;
-        btn.innerHTML = '<i data-lucide="loader-2" class="w-4 h-4 animate-spin"></i> Senden...';
-        if (typeof lucide !== 'undefined') lucide.createIcons({ nodes: [btn] });
+        btn.textContent = 'Wird gesendet...';
     }
 
     showDiscordStatusBar('loading', 'Sende Ankündigung...');
 
     try {
         await window.api.sendDiscordAnnouncement({ title, message, color, ping });
-        showDiscordStatusBar('success', 'Ankündigung erfolgreich gesendet!');
-        showToast('Ankündigung gesendet!', 'success');
+        showDiscordStatusBar('success', 'Ankündigung gesendet.');
+        showToast('Ankündigung gesendet.', 'success', 4000);
 
         const lastTest      = document.getElementById('dc-last-test');
         const webhookStatus = document.getElementById('dc-webhook-status');
         if (lastTest)      lastTest.textContent = new Date().toLocaleTimeString('de-DE');
-        if (webhookStatus) webhookStatus.innerHTML = '<span class="text-tac-green">ONLINE</span>';
+        if (webhookStatus) webhookStatus.textContent = 'Läuft';
     } catch (e) {
         const msg = e?.status === 503 ? 'Webhook nicht konfiguriert' : 'Senden fehlgeschlagen';
         showDiscordStatusBar('error', msg);
@@ -170,8 +156,7 @@ async function sendDiscordAnnouncement() {
     } finally {
         if (btn) {
             btn.disabled = false;
-            btn.innerHTML = '<i data-lucide="send" class="w-4 h-4"></i> ANKÜNDIGUNG SENDEN';
-            if (typeof lucide !== 'undefined') lucide.createIcons({ nodes: [btn] });
+            btn.innerHTML = `${_ico('send')}Ankündigung senden`;
         }
     }
 }
@@ -180,17 +165,17 @@ async function testDiscordWebhook() {
     const webhookEl = document.getElementById('dc-webhook-status');
     const lastTest  = document.getElementById('dc-last-test');
 
-    if (webhookEl) webhookEl.innerHTML = '<span class="text-tac-amber">TESTE...</span>';
+    if (webhookEl) webhookEl.textContent = 'Wird getestet...';
     showDiscordStatusBar('loading', 'Teste Webhook-Verbindung...');
 
     try {
         await window.api.testDiscordWebhook();
-        if (webhookEl) webhookEl.innerHTML = '<span class="text-tac-green">ONLINE</span>';
+        if (webhookEl) webhookEl.textContent = 'Läuft';
         if (lastTest)  lastTest.textContent = new Date().toLocaleTimeString('de-DE');
-        showDiscordStatusBar('success', 'Webhook erreichbar — Verbindung aktiv.');
-        showToast('Webhook erfolgreich getestet!', 'success');
+        showDiscordStatusBar('success', 'Webhook ist erreichbar.');
+        showToast('Webhook ist erreichbar.', 'success', 4000);
     } catch (e) {
-        if (webhookEl) webhookEl.innerHTML = '<span class="text-tac-red">FEHLER</span>';
+        if (webhookEl) webhookEl.textContent = 'Fehler';
         const msg = e?.status === 503 ? 'Webhook nicht konfiguriert' : 'Webhook nicht erreichbar';
         showDiscordStatusBar('error', msg);
         showToast(msg, 'error');

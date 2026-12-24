@@ -30,10 +30,8 @@ function toggleNotes() {
     _notesOpen = !_notesOpen;
     if (_notesOpen) {
         panel.classList.remove('hidden');
-        panel.style.display = 'flex';
-        panel.style.flexDirection = 'column';
+        panel.style.display = 'grid';
         document.getElementById('notes-text')?.focus();
-        lucide.createIcons({ nodes: [panel] });
     } else {
         panel.classList.add('hidden');
         panel.style.display = '';
@@ -100,23 +98,11 @@ function renderPinnedTickets(pins) {
     }
 
     section.style.display = '';
-    const typeColors = { BAN: '#ef4444', PERMBAN: '#7f1d1d', WARN: '#e2a800', KICK: '#3b82f6' };
-
     list.innerHTML = pins.map(p => `
-        <div class="flex items-center gap-2 group">
-            <span class="w-1.5 h-1.5 rounded-full flex-shrink-0" style="background:${typeColors[p.type] ?? '#71717a'}"></span>
-            <div class="flex-1 min-w-0">
-                <span class="font-mono text-[9px] text-zinc-300 truncate block">${p.incidentId}</span>
-                <span class="font-mono text-[9px] text-tac-muted">${p.targetUsername} · ${p.type}</span>
-            </div>
-            <button onclick="unpinTicket('${p.incidentId}')"
-                class="opacity-0 group-hover:opacity-100 transition-opacity text-tac-muted hover:text-tac-red p-0.5"
-                title="Loslösen">
-                <i data-lucide="x" class="w-3 h-3"></i>
-            </button>
+        <div>
+            <span><b>${_esc(p.targetUsername)}</b>, ${_esc(p.type)}<br><small class="dim">${_esc(p.incidentId)}</small></span>
+            <button type="button" class="icon-btn" onclick="unpinTicket(${_arg(p.incidentId)})" aria-label="Lösen" title="Lösen">${_ico('pin-off')}</button>
         </div>`).join('');
-
-    lucide.createIcons({ nodes: [list] });
 }
 
 // ── Pin / Unpin ────────────────────────────────────────────────────────────────
@@ -146,14 +132,15 @@ async function unpinTicket(incidentId) {
 // ══════════════════════════════════════════════════════════════════════════════
 
 /** Called by shutdown button on each server card in the radar grid. */
-async function confirmShutdownServer(jobId, playerCount) {
-    if (!confirm(`Server (${jobId.slice(0, 8)}...) mit ${playerCount} Spieler(n) herunterfahren? Die Spieler werden getrennt.`)) return;
-    try {
-        await window.api.shutdownServer(jobId);
-        showStatus && showStatus(`Shutdown-Signal gesendet.`, 'success');
-    } catch (e) {
-        showStatus && showStatus(`Fehler: ${e.message}`, 'error');
-    }
+function confirmShutdownServer(jobId, playerCount) {
+    showConfirm('Server herunterfahren?', `Server ${jobId.slice(0, 8)} mit ${playerCount} Spielern wird sofort gestoppt.`, async () => {
+        try {
+            await window.api.shutdownServer(jobId);
+            showStatus('Server wird heruntergefahren.', 'success');
+        } catch (e) {
+            showStatus(`Fehler: ${e.message}`, 'error');
+        }
+    }, 'Herunterfahren', true);
 }
 
 /** Opens the Restart All confirmation modal. */
@@ -162,7 +149,6 @@ function confirmRestartAll() {
     if (!modal) return;
     document.getElementById('restart-extra-protect').value = '';
     modal.classList.remove('hidden');
-    lucide.createIcons({ nodes: [modal] });
 }
 
 function closeRestartConfirm() {
@@ -174,8 +160,8 @@ async function executeRestartAll() {
     const raw = document.getElementById('restart-extra-protect')?.value ?? '';
     const extraProtectedJobIds = raw.split('\n').map(s => s.trim()).filter(Boolean);
 
-    const btn = document.querySelector('#restart-confirm-modal button:last-child');
-    if (btn) { btn.disabled = true; btn.textContent = 'SENDE SIGNAL...'; }
+    const btn = document.getElementById('restart-all-submit');
+    if (btn) { btn.disabled = true; btn.textContent = 'Wird gesendet...'; }
 
     try {
         const data = await window.api.restartAllServers(extraProtectedJobIds);
@@ -184,6 +170,6 @@ async function executeRestartAll() {
     } catch (e) {
         showStatus && showStatus(`Fehler: ${e.message}`, 'error');
     } finally {
-        if (btn) { btn.disabled = false; btn.textContent = 'JETZT NEUSTARTEN'; }
+        if (btn) { btn.disabled = false; btn.textContent = 'Jetzt neu starten'; }
     }
 }
