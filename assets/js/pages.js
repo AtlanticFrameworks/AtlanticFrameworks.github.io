@@ -48,7 +48,7 @@ if (search) {
 
 // Group ranks shown as the team, in this order
 const FOUNDERS = ['Group Owner', 'Founders Rank', 'Founders', 'Ownership Team'];
-const RANKS = ['Founders', 'Management', 'Administrator', 'Game Moderator'];
+const RANKS = ['Founders', 'Management', 'Administrator', 'Developer', 'Game Moderator'];
 
 async function showStaff(box) {
     const { roles } = await get('/api/roblox/group/roles');
